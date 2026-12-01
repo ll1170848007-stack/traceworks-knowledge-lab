@@ -2135,13 +2135,78 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .source-detail {margin:12px 0;color:var(--body);font:400 16px/1.6 var(--sans)}
 .source-detail summary {cursor:pointer;color:var(--label);font-weight:600}
 .source-detail p {margin:6px 0;overflow-wrap:anywhere}
-@media(max-width:699px){.hero .question-dock{order:1}.hero .hero-flywheel{order:2}.hero .console-lead{order:3}.question-presets{grid-template-rows:auto}}
+@media(max-width:699px){
+  .hero {row-gap:6px}
+  .hero .console-lead {order:0;margin:0}
+  .hero .question-dock {order:1}
+  .hero .hero-flywheel {order:2}
+  .question-presets {grid-template-rows:auto}
+}
+[data-theme=gold] :is(p,.delivery-body table,.story-stage a>span:last-child) {--body:var(--label)}
+.console-work {min-width:0}
+#lens-title {white-space:nowrap}
+#hero-story-preview,#story-rail,.story-badge {
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--corner);
+}
+#hero-story-preview,#story-rail {box-shadow:var(--card-shadow)}
+#hero-story-preview {margin-bottom:25px;overflow:hidden}
+.preview-heading,.preview-actions,.case-story,.card-foot {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.preview-heading {justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line)}
+.preview-heading h2 {font:680 20px/1.4 var(--sans);margin:0}
+.story-badge {display:inline-block;padding:3px 9px;font:600 14px/21px var(--sans);color:var(--label)}
+.preview-spread {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.preview-brief,.preview-product {padding:18px 20px;min-width:0}
+.preview-brief {background:var(--deck)}
+.preview-product {border-left:3px solid var(--ok)}
+.preview-spread h3,.premise-label {margin:0;color:var(--label);font:650 15px/23px var(--sans)}
+.preview-product h3 {color:var(--pass-type)}
+.preview-brief .mistake-label {margin-top:16px;color:var(--stop-type)}
+.preview-brief p,.story-background,.story-orders p,.story-stage a>span:last-child {
+  margin:4px 0 0;color:var(--body);font:400 16px/1.6 var(--sans);
+}
+.preview-product h5 {margin:0}
+.preview-actions {margin-top:15px}
+#story-rail {padding:clamp(18px,2.5vw,36px);margin:0 0 24px}
+#story-title {font:700 clamp(22px,2.1vw,32px)/1.3 var(--sans);margin:0}
+.story-background {max-width:66em;margin:10px 0 0}
+.story-orders {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 25px}
+.story-orders>div {padding:11px 16px;background:var(--deck);border-left:3px solid var(--brass)}
+.story-orders>div+div {border-color:var(--ok)}
+.story-orders b,.stop-role,.story-stage small {font:650 14px/21px var(--sans);color:var(--label)}
+.story-orders strong {font-family:var(--mono);color:var(--ink)}
+#story-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,38px)}
+.story-stage h4 {margin:0;border-top:2px solid var(--reader-edge);padding-top:10px;color:var(--ink);font:650 18px/1.45 var(--sans)}
+.story-stage h4 small {display:block;margin-bottom:3px;color:var(--pass-type)}
+.story-stage ol {padding:0;margin:14px 0 0;list-style:none}
+.story-stage li {position:relative;margin-left:4px;padding-left:15px;border-left:1px solid var(--reader-edge)}
+.story-stage li:last-child {border-left-color:transparent}
+.story-stage li::before {content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.story-stage a {display:block;padding:0 5px 13px;border-radius:3px}
+.story-stage a:hover strong,.story-stage a[aria-current=step] strong,.next-stop:hover {text-decoration:underline;text-underline-offset:4px}
+.story-stage a[aria-current=step] .stop-role,.next-stop {color:var(--pass-type)}
+.story-stage a strong,.story-stage a span {display:block}
+.stop-role::after {content:"↗";margin-left:7px;color:var(--pass-type)}
+.story-stage a strong {font:680 17px/1.5 var(--sans);color:var(--ink)}
+.case-story {margin-top:10px}
+.case-story p {margin:0;font:500 14px/22px var(--sans);color:var(--body)}
+.premise-label {margin:6px 0 0}
+.experiment .controls {margin-top:8px}
+.experiment .chart-well {margin:12px 0 0}
+.card-foot {padding-top:12px;justify-content:space-between}
+.next-stop {font:650 15px/24px var(--sans)}
+.experiment {scroll-margin-top:10px}
+@media(max-width:760px){
+  .preview-spread,.story-orders,#story-stages {grid-template-columns:minmax(0,1fr)}
+  .preview-heading,.preview-brief,.preview-product {padding:14px}
+  .story-orders {gap:8px}
+  #story-stages {gap:12px}
+}
 </style></head>
 <body><header><div class="shell mast"><a class="brand" href="#console"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 25 13 5h5L7 25Zm9 0L22 5h5L16 25ZM3 29h22"/></svg><span>Traceworks</span><small>知识生产力实验室</small></a>
 <nav class="nav" aria-label="章节导航">
 <a href="#console" class="active" aria-current="location"><b>01</b> 知识引擎</a>
-<a href="#foundation"><b>02</b> 底座架构</a>
-<a href="#experiments"><b>03</b> 岗位日常派活</a>
+<a href="#experiments"><b>02</b> 一单串八岗</a>
+<a href="#foundation"><b>03</b> 底座架构</a>
 <a href="#engagement"><b>04</b> 落地路径</a>
 </nav><div class="theme-wrap"><label for="theme">仪表配色</label><select id="theme"><option value="space">旗舰黑曜石</option><option value="gold">曜石暖金</option><option value="day">瑞士白昼</option></select></div></div></header>
 <svg class="material-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -2159,7 +2224,7 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <figure class="instrument" id="instrument-panel"><div class="hero inset">
 <div class="hero-copy"><div class="hero-intro"><p class="micro">01 // KNOWLEDGE ENGINE · 矩岸家居业务知识底座</p>
 <h1 id="main-title" tabindex="-1"><span class="headline"><span class="words">让业务知识库</span><em class="words">真正转起来<span class="punct">，</span></em></span><span class="promise"><span class="words">把 AI 变成</span><strong class="words">拿来就能用</strong><span class="words">的生产力</span></span></h1>
-<p class="console-lead"><span class="sentence">员工照常派活，AI 把可直接使用的成稿交回来。</span><span class="sentence">矩岸家居的活台账与业务规矩，管着每封报价、每笔返利和每一次改期。</span></p></div>
+<p class="console-lead"><span class="sentence">沙盘中，矩岸家居年营收 2.40 亿，八岗接手砾川商贸十万套 F40 订单。</span><span class="sentence">出稿先核 S01–S12 台账与排除规则，拦旧附件、错算返利和未到账提单。</span></p></div>
 <div class="metrics" aria-label="当前条件下的结果"><div class="asset-totals"><div class="metric"><b>12</b><small>同源账本与规矩</small></div><div class="metric"><b>08</b><small>岗位日常派活</small></div><div class="metric"><b id="total">—</b><small>页内核对项</small></div></div><div class="outcomes"><div class="metric"><b id="passed">—</b><small>已核对对齐</small></div><div class="metric"><b id="flagged">—</b><small>已替你排雷</small></div></div></div>
 <form id="question-form" class="question-dock" aria-labelledby="question-label">
 <label id="question-label" for="question-input"><span class="prompt-lamp" aria-hidden="true"></span><span lang="en">PROMPT //</span> 今天让 AI 帮你干件什么活？</label>
@@ -2184,14 +2249,55 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 </div>
 
 </div>
-<figcaption class="console-instruments inset"><div id="focus-hud" tabindex="-1" aria-labelledby="focus-title">
-<div class="hud-heading"><div><span class="field-label" id="hud-mode">读头实况</span><h2 id="focus-title"></h2></div><a id="focus-card" href="#experiments">去下方卡片调参 ↓</a></div>
+<figcaption class="console-instruments inset"><div class="console-work">
+<div id="hero-story-preview" aria-labelledby="preview-title">
+  <div class="preview-heading"><h2 id="preview-title">当前岗位交件快览</h2><span class="story-badge" id="preview-position"></span></div>
+  <div class="preview-spread"><div class="preview-brief">
+    <h3 id="preview-role"></h3><p id="preview-question"></p>
+    <h3 class="mistake-label">常见错误示例</h3><p id="preview-pitfall"></p>
+  </div><div class="preview-product">
+    <h3>当前条件下的可用成稿</h3><div id="preview-draft" class="delivery-body"></div>
+    <div class="preview-actions"><button type="button" class="copy-draft" id="preview-copy" aria-live="polite">复制成稿</button><a id="focus-card" data-scene href="#case-M01">去该岗卡片改参 ↓</a></div>
+  </div></div>
+</div>
+<div id="focus-hud" tabindex="-1" aria-labelledby="focus-title"><div class="hud-heading"><div><span class="field-label" id="hud-mode">读头实况</span><h2 id="focus-title"></h2></div></div>
 <div id="focus-checks" role="group" aria-label="选择检查子项"></div>
-<ol class="hud-steps"><li><span>01 / PARSE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 17 11 4l10 13-11 4Zm8-13-1 17m-7-4 11-4 7 4"/></svg><h3>听懂派活</h3><p id="hud-parse"></p></li><li><span>02 / FETCH</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M4 5h10v5H4zm2 3h4m7 5 4 7m-2-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><h3>双轨回源</h3><p id="hud-fetch"></p></li><li><span>03 / CALC</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M2 6h20v4H2zm3 1v3m4-3v2m4-2v3m4-3v2M3 15h18v4H3zm3 0v2m5-2v4m5-4v2"/></svg><h3>确定性精算</h3><p id="hud-calc"></p></li><li><span>04 / JUDGE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 4v15h7v-4H6V4m15 0v15h-7v-4h4V4M9 9h6m-3-3v6"/></svg><h3>核对差额</h3><p id="hud-judge"></p></li><li><span>05 / GUARD</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M5 11h14v10H5zm3 0V7a4 4 0 0 1 8 0v4m-4 4v3"/></svg><h3>成稿留据</h3><p id="hud-guard"></p></li></ol></div>
+<ol class="hud-steps"><li><span>01 / PARSE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 17 11 4l10 13-11 4Zm8-13-1 17m-7-4 11-4 7 4"/></svg><h3>听懂派活</h3><p id="hud-parse"></p></li><li><span>02 / FETCH</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M4 5h10v5H4zm2 3h4m7 5 4 7m-2-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><h3>双轨回源</h3><p id="hud-fetch"></p></li><li><span>03 / CALC</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M2 6h20v4H2zm3 1v3m4-3v2m4-2v3m4-3v2M3 15h18v4H3zm3 0v2m5-2v4m5-4v2"/></svg><h3>确定性精算</h3><p id="hud-calc"></p></li><li><span>04 / JUDGE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 4v15h7v-4H6V4m15 0v15h-7v-4h4V4M9 9h6m-3-3v6"/></svg><h3>核对差额</h3><p id="hud-judge"></p></li><li><span>05 / GUARD</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M5 11h14v10H5zm3 0V7a4 4 0 0 1 8 0v4m-4 4v3"/></svg><h3>成稿留据</h3><p id="hud-guard"></p></li></ol></div></div>
 <div class="telemetry"><div><div class="mini-head"><b>现在查哪项</b><span>READHEAD</span></div><div class="capture"><strong id="read-slot">—</strong><span id="read-name">—</span></div><div class="read-detail" id="read-state">—</div></div><div><div class="mini-head"><b>差速传动</b><span title="在轮盘上滚动以逐槽检阅，点击继续返回当前单据">滚轮拨盘 ↕</span></div><div class="gears"><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-inner" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>正向寻道</b><small id="inner-deg">内环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-middle" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>反向寻道</b><small id="middle-deg">中环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-outer" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>9° / 格</b><small id="outer-deg">外环</small></div></div></div><div><div class="mini-head"><b>场景检查矩阵</b><span id="written-count">— / 32</span></div><div class="matrix" id="matrix"></div><div class="read-detail">□ 待重算　<span class="okay">■</span> 已对齐　<span class="warn">■</span> 已排雷</div></div></div></figcaption></figure>
 </section>
+<section id="experiments" class="chapter" aria-labelledby="faults-title exp-title"><div id="faults" class="diagnostics"><div class="inset"><div class="chapter-intro"><p class="eyebrow">02 // SCENARIO WORKBENCH</p><h2 id="faults-title"><span class="words">企业 AI 落地的</span><span class="words">四个翻车现场</span></h2><p class="chapter-deck">原件都在，为什么一封报价、一张返利表还要返工？</p></div>
+<div class="symptoms"><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="口语指代难锁真身的诊断图"><path d="m25 66 77-23 97 25-77 23z" fill="var(--face)" opacity=".46"/>
+<g fill="url(#prism-glass)" stroke="var(--blue)" stroke-width=".75"><path d="m16 24 10-4 11 5-10 5z m0 0v5l11 5v-4m0 4 10-5v-4"/><path d="m35 52 10-4 11 5-10 5z"/><path d="m16 82 10-4 11 5-10 5z"/></g>
+<path d="M31 26c48 0 58 20 98 28M50 54c34 2 46-17 79-12M31 83c46 0 65-31 98-25" class="ghost"/>
+<path class="warm-line" stroke-dasharray="2 4" d="M30 83c50 0 69-38 101-26"/><path class="signal-line" d="M34 26c46 0 62 29 100 29h80"/>
+<path d="m124 21 11-5 27 11v45l-11 6-27-10z" fill="url(#prism-glass)" stroke="var(--accent)"/><path d="m124 21 27 11 11-5m-11 5v46" fill="none" stroke="var(--accent)"/>
+<path d="m135 28 6 3v31l-6-2z" fill="var(--blue)" opacity=".55"/>
+<g fill="url(#prism-glass)" stroke="var(--line)"><rect x="225" y="26" width="69" height="45" rx="5"/><rect x="221" y="30" width="69" height="45" rx="5"/></g>
+<rect class="lit-box" x="216" y="34" width="69" height="45" rx="5"/><text x="250" y="63" text-anchor="middle" class="figure-value">127</text>
+<text x="32" y="102">11 月已结</text><text x="217" y="102">12 月待交</text></svg><h3>口语指代难锁真身</h3><p>员工说“砾川那批十万套”，搜到两笔 400 万。DD-088 在 11 月已结，12 月要交的是 DD-127。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="跨表规矩被切片腰斩的诊断图"><path d="M22 55h29l24-28h121l35 28-35 28H75L51 55Z" fill="url(#prism-glass)" opacity=".75"/><path class="signal-line" d="M21 55h30l25-28h118l37 28h29"/><path class="warm-line" d="m52 55 24 28h118l37-28"/><path d="M151 33v43" class="guide"/>
+<g fill="var(--accent)"><circle cx="51" cy="55" r="3"/><circle cx="231" cy="55" r="3"/></g><circle class="lit-box" cx="269" cy="55" r="19"/><circle cx="269" cy="55" r="14" fill="none" stroke="var(--line)"/><path class="signal-line" d="m261 55 5 5 11-12"/>
+<text x="79" y="49">销售流水</text><text x="79" y="73">排除条款</text><text x="237" y="100">双轨同取</text></svg><h3>跨表规矩被切片腰斩</h3><p>销售流水捞齐了，另一份通告里的定制与特价排除条款却被切丢，返利悄悄多出 12 万。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="自由心算与分母失真的诊断图"><g stroke="var(--line)" fill="var(--surface)"><path d="M18 30h52v55H18z"/><path d="M22 25h53v55H22z"/></g><path d="M27 20h38l14 15v40H27z" fill="var(--surface)" stroke="var(--brass)"/><path class="ghost" d="M65 20v15h14M35 43h33m-33 7h21m-21 8h27"/>
+<path class="signal-line" d="M81 53h139"/><path d="m106 23 10-5 12 6v58l-10 5-12-6zm59 0 10-5 12 6v58l-10 5-12-6z" fill="url(#brass-metal)" stroke="var(--brass)"/>
+<g fill="var(--surface)" stroke="var(--brass)"><circle cx="117" cy="53" r="15"/><circle cx="117" cy="53" r="12"/></g><text x="117" y="58" text-anchor="middle">收</text><circle class="pending" cx="176" cy="53" r="15"/><text x="176" y="58" text-anchor="middle">利</text><path class="warm-line" stroke-width="3" d="M221 36v34m5-34v34"/><text x="240" y="58">重算</text><text x="79" y="103">分母随提价重算</text></svg><h3>自由心算与分母失真</h3><p>前 11 月降本被年化成 108 万，商超提价后还拿旧收入当分母，冲刺表就会报出假达标。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="静态旧稿与底价裸奔的诊断图"><path class="signal-line" d="M48 55h60m82 0h20l21-25h27m-48 25 21 25h27"/><path class="ghost" stroke-dasharray="2 4" d="M258 84v17H49V71"/>
+<circle class="lit-box" cx="47" cy="55" r="17"/><path class="signal-line" d="m39 55 6 6 10-12"/>
+<rect x="112" y="29" width="79" height="44" rx="4" fill="var(--line)"/><rect class="lit-box" x="106" y="34" width="79" height="44" rx="4"/><path d="M114 43h15" class="signal-line"/><text x="146" y="62" text-anchor="middle">白名单</text>
+<g class="lit-box"><rect x="251" y="16" width="43" height="26" rx="3"/><rect x="251" y="66" width="43" height="26" rx="3"/></g><path class="ghost" d="M252 24h40m-40 50h40"/><circle cx="257" cy="20" r="1.5" fill="var(--accent)"/><circle cx="257" cy="70" r="1.5" fill="var(--accent)"/><text x="22" y="23">外发</text></svg><h3>静态旧稿与底价裸奔</h3><p>38 元废稿与 40 元现行版挤在同一目录，整表导出还会把 31.2 元内部底价发给客户。</p></article></div>
+</div></div><div class="catalog"><div class="inset"><div class="chapter-intro"><h2 id="exp-title"><span class="words">一单串八岗，</span><span class="words">从报价到复盘</span></h2></div>
+<div id="story-rail" aria-labelledby="story-title">
+  <h3 id="story-title">矩岸家居 × 砾川商贸</h3>
+  <p class="story-background">这套沙盘里，矩岸家居年营收 2.40 亿，四季度四渠道基准收入 6,000 万元、毛利 1,692 万元，毛利率 28.20%。客户砾川商贸名下有两笔未税 400 万元的订单。</p>
+  <div class="story-orders">
+    <div><b>11 月 · 已交已结</b><p><strong>DD-088</strong> 定制专供单。流水 XS-43 归在这笔旧单，月末核销时须从返利基数剔除。</p></div>
+    <div><b>12 月 · 待交</b><p><strong>DD-127</strong> 十万套 F40 专版单，含税 452 万元，原约 18 日到仓。前五棒都围绕这笔单交件。</p></div>
+  </div>
+  <div id="story-stages"></div>
+</div>
+<div class="domain-bar" role="group" aria-label="按岗位筛选"><button type="button" data-domain="all" aria-pressed="true" aria-controls="cards">按业务主线顺读 <small>08</small></button><button type="button" data-domain="sales" aria-pressed="false" aria-controls="cards">销售与商务 <small>M01·M07</small></button><button type="button" data-domain="finance" aria-pressed="false" aria-controls="cards">财务与经营分析 <small>M02·M04</small></button><button type="button" data-domain="quality" aria-pressed="false" aria-controls="cards">品控、法务与计划 <small>M03·M05·M06</small></button><button type="button" data-domain="ops" aria-pressed="false" aria-controls="cards">数字化运营 <small>M08</small></button>
+</div><div id="cards" class="cards"></div>
+<details class="audit" id="audit"><summary><strong>全链路溯源日志 <em>Audit trail</em></strong><span class="micro" id="event-count"></span></summary><div class="audit-body"><dl class="method" id="method"></dl><p class="audit-info">按单号与检查项追踪寻址、原件返回、计算、裁定与归档。日志与规则回执保存在本次演练会话内。</p><div class="audit-pages"><button id="newer">← 较新</button><span id="page-info"></span><button id="older">较早 →</button></div><div class="logview"><table><thead><tr><th>运行时刻</th><th>单号 / 把关项</th><th>站点</th><th>处理记录</th></tr></thead><tbody id="logs"></tbody></table></div></div></details></div></div>
+</section>
 <section id="foundation" class="chapter" aria-labelledby="foundation-title"><div class="inset">
-<div class="chapter-intro"><p class="eyebrow">02 // ARCHITECTURE</p><h2 id="foundation-title"><span class="words">企业活台账</span><span class="words">与业务规矩中枢</span></h2><p class="chapter-deck">用同一份页内 S01–S12 模拟账本演练四层核对。每项判断一同读取样本记录与适用规则，成稿随当前场景条件更新。</p></div>
+<div class="chapter-intro"><p class="eyebrow">03 // ARCHITECTURE</p><h2 id="foundation-title"><span class="words">企业活台账</span><span class="words">与业务规矩中枢</span></h2><p class="chapter-deck">用同一份页内 S01–S12 模拟账本演练四层核对。每项判断一同读取样本记录与适用规则，成稿随当前场景条件更新。</p></div>
 <div class="anatomy-grid"><div class="layer-tabs" role="tablist" aria-label="选择知识层" aria-orientation="vertical"><button type="button" role="tab" id="layer-tab-1" aria-controls="layer-1" aria-selected="true" tabindex="0"><b>L1</b><span>听懂行话锁真身<small lang="en">Source & Version</small></span><i aria-hidden="true">→</i></button>
 <button type="button" role="tab" id="layer-tab-2" aria-controls="layer-2" aria-selected="false" tabindex="-1"><b>L2</b><span>捞数据时带规矩<small lang="en">Policy & Scope</small></span><i aria-hidden="true">→</i></button>
 <button type="button" role="tab" id="layer-tab-3" aria-controls="layer-3" aria-selected="false" tabindex="-1"><b>L3</b><span>查数算账走代码<small lang="en">Deterministic Calculation</small></span><i aria-hidden="true">→</i></button>
@@ -2218,28 +2324,6 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 </div>
 <div class="layer-panel" role="tabpanel" id="layer-4" aria-labelledby="layer-tab-4" tabindex="0" hidden><p class="field-label">同源依据</p><p>对客字段清单、办结记录与维护工时。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>整表外发会夹带底价，按毛省工时扩面又会漏掉维护成本。</p></div><div><h3>底座交件</h3><p>样张只投影三项公开字段，按办结单号去重后扣维护工时。经销组净耗 48 分钟，联跑样本净省 36 分钟。</p></div></div><div class="capabilities"><ul><li>白名单投影</li><li>去重办结</li><li>真实净工时</li></ul></div><button class="preview" data-preview="M08.04"><span>五步依据 →</span>核算扩面净收益<b>M08.04</b></button>
 </div></div></div>
-</section>
-<section id="experiments" class="chapter" aria-labelledby="faults-title exp-title"><div id="faults" class="diagnostics"><div class="inset"><div class="chapter-intro"><p class="eyebrow">03 // SCENARIO WORKBENCH</p><h2 id="faults-title"><span class="words">企业 AI 落地的</span><span class="words">四个翻车现场</span></h2><p class="chapter-deck">原件都在，为什么一封报价、一张返利表还要返工？</p></div>
-<div class="symptoms"><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="口语指代难锁真身的诊断图"><path d="m25 66 77-23 97 25-77 23z" fill="var(--face)" opacity=".46"/>
-<g fill="url(#prism-glass)" stroke="var(--blue)" stroke-width=".75"><path d="m16 24 10-4 11 5-10 5z m0 0v5l11 5v-4m0 4 10-5v-4"/><path d="m35 52 10-4 11 5-10 5z"/><path d="m16 82 10-4 11 5-10 5z"/></g>
-<path d="M31 26c48 0 58 20 98 28M50 54c34 2 46-17 79-12M31 83c46 0 65-31 98-25" class="ghost"/>
-<path class="warm-line" stroke-dasharray="2 4" d="M30 83c50 0 69-38 101-26"/><path class="signal-line" d="M34 26c46 0 62 29 100 29h80"/>
-<path d="m124 21 11-5 27 11v45l-11 6-27-10z" fill="url(#prism-glass)" stroke="var(--accent)"/><path d="m124 21 27 11 11-5m-11 5v46" fill="none" stroke="var(--accent)"/>
-<path d="m135 28 6 3v31l-6-2z" fill="var(--blue)" opacity=".55"/>
-<g fill="url(#prism-glass)" stroke="var(--line)"><rect x="225" y="26" width="69" height="45" rx="5"/><rect x="221" y="30" width="69" height="45" rx="5"/></g>
-<rect class="lit-box" x="216" y="34" width="69" height="45" rx="5"/><text x="250" y="63" text-anchor="middle" class="figure-value">127</text>
-<text x="32" y="102">11 月已结</text><text x="217" y="102">12 月待交</text></svg><h3>口语指代难锁真身</h3><p>员工说“砾川那批十万套”，搜到两笔 400 万。DD-088 在 11 月已结，12 月要交的是 DD-127。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="跨表规矩被切片腰斩的诊断图"><path d="M22 55h29l24-28h121l35 28-35 28H75L51 55Z" fill="url(#prism-glass)" opacity=".75"/><path class="signal-line" d="M21 55h30l25-28h118l37 28h29"/><path class="warm-line" d="m52 55 24 28h118l37-28"/><path d="M151 33v43" class="guide"/>
-<g fill="var(--accent)"><circle cx="51" cy="55" r="3"/><circle cx="231" cy="55" r="3"/></g><circle class="lit-box" cx="269" cy="55" r="19"/><circle cx="269" cy="55" r="14" fill="none" stroke="var(--line)"/><path class="signal-line" d="m261 55 5 5 11-12"/>
-<text x="79" y="49">销售流水</text><text x="79" y="73">排除条款</text><text x="237" y="100">双轨同取</text></svg><h3>跨表规矩被切片腰斩</h3><p>销售流水捞齐了，另一份通告里的定制与特价排除条款却被切丢，返利悄悄多出 12 万。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="自由心算与分母失真的诊断图"><g stroke="var(--line)" fill="var(--surface)"><path d="M18 30h52v55H18z"/><path d="M22 25h53v55H22z"/></g><path d="M27 20h38l14 15v40H27z" fill="var(--surface)" stroke="var(--brass)"/><path class="ghost" d="M65 20v15h14M35 43h33m-33 7h21m-21 8h27"/>
-<path class="signal-line" d="M81 53h139"/><path d="m106 23 10-5 12 6v58l-10 5-12-6zm59 0 10-5 12 6v58l-10 5-12-6z" fill="url(#brass-metal)" stroke="var(--brass)"/>
-<g fill="var(--surface)" stroke="var(--brass)"><circle cx="117" cy="53" r="15"/><circle cx="117" cy="53" r="12"/></g><text x="117" y="58" text-anchor="middle">收</text><circle class="pending" cx="176" cy="53" r="15"/><text x="176" y="58" text-anchor="middle">利</text><path class="warm-line" stroke-width="3" d="M221 36v34m5-34v34"/><text x="240" y="58">重算</text><text x="79" y="103">分母随提价重算</text></svg><h3>自由心算与分母失真</h3><p>前 11 月降本被年化成 108 万，商超提价后还拿旧收入当分母，冲刺表就会报出假达标。</p></article><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="静态旧稿与底价裸奔的诊断图"><path class="signal-line" d="M48 55h60m82 0h20l21-25h27m-48 25 21 25h27"/><path class="ghost" stroke-dasharray="2 4" d="M258 84v17H49V71"/>
-<circle class="lit-box" cx="47" cy="55" r="17"/><path class="signal-line" d="m39 55 6 6 10-12"/>
-<rect x="112" y="29" width="79" height="44" rx="4" fill="var(--line)"/><rect class="lit-box" x="106" y="34" width="79" height="44" rx="4"/><path d="M114 43h15" class="signal-line"/><text x="146" y="62" text-anchor="middle">白名单</text>
-<g class="lit-box"><rect x="251" y="16" width="43" height="26" rx="3"/><rect x="251" y="66" width="43" height="26" rx="3"/></g><path class="ghost" d="M252 24h40m-40 50h40"/><circle cx="257" cy="20" r="1.5" fill="var(--accent)"/><circle cx="257" cy="70" r="1.5" fill="var(--accent)"/><text x="22" y="23">外发</text></svg><h3>静态旧稿与底价裸奔</h3><p>38 元废稿与 40 元现行版挤在同一目录，整表导出还会把 31.2 元内部底价发给客户。</p></article></div>
-</div></div><div class="catalog"><div class="inset"><div class="chapter-intro"><h2 id="exp-title"><span class="words">八个岗位，</span><span class="words">八份可用成稿</span></h2><p class="chapter-deck">拨动参数，对照常见错误示例与本次条件下的成稿。</p></div><p class="intro">选岗位，调条件，复制成稿。每张卡都可以回到飞轮，查看原件、算式和本次核对依据。</p>
-<div class="domain-bar" role="group" aria-label="按岗位筛选"><button type="button" data-domain="all" aria-pressed="true" aria-controls="cards">全部岗位 <small>08</small></button><button type="button" data-domain="sales" aria-pressed="false" aria-controls="cards">销售与商务 <small>M01·M07</small></button><button type="button" data-domain="finance" aria-pressed="false" aria-controls="cards">财务与经营分析 <small>M02·M04</small></button><button type="button" data-domain="quality" aria-pressed="false" aria-controls="cards">品控、法务与计划 <small>M03·M05·M06</small></button><button type="button" data-domain="ops" aria-pressed="false" aria-controls="cards">数字化运营 <small>M08</small></button>
-</div><div id="cards" class="cards"></div>
-<details class="audit" id="audit"><summary><strong>全链路溯源日志 <em>Audit trail</em></strong><span class="micro" id="event-count"></span></summary><div class="audit-body"><dl class="method" id="method"></dl><p class="audit-info">按单号与检查项追踪寻址、原件返回、计算、裁定与归档。日志与规则回执保存在本次演练会话内。</p><div class="audit-pages"><button id="newer">← 较新</button><span id="page-info"></span><button id="older">较早 →</button></div><div class="logview"><table><thead><tr><th>运行时刻</th><th>单号 / 把关项</th><th>站点</th><th>处理记录</th></tr></thead><tbody id="logs"></tbody></table></div></div></details></div></div>
 </section>
 <section id="engagement" class="chapter" aria-labelledby="engagement-title"><div class="inset">
 <div class="chapter-intro"><p class="eyebrow">04 // IMPLEMENTATION</p><h2 id="engagement-title"><span class="words">从一件每周</span><span class="words">必做的活切入</span></h2><p class="chapter-deck">用真实结案单验成稿，用扣除维护后的净工时决定何时扩面。</p></div>
@@ -2370,7 +2454,7 @@ const EvidenceLab = (() => {
     {role:'销售商务',title:'回封正式报价邮件',short:'正式报价',en:'QUOTATION',problem:'回报价邮件',
       prompt:'砾川又来催了，十万套 F40 的正式报价帮我写封邮件，报价单也一起备好，我等会儿回。',
       scene:'砾川商贸名下有两笔 400 万订单。本次报价对应 12 月待交的十万套 F40。',
-      pitfall:'正文报 40 元/套，却附上目录里 38 元的 P2 旧表。客户按附件下单，整单少报 20 万元。',
+      pitfall:'正文报 40 元/套却附上 38 元的 P2 旧表，客户若按附件下单，整单会少报 20 万元。',
       controls:[tick('clean','报价目录已移出 P2 旧附件')],
       checks:[
         check('待交单定位','S05','按客户、待交状态及十万套数量定位','DD-127 待交',f=>{const hits=f.S05.customerOrders.filter(o=>o.client===f.S05.client&&o.state==='待交'&&o.units===f.S05.units);return reading(hits.length===1&&hits[0].id===f.S05.id,hits.map(o=>o.id).join(' / ')+' · 12 月专版')}),
@@ -2390,7 +2474,7 @@ const EvidenceLab = (() => {
     {role:'跟单法务',title:'找出侧标图，拟好换版通知',short:'侧标换版',en:'CHANGE ORDER',problem:'找图拟通知',
       prompt:'砾川十万套那单要换他们自己的侧标。把对应的图找出来，顺手给车间拟条通知，省得他们翻邮件。',
       scene:'主合同已盖章。车间切换侧标前，需要单独核实本次变更补充页。',
-      pitfall:'找到新图和已盖章主合同，就通知车间即日起换标。专版补充页尚缺客户授权代表签章。',
+      pitfall:'把已签主合同当作换版授权，专版补充页还缺客户授权代表签章，就通知车间换标。',
       controls:[tick('signed','变更补充页已双签归档')],
       checks:[
         check('图单匹配','S03 S05','对照待交单与专版图号','型号与单号一致',f=>reading(activeOrder(f)?.id===f.S05.drawing.order&&activeOrder(f)?.model===f.S05.drawing.model,'DD-127 · F40 侧标图')),
@@ -2400,7 +2484,7 @@ const EvidenceLab = (() => {
     {role:'经营分析',title:'反推四季度毛利冲刺表',short:'毛利反推',en:'MARGIN BRIDGE',problem:'测毛利缺口',
       prompt:'把各部门报的年底冲刺措施并张表。老板下午就问两件事：四季度毛利能不能到 30%，12 月每项要做到多少？',
       scene:'矩岸家居年营收 2.40 亿。四季度基准毛利 1,692 万，12 月可动的只有渠道结构、未锁价商超与常规包材。',
-      pitfall:'把已入账的 99 万 ÷ 11 × 12，虚增 108 万就报达标。商超提价后还沿用 6,000 万的收入分母。',
+      pitfall:'把已入账的 99 万按 99 ÷ 11 × 12 年化，虚增 108 万，商超提价后又沿用 6,000 万的旧分母，错报达标。',
       controls:[range('transfer','经销转电商',0,0,300,'万元',1),range('raise','未锁价商超提价',0,0,3,'%',.1),range('saving','常规包材净降本',0,0,1.75,'元/套',.01),tick('strip','剔除前 11 月已入账降本年化虚报',true)],
       checks:[
         check('四渠道基准','S03','汇总四渠道净收入和毛利，重算毛利率','6,000 万 / 1,692 万',f=>{const sales=totalBy(f.S03.channels,c=>c.sales),gp=totalBy(f.S03.channels,c=>c.gp);return reading(sales===6000&&gp===1692,fmt(gp/sales*100)+'%','收入 '+f.S03.channels.map(c=>c.sales).join(' + ')+'；毛利 '+f.S03.channels.map(c=>c.gp).join(' + '))}),
@@ -2420,7 +2504,7 @@ const EvidenceLab = (() => {
     {role:'供应链计划',title:'查完排产，回客户一条微信',short:'交期回复',en:'DELIVERY',problem:'查排产回微信',
       prompt:'砾川问 18 号那批货能不能 15 号到。你看下排产，帮我回他一句微信，别写太长。',
       scene:'客户想提前到仓。两批货的最晚完工日、运输时长与改期授权共同决定回复。',
-      pitfall:'12 日完工，加两天运输，立即在群里承诺 15 日到仓。群聊请求缺少本单授权人的书面确认。',
+      pitfall:'只算了 12 日完工加两天运输，就在群里承诺 15 日到仓，漏核本单授权人的书面确认。',
       controls:[range('day','客户要求 12 月到仓日',15,10,20,'日'),select('approvedDay','档案书面批复日','none',[['none','无书面批复'],...['14','15','16'].map(day=>[day,'已书面批复 12 月 '+day+' 日'])])],
       checks:[
         check('待交数量','S03 S05 S08','合计排产批次数量，与待交订单关联','10 万套',f=>reading(f.S08.batches===2&&f.S08.scheduledUnits===activeOrder(f).units,'两批合计 10 万套')),
@@ -3231,17 +3315,44 @@ class Instrument{
   $('question-presets').innerHTML=L.modules.map((m,i)=>`<button type="button" data-question="${i}"><span>${m.id}</span>${m.role} · ${m.problem}</button>`).join('');
   $('focus-checks').innerHTML=Array.from({length:4},(_,a)=>`<button data-check="${a}" aria-pressed="false"></button>`).join('');
   const checkButtons=Array.from(document.querySelectorAll('[data-check]'));
-  $('cards').innerHTML=L.modules.map((m,i)=>`<article class="experiment" id="case-${m.id}">
+  const stages=[
+    {name:'签单、换标与印箱',steps:[
+      {i:0,name:'签单报价',scope:'砾川 12 月待交单 DD-127 · 十万套 F40',task:'给十万套 F40 报价',risk:'移出 P2 旧表，避免少报 20 万元。'},
+      {i:2,name:'侧标换版',scope:'DD-127 · 侧标专版图与变更补充页',task:'把专版侧标交给车间',risk:'先核补充页上的客户签章，再发换版通知。'},
+      {i:4,name:'外箱印前',scope:'DD-127 · F40 试验原页、外箱与商详',task:'为外箱和商详摘参数',risk:'按报告写静载 30 kg，纠正两处动载误写。'}]},
+    {name:'授信提单与排产改期',steps:[
+      {i:6,name:'授信提单',scope:'DD-127 · 含税 452 万元与客户授信台账',task:'申请 60 天账期提单',risk:'扣除已占授信 700 万元，分别核对拟付与实收。'},
+      {i:5,name:'排产改期',scope:'DD-127 · 排产批次、运输与改期授权函',task:'回复客户提前到仓的微信',risk:'最早 14 日到仓，改期还须对上书面批复日。'}]},
+    {name:'月度核销、年底冲刺与扩面复盘',steps:[
+      {i:1,name:'月度核销',scope:'砾川 11 月已结单 DD-088 / XS-43 与常规经销流水',task:'核销砾川 11 月返利',risk:'剥离定制单，拦下默认申报中多算的 12 万元。'},
+      {i:3,name:'年底冲刺',scope:'矩岸家居 · 四季度四渠道经营总账与 12 月措施',task:'反推 30% 毛利率',risk:'剔除前 11 月旧账年化，联算渠道、提价与包材。'},
+      {i:7,name:'试点复盘',scope:'F40 对客报价样张与 11 月试点工时账',task:'交报价样张与周会结论',risk:'移除 31.2 元底价，扣完维护再算净工时。'}]}
+  ];
+  const relay=stages.flatMap(stage=>stage.steps);
+  const stopLabel=step=>'第 '+(relay.indexOf(step)+1)+' 棒 · '+step.name;
+  $('story-stages').innerHTML=stages.map((stage,n)=>`<div class="story-stage"><h4><small>阶段${['一','二','三'][n]}</small>${stage.name}</h4><ol>${stage.steps.map(step=>{
+    const mod=L.modules[step.i];
+    return `<li><a id="stop-${mod.id}" data-scene href="#case-${mod.id}"><span class="stop-role">第 ${relay.indexOf(step)+1} 棒 · ${mod.id} ${mod.role}</span><strong>${step.task}</strong><span>${step.risk}</span></a></li>`;
+  }).join('')}</ol></div>`).join('');
+  $('cards').innerHTML=relay.map((step,n)=>{
+    const i=step.i,m=L.modules[i],next=relay[n+1],phase=stages.find(stage=>stage.steps.includes(step));
+    const onward=next?L.modules[next.i]:null;
+    return `<article class="experiment" id="case-${m.id}" tabindex="-1">
     <div class="card-id"><span>${m.id}　/　<b>${m.role}</b></span><span id="card-count-${i}"></span></div>
-    <h3>${m.title}</h3><p class="case-question" id="case-question-${i}"></p><p class="scenario">${m.scene}</p>
-    <p class="case-verdict" id="verdict-${i}"></p><div class="chart-well"><svg id="chart-${i}" class="micro-chart" viewBox="0 0 480 204" role="img"></svg></div>
-    <div class="controls">${m.controls.map(c=>controlMarkup(i,c)).join('')}</div>
+    <div class="case-story"><span class="story-badge">主线第 ${n+1} 棒 · ${phase.name}</span><p>关联：${step.scope}</p></div>
+    <h3>${m.title}</h3><p class="case-question" id="case-question-${i}"></p>
+    <p class="case-verdict" id="verdict-${i}"></p>
     <div class="deliverable-compare"><div class="draft-pane"><h4>常见错误示例</h4><p>${m.pitfall}</p></div>
       <div class="final-pane"><div class="delivery-head"><h4>知识底座可用成稿</h4><button type="button" class="copy-draft" data-copy="${i}" aria-live="polite">复制可用成稿</button></div>
       <div id="delivery-${i}" class="delivery-body"></div>${i===0?'<button type="button" class="file-action" data-file="quote">↓ P3 签发报价单</button>':i===7?'<button type="button" class="file-action" data-file="sample">↓ 导出对客三字段样张</button>':''}</div></div>
-    <details class="source-detail"><summary>查看本次读取的样本字段与规则原句</summary><div id="sources-${i}"></div></details>
+    <h4 class="premise-label">切换业务事实前提（实时重算成稿与下方图表）</h4>
+    <div class="controls">${m.controls.map(c=>controlMarkup(i,c)).join('')}</div>
+    <div class="chart-well"><svg id="chart-${i}" class="micro-chart" viewBox="0 0 480 204" role="img"></svg></div>
+    <details class="source-detail"><summary>查看本次读取的样本字段与规则原句</summary><p class="scenario">${m.scene}</p><div id="sources-${i}"></div></details>
     <details class="check-detail"><summary>核对四项明细</summary><table class="checks"><thead><tr><th>检查项</th><th>标准值</th><th>实测值</th><th>结果</th></tr></thead><tbody id="results-${i}"></tbody></table></details>
-    <div class="card-foot"><button class="replay" data-run="${i}"><span aria-hidden="true">▷</span> 在飞轮查看五步依据</button></div></article>`).join('');
+    <div class="card-foot"><button class="replay" data-run="${i}"><span aria-hidden="true">▷</span> 在飞轮查看五步依据</button>
+    ${onward?`<a class="next-stop" data-scene href="#case-${onward.id}">下一棒：${onward.id} ${onward.role} →</a>`:'<a class="next-stop" href="#foundation">下一幕：拆解底座架构 →</a>'}</div></article>`;
+  }).join('');
   $('method').innerHTML=L.nodes.map(n=>`<div><dt>${n.id} · ${n.code} · ${n.name}</dt><dd>${n.action}</dd></div>`).join('');
   $('matrix').innerHTML=L.modules.map((m,i)=>`<button data-focus="${i}" title="${m.id} ${m.title}" aria-label="查看${m.role}成稿依据">${m.checks.map((_,a)=>`<i id="slot-${L.slotOf(i,a)}"></i>`).join('')}</button>`).join('');
   const out=(x,y,value,anchor='start',style='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${style}">${esc(value)}</text>`;
@@ -3336,6 +3447,7 @@ class Instrument{
   const partText=part=>part.text??[part.columns,...part.rows].map(row=>row.join('\t')).join('\n');
   const tableHTML=part=>`<table><thead><tr>${part.columns.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${part.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const outcomeText=(m,a,result)=>result.measurement.text;
+  const draftMarkup=parts=>parts.map(part=>`<div class="draft-section"><h5>${esc(part.heading)}</h5>${part.rows?tableHTML(part):`<p>${esc(part.text)}</p>`}</div>`).join('');
   function renderCard(m){
     const mod=L.modules[m],p=engine.params[m],rows=previews[m],issue=rows.findIndex(r=>r.status==='FLAGGED');
     const records=L.getRecords(L.sourceSet(m),p),parts=L.deliverable(m,p);
@@ -3348,7 +3460,7 @@ class Instrument{
     const chart=$('chart-'+m);
     chart.innerHTML=charts[m](records);
     chart.setAttribute('aria-label',mod.short+'。'+rows.map(r=>r.measurement.text).join('。'));
-    $('delivery-'+m).innerHTML=parts.map(part=>`<div class="draft-section"><h5>${esc(part.heading)}</h5>${part.rows?tableHTML(part):`<p>${esc(part.text)}</p>`}</div>`).join('');
+    $('delivery-'+m).innerHTML=draftMarkup(parts);
     const card=$('case-'+mod.id);
     card.querySelector('.copy-draft').textContent='复制可用成稿';
     $('results-'+m).innerHTML=rows.map((r,i)=>`<tr><td>${mod.checks[i].name}</td><td>${esc(r.basis.text)}</td><td>${esc(r.measurement.text)}</td><td><span class="badge ${r.status==='VERIFIED'?'okay':'warn'}">${r.status}</span></td></tr>`).join('');
@@ -3366,16 +3478,24 @@ class Instrument{
       link.href=url;link.download=isQuote?'DD-127_F40_P3_签发报价单.txt':'砾川_F40_对客报价样张.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
       return;
     }
-    const m=Number(button.dataset.copy),snapshot=drafts[m];
+    await copyDraft(button,Number(button.dataset.copy));
+  });
+  async function copyDraft(button,m){
+    const snapshot=drafts[m];
     const value=snapshot.map(part=>snapshot.length===1?partText(part):part.heading+'\n'+partText(part)).join('\n\n');
     try{
       await navigator.clipboard.writeText(value);
-      if(snapshot===drafts[m])button.textContent='已复制 ✓';
+      if(snapshot===drafts[m]&&(button!==$('preview-copy')||previewParts===snapshot))button.textContent='已复制 ✓';
     }catch{
-      const range=document.createRange();range.selectNodeContents($('delivery-'+m));
+      if(button===$('preview-copy')){
+        if(previewParts!==snapshot)return;
+        $('preview-draft').innerHTML=draftMarkup(snapshot);
+      }
+      const range=document.createRange();range.selectNodeContents(button===$('preview-copy')?$('preview-draft'):$('delivery-'+m));
       const sel=getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent='已选中，可手动复制';
     }
-  });
+  }
+  $('preview-copy').addEventListener('click',()=>copyDraft($('preview-copy'),engine.job.m));
 
   function totals(){
     const all=previews.flat(),pass=all.filter(r=>r.status==='VERIFIED').length;
@@ -3401,6 +3521,21 @@ class Instrument{
   }
   let lastInletDoc=null;
   let hudKey='',questionError=false;
+  let previewParts=null;
+  function syncPreview(m,question){
+    const mod=L.modules[m],step=relay.find(s=>s.i===m);
+    $('hero-story-preview').hidden=questionError;
+    if(questionError)return;
+    $('preview-question').textContent=question||currentQuestion(m);
+    if(previewParts===drafts[m])return;
+    previewParts=drafts[m];
+    $('preview-position').textContent=stopLabel(step);
+    $('preview-role').textContent=mod.role+'的派活原话';
+    $('preview-pitfall').textContent=mod.pitfall;
+    // The margin brief shows the action table and the decision. Its baseline is in the card.
+    $('preview-draft').innerHTML=draftMarkup(m===3?previewParts.slice(1):previewParts);
+    $('preview-copy').textContent='复制成稿';
+  }
   function syncHud(idx){
     const {m,a}=L.slots[idx],module=L.modules[m],f=engine.focus;
     const row=module.checks.map((_,i)=>engine.ledger[L.slotOf(m,i)]);
@@ -3408,6 +3543,7 @@ class Instrument{
     const key=[idx,f?f.held?'held':'focus':'scan',...row.map(r=>r?.doc),record?.receipt,engine.phase,job.doc,job.stage,job?.verdict?.status,engine.revision[m]].join('|');
     if(key===hudKey)return;
     hudKey=key;
+    syncPreview(m,f?.question);
     if(!questionError)$('active-premises').textContent='当前采用前提 ｜ '+premises[m]+(premiseNote?'。'+premiseNote:'');
     $('focus-title').textContent=module.id+' '+module.title;
     $('question-receipt').hidden=!f?.question||questionError;
@@ -3427,6 +3563,7 @@ class Instrument{
       const selected=!!f&&i===m;
       b.setAttribute('aria-pressed',String(selected&&f.question===b.title));
       $('case-'+L.modules[i].id).classList.toggle('selected',selected);
+      $('stop-'+L.modules[i].id).setAttribute('aria-current',selected?'step':'false');
     });
     checkButtons.forEach((button,i)=>{
       const status=i===a?record?.status:row[i]?.status;
@@ -3453,7 +3590,7 @@ class Instrument{
     const written=e.locked?j.written:null;
     lens.dataset.state=written?written.status:e.phase;
     $('lens-doc').textContent=j.doc+'  /  '+e.phase;
-    $('lens-title').textContent=j.key+' · '+j.check.name;
+    $('lens-title').textContent=j.key+' · '+L.modules[j.m].role+' · '+j.check.name;
     $('lens-hold').hidden=!e.reading;
     $('lens-step').textContent=['01 拆解','02 取证 '+ids.join('+'),'03 精算','04 核对','05 归档'][e.locked?Math.max(0,j.stage):0];
     let action='差速寻道 · 正在定位 '+sourceIds+' 原件';
@@ -3603,7 +3740,7 @@ class Instrument{
   function submitQuestion(raw,preset=null){
     const q=raw.trim(),route=preset===null?routeQuestion(q):{m:preset,a:3,params:{}};
     questionError=Boolean(route.error);
-    if(questionError){$('active-premises').textContent='当前输入未采用场景前提，未生成本次成稿。';$('question-delivery').hidden=true;$('question-status').dataset.state='';$('question-status').textContent=route.error;$('question-receipt').hidden=true;return}
+    if(questionError){$('hero-story-preview').hidden=true;$('active-premises').textContent='当前输入未采用场景前提，未生成本次成稿。';$('question-delivery').hidden=true;$('question-status').dataset.state='';$('question-status').textContent=route.error;$('question-receipt').hidden=true;return}
     const {m,a}=route,params={...L.defaults()[m],...route.params};
     premiseNote=preset!==null?'':m===2?'签章状态未从自由文本自动采信，按默认【待客方签回】核算；如需模拟已双签请切换卡片控件':
       m===5?'书面授权须在档案控件中核选具体批复日期':m===6?'自由文本仅作条件测算，模拟实收须在卡片中确认到账':'其余条件采用本场景默认值，具体状态以卡片控件为准';
@@ -3709,7 +3846,7 @@ class Instrument{
     engine.reading=readers.size>0;
     sync(true);
   }
-  for(const id of ['readout-lens','focus-hud']){
+  for(const id of ['readout-lens','hero-story-preview','focus-hud']){
     const reader=$(id);
     reader.addEventListener('pointerenter',ev=>{if(ev.pointerType!=='touch')hold(id,true)});
     reader.addEventListener('pointerleave',()=>hold(id,false));
@@ -3762,7 +3899,17 @@ class Instrument{
     }
   }
   $('question-delivery').addEventListener('click',()=>revealCase($('question-delivery').hash));
-  $('focus-card').addEventListener('click',()=>revealCase($('focus-card').hash));
+  document.querySelectorAll('[data-scene]').forEach(link=>link.addEventListener('click',ev=>{
+    if(ev.button>0||ev.ctrlKey||ev.shiftKey||ev.metaKey||ev.altKey)return;
+    ev.preventDefault();
+    const hash=link.hash;
+    revealCase(hash);
+    focusModule(L.modules.findIndex(mod=>hash==='#case-'+mod.id));
+    if(location.hash!==hash)history.pushState(null,'',hash);
+    const card=$(hash.slice(1));
+    card.focus({preventScroll:true});
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
   const navLinks = Array.from(document.querySelectorAll('.nav a'));
   const chapters = navLinks.map(link => $(link.hash.slice(1)));
   const mast = document.querySelector('header');
@@ -3783,7 +3930,11 @@ class Instrument{
   window.addEventListener('resize',updateNav);
   updateNav();
   let last=null;
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=null;if(visible)optic.draw()}).observe($('viewport'));
+  new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting;
+    last=null;
+    if(visible)optic.draw();
+  }).observe($('viewport'));
   function frame(t){
     const moving=!engine.focus?.held||engine.photons.some(p=>p.end>engine.lightTime);
     const elapsed=last===null?0:Math.min(t-last,150);
@@ -3795,7 +3946,10 @@ class Instrument{
   document.addEventListener('visibilitychange',()=>{last=null});
   function openAuditHash(){
     if(location.hash==='#audit') $('audit').open=true;
-    revealCase(location.hash,true);
+    if(/^#case-M0[1-8]$/.test(location.hash)){
+      revealCase(location.hash,true);
+      focusModule(L.modules.findIndex(mod=>location.hash==='#case-'+mod.id));
+    }
   }
   window.addEventListener('hashchange',openAuditHash);
   openAuditHash();
