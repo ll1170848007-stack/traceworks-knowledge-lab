@@ -2129,6 +2129,13 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 
 
 #question-delivery{color:var(--pass-type);font:650 15px/22px var(--sans);text-decoration:underline;text-underline-offset:3px}
+#simulation-scope,#active-premises {margin:0;color:var(--body);font:500 14px/1.5 var(--sans);overflow-wrap:anywhere}
+#simulation-scope {padding:6px 10px;border-left:3px solid var(--accent);background:var(--deck);color:var(--ink)}
+#active-premises {padding:5px 0 8px}
+.source-detail {margin:12px 0;color:var(--body);font:400 16px/1.6 var(--sans)}
+.source-detail summary {cursor:pointer;color:var(--label);font-weight:600}
+.source-detail p {margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:699px){.hero .question-dock{order:1}.hero .hero-flywheel{order:2}.hero .console-lead{order:3}.question-presets{grid-template-rows:auto}}
 </style></head>
 <body><header><div class="shell mast"><a class="brand" href="#console"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 25 13 5h5L7 25Zm9 0L22 5h5L16 25ZM3 29h22"/></svg><span>Traceworks</span><small>知识生产力实验室</small></a>
 <nav class="nav" aria-label="章节导航">
@@ -2153,9 +2160,11 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <div class="hero-copy"><div class="hero-intro"><p class="micro">01 // KNOWLEDGE ENGINE · 矩岸家居业务知识底座</p>
 <h1 id="main-title" tabindex="-1"><span class="headline"><span class="words">让业务知识库</span><em class="words">真正转起来<span class="punct">，</span></em></span><span class="promise"><span class="words">把 AI 变成</span><strong class="words">拿来就能用</strong><span class="words">的生产力</span></span></h1>
 <p class="console-lead"><span class="sentence">员工照常派活，AI 把可直接使用的成稿交回来。</span><span class="sentence">矩岸家居的活台账与业务规矩，管着每封报价、每笔返利和每一次改期。</span></p></div>
-<div class="metrics" aria-label="当前条件下的结果"><div class="asset-totals"><div class="metric"><b>12</b><small>同源账本与规矩</small></div><div class="metric"><b>08</b><small>岗位日常派活</small></div><div class="metric"><b id="total">—</b><small>后台核对项</small></div></div><div class="outcomes"><div class="metric"><b id="passed">—</b><small>已核对对齐</small></div><div class="metric"><b id="flagged">—</b><small>已替你排雷</small></div></div></div>
+<div class="metrics" aria-label="当前条件下的结果"><div class="asset-totals"><div class="metric"><b>12</b><small>同源账本与规矩</small></div><div class="metric"><b>08</b><small>岗位日常派活</small></div><div class="metric"><b id="total">—</b><small>页内核对项</small></div></div><div class="outcomes"><div class="metric"><b id="passed">—</b><small>已核对对齐</small></div><div class="metric"><b id="flagged">—</b><small>已替你排雷</small></div></div></div>
 <form id="question-form" class="question-dock" aria-labelledby="question-label">
 <label id="question-label" for="question-input"><span class="prompt-lamp" aria-hidden="true"></span><span lang="en">PROMPT //</span> 今天让 AI 帮你干件什么活？</label>
+<p id="simulation-scope">交互模拟演示 ｜ 8 个预设业务场景 ｜ 使用页内虚构账本（S01–S12），未连接真实 AI 或企业正式数据</p>
+<p id="active-premises"></p>
 <div class="question-entry"><input id="question-input" type="text" maxlength="240" autocomplete="off" required placeholder="例如：砾川返利报 24 万，帮我拉表"><button type="submit">帮我出活 <span aria-hidden="true">↵</span></button></div>
 <div id="question-presets" class="question-presets" aria-label="八个岗位日常任务"></div>
 <div class="question-feedback"><p id="question-status" role="status"></p><a id="question-receipt" href="#focus-hud" hidden>看五步依据 ↓</a><a id="question-delivery" href="#case-M01" hidden>取可用成稿 ↓</a></div></form>
@@ -2182,7 +2191,7 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <div class="telemetry"><div><div class="mini-head"><b>现在查哪项</b><span>READHEAD</span></div><div class="capture"><strong id="read-slot">—</strong><span id="read-name">—</span></div><div class="read-detail" id="read-state">—</div></div><div><div class="mini-head"><b>差速传动</b><span title="在轮盘上滚动以逐槽检阅，点击继续返回当前单据">滚轮拨盘 ↕</span></div><div class="gears"><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-inner" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>正向寻道</b><small id="inner-deg">内环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-middle" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>反向寻道</b><small id="middle-deg">中环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-outer" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>9° / 格</b><small id="outer-deg">外环</small></div></div></div><div><div class="mini-head"><b>场景检查矩阵</b><span id="written-count">— / 32</span></div><div class="matrix" id="matrix"></div><div class="read-detail">□ 待重算　<span class="okay">■</span> 已对齐　<span class="warn">■</span> 已排雷</div></div></div></figcaption></figure>
 </section>
 <section id="foundation" class="chapter" aria-labelledby="foundation-title"><div class="inset">
-<div class="chapter-intro"><p class="eyebrow">02 // ARCHITECTURE</p><h2 id="foundation-title"><span class="words">企业活台账</span><span class="words">与业务规矩中枢</span></h2><p class="chapter-deck">一句日常派活，经过四层核对，变成可复制、可外发、可上会的交件。</p></div>
+<div class="chapter-intro"><p class="eyebrow">02 // ARCHITECTURE</p><h2 id="foundation-title"><span class="words">企业活台账</span><span class="words">与业务规矩中枢</span></h2><p class="chapter-deck">用同一份页内 S01–S12 模拟账本演练四层核对。每项判断一同读取样本记录与适用规则，成稿随当前场景条件更新。</p></div>
 <div class="anatomy-grid"><div class="layer-tabs" role="tablist" aria-label="选择知识层" aria-orientation="vertical"><button type="button" role="tab" id="layer-tab-1" aria-controls="layer-1" aria-selected="true" tabindex="0"><b>L1</b><span>听懂行话锁真身<small lang="en">Source & Version</small></span><i aria-hidden="true">→</i></button>
 <button type="button" role="tab" id="layer-tab-2" aria-controls="layer-2" aria-selected="false" tabindex="-1"><b>L2</b><span>捞数据时带规矩<small lang="en">Policy & Scope</small></span><i aria-hidden="true">→</i></button>
 <button type="button" role="tab" id="layer-tab-3" aria-controls="layer-3" aria-selected="false" tabindex="-1"><b>L3</b><span>查数算账走代码<small lang="en">Deterministic Calculation</small></span><i aria-hidden="true">→</i></button>
@@ -2201,13 +2210,13 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <g transform="translate(9 215)"><g class="schema-layer" role="button" id="plate-4" aria-label="L4 交活安全算净账" aria-controls="layer-4" aria-pressed="false" tabindex="0">
 <path class="wafer-side" d="m27 27 101 35 105-36v9L128 71 27 36Z"/><path class="wafer-top" d="m27 27 104-35 102 34-105 36Z"/><path d="m27 27 104-35 102 34-105 36Z" fill="url(#etch)"/><path d="m38 27 93-31 90 30-93 32Z" fill="none" stroke="var(--body)" stroke-opacity=".73" stroke-width=".8"/><path d="m32 34 95 33m9-2 90-31" stroke="var(--accent)" stroke-opacity=".5" fill="none"/><path d="m43 38 14 5m4 1.2 3 1m4 1.3 7 2.4" stroke="var(--high)" stroke-width="2"/>
 <g class="wafer-art"><path d="m95 22 34-11 37 13-34 11z m15 0 19-7 22 8-19 7z m-16 5-19 6 16 6m75-15 19-6-16-6"/><circle cx="91" cy="39" r="3"/><circle cx="169" cy="12" r="3"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L4</text><text x="250" y="51">交活安全算净账</text></g></g></svg></div>
-<div class="layer-panel" role="tabpanel" id="layer-1" aria-labelledby="layer-tab-1" tabindex="0"><p class="field-label">同源依据</p><p>砾川订单、F40 报价目录与 11 月生效价盘。</p><div class="layer-compare"><div><h3>普通 AI 初稿</h3><p>搜“砾川 400 万”会同时命中 11 月已结和 12 月待交单，P2 废稿也会排在 P3 旁边。</p></div><div><h3>底座交件</h3><p>按客户别称、批次和履约状态锁定 DD-127，压低历史报价权重，附件只取 P3。</p></div></div><div class="capabilities"><ul><li>别称映射</li><li>履约状态</li><li>版本降权</li></ul></div><button class="preview" data-preview="M01.04"><span>五步依据 →</span>核对报价附件<b>M01.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-1" aria-labelledby="layer-tab-1" tabindex="0"><p class="field-label">同源依据</p><p>砾川订单、F40 报价目录与 11 月生效价盘。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>搜“砾川 400 万”会同时命中 11 月已结和 12 月待交单，P2 废稿也会排在 P3 旁边。</p></div><div><h3>底座交件</h3><p>按客户别称、批次和履约状态锁定 DD-127，压低历史报价权重，附件只取 P3。</p></div></div><div class="capabilities"><ul><li>别称映射</li><li>履约状态</li><li>版本降权</li></ul></div><button class="preview" data-preview="M01.04"><span>五步依据 →</span>核对报价附件<b>M01.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-2" aria-labelledby="layer-tab-2" tabindex="0" hidden><p class="field-label">同源依据</p><p>11 月销售流水、核销明细与返利口径通告。</p><div class="layer-compare"><div><h3>普通 AI 初稿</h3><p>只取销售流水，XS-43 的定制专供就会混入经销返利。</p></div><div><h3>底座交件</h3><p>事实与规则双轨同召回（with_rules），拿到账单时已带上特价和定制排除条款；查交期时带上书面改期规则。</p></div></div><div class="capabilities"><ul><li>逐行核销</li><li>例外条款</li><li>双轨召回</li></ul></div><button class="preview" data-preview="M02.04"><span>五步依据 →</span>核对返利差额<b>M02.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-2" aria-labelledby="layer-tab-2" tabindex="0" hidden><p class="field-label">同源依据</p><p>11 月销售流水、核销明细与返利口径通告。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>只取销售流水，XS-43 的定制专供就会混入经销返利。</p></div><div><h3>底座交件</h3><p>本页从 S01–S12 模拟样本中一同读取记录与规则字段。核销时逐行排除特价、定制交易，改期时核对档案中的书面批复。</p></div></div><div class="capabilities"><ul><li>逐行核销</li><li>例外条款</li><li>双轨召回</li></ul></div><button class="preview" data-preview="M02.04"><span>五步依据 →</span>核对返利差额<b>M02.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-3" aria-labelledby="layer-tab-3" tabindex="0" hidden><p class="field-label">同源依据</p><p>四渠道总账、12 月措施表与前 11 月采购降本明细。</p><div class="layer-compare"><div><h3>普通 AI 初稿</h3><p>把 99 万历史降本直接年化，再用旧分母报毛利率，三项措施的真实缺口被掩盖。</p></div><div><h3>底座交件</h3><p>从结构化底表取数，用代码重算措施增量与收入。提价后目标毛利随收入变为 1,809 万元。</p></div></div><div class="capabilities"><ul><li>结构化底表</li><li>同步重算</li><li>目标反推</li></ul></div><button class="preview" data-preview="M04.04"><span>五步依据 →</span>查看毛利反推<b>M04.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-3" aria-labelledby="layer-tab-3" tabindex="0" hidden><p class="field-label">同源依据</p><p>四渠道总账、12 月措施表与前 11 月采购降本明细。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>把 99 万历史降本直接年化，再用旧分母报毛利率，三项措施的真实缺口被掩盖。</p></div><div><h3>底座交件</h3><p>从结构化底表取数，用代码重算措施增量与收入。提价后目标毛利随收入变为 1,809 万元。</p></div></div><div class="capabilities"><ul><li>结构化底表</li><li>同步重算</li><li>目标反推</li></ul></div><button class="preview" data-preview="M04.04"><span>五步依据 →</span>查看毛利反推<b>M04.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-4" aria-labelledby="layer-tab-4" tabindex="0" hidden><p class="field-label">同源依据</p><p>对客字段清单、办结记录与维护工时。</p><div class="layer-compare"><div><h3>普通 AI 初稿</h3><p>整表外发会夹带底价，按毛省工时扩面又会漏掉维护成本。</p></div><div><h3>底座交件</h3><p>样张只投影三项公开字段，按办结单号去重后扣维护工时。经销组净耗 48 分钟，联跑样本净省 36 分钟。</p></div></div><div class="capabilities"><ul><li>白名单投影</li><li>去重办结</li><li>真实净工时</li></ul></div><button class="preview" data-preview="M08.04"><span>五步依据 →</span>核算扩面净收益<b>M08.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-4" aria-labelledby="layer-tab-4" tabindex="0" hidden><p class="field-label">同源依据</p><p>对客字段清单、办结记录与维护工时。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>整表外发会夹带底价，按毛省工时扩面又会漏掉维护成本。</p></div><div><h3>底座交件</h3><p>样张只投影三项公开字段，按办结单号去重后扣维护工时。经销组净耗 48 分钟，联跑样本净省 36 分钟。</p></div></div><div class="capabilities"><ul><li>白名单投影</li><li>去重办结</li><li>真实净工时</li></ul></div><button class="preview" data-preview="M08.04"><span>五步依据 →</span>核算扩面净收益<b>M08.04</b></button>
 </div></div></div>
 </section>
 <section id="experiments" class="chapter" aria-labelledby="faults-title exp-title"><div id="faults" class="diagnostics"><div class="inset"><div class="chapter-intro"><p class="eyebrow">03 // SCENARIO WORKBENCH</p><h2 id="faults-title"><span class="words">企业 AI 落地的</span><span class="words">四个翻车现场</span></h2><p class="chapter-deck">原件都在，为什么一封报价、一张返利表还要返工？</p></div>
@@ -2227,7 +2236,7 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <circle class="lit-box" cx="47" cy="55" r="17"/><path class="signal-line" d="m39 55 6 6 10-12"/>
 <rect x="112" y="29" width="79" height="44" rx="4" fill="var(--line)"/><rect class="lit-box" x="106" y="34" width="79" height="44" rx="4"/><path d="M114 43h15" class="signal-line"/><text x="146" y="62" text-anchor="middle">白名单</text>
 <g class="lit-box"><rect x="251" y="16" width="43" height="26" rx="3"/><rect x="251" y="66" width="43" height="26" rx="3"/></g><path class="ghost" d="M252 24h40m-40 50h40"/><circle cx="257" cy="20" r="1.5" fill="var(--accent)"/><circle cx="257" cy="70" r="1.5" fill="var(--accent)"/><text x="22" y="23">外发</text></svg><h3>静态旧稿与底价裸奔</h3><p>38 元废稿与 40 元现行版挤在同一目录，整表导出还会把 31.2 元内部底价发给客户。</p></article></div>
-</div></div><div class="catalog"><div class="inset"><div class="chapter-intro"><h2 id="exp-title"><span class="words">八个岗位，</span><span class="words">八份可用成稿</span></h2><p class="chapter-deck">拨动参数，对照普通 AI 的初稿与员工最后拿到手的成稿。</p></div><p class="intro">选岗位，调条件，复制成稿。每张卡都可以回到飞轮，查看原件、算式和本次核对依据。</p>
+</div></div><div class="catalog"><div class="inset"><div class="chapter-intro"><h2 id="exp-title"><span class="words">八个岗位，</span><span class="words">八份可用成稿</span></h2><p class="chapter-deck">拨动参数，对照常见错误示例与本次条件下的成稿。</p></div><p class="intro">选岗位，调条件，复制成稿。每张卡都可以回到飞轮，查看原件、算式和本次核对依据。</p>
 <div class="domain-bar" role="group" aria-label="按岗位筛选"><button type="button" data-domain="all" aria-pressed="true" aria-controls="cards">全部岗位 <small>08</small></button><button type="button" data-domain="sales" aria-pressed="false" aria-controls="cards">销售与商务 <small>M01·M07</small></button><button type="button" data-domain="finance" aria-pressed="false" aria-controls="cards">财务与经营分析 <small>M02·M04</small></button><button type="button" data-domain="quality" aria-pressed="false" aria-controls="cards">品控、法务与计划 <small>M03·M05·M06</small></button><button type="button" data-domain="ops" aria-pressed="false" aria-controls="cards">数字化运营 <small>M08</small></button>
 </div><div id="cards" class="cards"></div>
 <details class="audit" id="audit"><summary><strong>全链路溯源日志 <em>Audit trail</em></strong><span class="micro" id="event-count"></span></summary><div class="audit-body"><dl class="method" id="method"></dl><p class="audit-info">按单号与检查项追踪寻址、原件返回、计算、裁定与归档。日志与规则回执保存在本次演练会话内。</p><div class="audit-pages"><button id="newer">← 较新</button><span id="page-info"></span><button id="older">较早 →</button></div><div class="logview"><table><thead><tr><th>运行时刻</th><th>单号 / 把关项</th><th>站点</th><th>处理记录</th></tr></thead><tbody id="logs"></tbody></table></div></div></details></div></div>
@@ -2280,9 +2289,9 @@ const EvidenceLab = (() => {
     S07:p=>({months:11,booked:99,transfer:p.transfer,raise:p.raise,saving:p.saving,strip:p.strip,
       maxTransfer:300,maxRaise:3,maxSaving:1.75,unlockedSales:1000,regularUnits:240000}),
     S08:p=>({batches:2,scheduledUnits:100000,lastEnd:12,transit:2,requested:p.day}),
-    S09:p=>({limit:1000,used:700,percent:p.prepay,term:60,approvedTerm:60,minDeposit:30}),
+    S09:p=>({limit:1000,used:700,percent:p.prepay,received:p.received,term:60,approvedTerm:60,minDeposit:30}),
     S10:()=>({cost:31.2,regularPack:true,publicFields:['型号','未税单价','数量'],signer:'内部签发人'}),
-    S11:p=>({creditApproval:{order:'DD-127',days:60},changeSeal:'客户授权代表',loadTerm:'静载',reschedule:'本单授权人书面确认',letter:p.written?{order:'DD-127',day:p.day,authorized:true}:null}),
+    S11:p=>({creditApproval:{order:'DD-127',days:60},changeSeal:'客户授权代表',loadTerm:'静载',reschedule:'本单授权人书面确认',letter:['14','15','16'].includes(p.approvedDay)?{order:'DD-127',day:Number(p.approvedDay),authorized:true}:null}),
     S12:p=>{
       const joint=p.pack==='joint',n=joint?44:36;
       const tickets=Array.from({length:n},(_,i)=>({id:'BJ-'+pad(i+1),closed:true,kind:'业务',month:11}));
@@ -2330,10 +2339,19 @@ const EvidenceLab = (() => {
   }
   function credit(f){
     const tax=round(f.S05.net*(1+f.S05.taxRate)),available=f.S09.limit-f.S09.used;
-    const paid=round(tax*f.S09.percent/100),balance=round(tax-paid),room=round(available-balance);
+    const deposit=round(tax*f.S09.percent/100),balance=round(tax-deposit),room=round(available-balance);
     const whole=Math.ceil((tax-available)*100/tax);
-    return {tax,available,paid,balance,room,whole,used:round(f.S09.used+balance)};
+    const received=f.S09.received===true;
+    return {tax,available,deposit,paid:received?deposit:0,balance,room,whole,received,
+      cleared:received&&room>=0&&f.S09.percent>=f.S09.minDeposit,used:round(f.S09.used+balance)};
   }
+  function pendingPayment(f,d){
+    const exposure=d.room<0?'即使到账仍差 '+wan(-d.room):'到账后可进入 '+wan(d.available)+'额度内，余 '+wan(d.room);
+    return '按拟预付 '+f.S09.percent+'% 测算应付 '+wan(d.deposit)+'、尾款 '+wan(d.balance)+'（'+exposure+'）。当前款项尚未实收到账，待财务确认到账'+(d.room<0?'并补足额度缺口':'')+'后方可提单。';
+  }
+  const marginLimit='该 30.00% 结果要求三项措施全部兑现至 12 月上限（300 万 / 3% / 1.75 元），当前无缓冲余量';
+  const pilotResult=d=>'本样本净省 '+d.net+' 分钟，出现正收益，可继续小范围验证';
+  const dateMismatch=f=>'现有书面授权仅批复 12 月 '+f.S11.letter.day+' 日，改为 '+f.S08.requested+' 日须重新书面确认，暂按原约 '+f.S05.originalDay+' 日保底';
   function sample(f){
     const row={'型号':f.S01.model,'未税单价':fmt(f.S01.prices[f.S01.signedVersion])+' 元/套','数量':f.S01.units,'底价':f.S10.cost,'签批人':f.S10.signer};
     return Object.fromEntries(f.S10.publicFields.map(key=>[key,row[key]]));
@@ -2388,7 +2406,7 @@ const EvidenceLab = (() => {
         check('四渠道基准','S03','汇总四渠道净收入和毛利，重算毛利率','6,000 万 / 1,692 万',f=>{const sales=totalBy(f.S03.channels,c=>c.sales),gp=totalBy(f.S03.channels,c=>c.gp);return reading(sales===6000&&gp===1692,fmt(gp/sales*100)+'%','收入 '+f.S03.channels.map(c=>c.sales).join(' + ')+'；毛利 '+f.S03.channels.map(c=>c.gp).join(' + '))}),
         check('可执行范围','S07 S10','检查可迁移收入、未锁价池与常规包材数量','12 月可执行',f=>{const s=f.S07;return reading(f.S10.regularPack&&s.transfer<=s.maxTransfer&&s.raise<=s.maxRaise&&s.saving<=s.maxSaving,'300 万 / 3% / 1.75 元','未锁价收入 1,000 万；常规包材 24 万套')}),
         check('历史降本剥离','S07','区分已入账降本与 12 月新增','历史新增计零',f=>reading(f.S07.strip,f.S07.strip?'99 万已入账，新增为零':'纠正草稿，移除年化 108 万')),
-        check('毛利目标反推','S02 S03 S07 S10','渠道毛利增量＋提价＋包材净降，按新收入计算','四季度毛利率 ≥ 30%',f=>{const d=margin(f);return reading(d.gap<=0,d.gap<=0?'1,809 ÷ 6,030 = 30.00% 达标':`剔除年化 ${d.annualized} 万后 ${d.rateText}%，仍差 ${fmt(d.gap)} 万；提价 3% 共需补 ${d.fullRequired} 万`,`${d.gp} ÷ ${d.revenue} = ${d.rateText}%`)})]},
+        check('毛利目标反推','S02 S03 S07 S10','渠道毛利增量＋提价＋包材净降，按新收入计算','四季度毛利率 ≥ 30%',f=>{const d=margin(f);return reading(d.gap<=0,d.gap<=0?'1,809 ÷ 6,030 = 30.00% 达标。'+marginLimit:`剔除年化 ${d.annualized} 万后 ${d.rateText}%，仍差 ${fmt(d.gap)} 万；提价 3% 共需补 ${d.fullRequired} 万`,`${d.gp} ÷ ${d.revenue} = ${d.rateText}%`)})]},
     {role:'印前品控',title:'从试验原页摘出箱稿参数',short:'承重参数',en:'PRINT PROOF',problem:'摘承重参数',
       prompt:'把 F40 那份检测报告找给我，外箱侧面和详情页各给我一句承重说明，设计下午要排版。',
       scene:'外箱与商详共用 F40 报告。承重数值和试验工况要一起交给设计。',
@@ -2403,22 +2421,22 @@ const EvidenceLab = (() => {
       prompt:'砾川问 18 号那批货能不能 15 号到。你看下排产，帮我回他一句微信，别写太长。',
       scene:'客户想提前到仓。两批货的最晚完工日、运输时长与改期授权共同决定回复。',
       pitfall:'12 日完工，加两天运输，立即在群里承诺 15 日到仓。群聊请求缺少本单授权人的书面确认。',
-      controls:[range('day','客户要求 12 月到仓日',15,10,20,'日'),tick('written','本单授权人已书面确认所选日期')],
+      controls:[range('day','客户要求 12 月到仓日',15,10,20,'日'),select('approvedDay','档案书面批复日','none',[['none','无书面批复'],...['14','15','16'].map(day=>[day,'已书面批复 12 月 '+day+' 日'])])],
       checks:[
         check('待交数量','S03 S05 S08','合计排产批次数量，与待交订单关联','10 万套',f=>reading(f.S08.batches===2&&f.S08.scheduledUnits===activeOrder(f).units,'两批合计 10 万套')),
         check('最早到仓','S08','末批完工日加运输天数',()=>ref(14,'12 月 14 日'),f=>{const end=f.S08.lastEnd;return reading(end+f.S08.transit,'12 月 '+(end+f.S08.transit)+' 日',end+' 日完工 + '+f.S08.transit+' 天运输')}),
         check('原约与授权','S05 S11','定位合同交期和有效授权规则','合同与规则齐全',f=>reading(f.S05.originalDay===18&&!!f.S11.reschedule,'原约 18 日 · 改期须书面授权')),
-        check('到仓回复','S05 S08 S11','先核可达日期，再核授权人与书面日期','可达且改期有据',f=>{const d=schedule(f);return reading(d.feasible&&(d.same||d.authorized),!d.feasible?`${d.day} 日不可达，最早 ${d.earliest} 日`:d.same?'按原约 18 日到仓':d.authorized?`已书面确认 ${d.day} 日到仓`:`${d.day} 日可达，待授权函前保留 18 日`)})]},
+        check('到仓回复','S05 S08 S11','先核可达日期，再核授权人与书面日期','可达且改期有据',f=>{const d=schedule(f);return reading(d.feasible&&(d.same||d.authorized),!d.feasible?`${d.day} 日不可达，最早 ${d.earliest} 日`:d.same?'按原约 18 日到仓':d.authorized?`已书面确认 ${d.day} 日到仓`:f.S11.letter?dateMismatch(f):`${d.day} 日可达，待授权函前保留 18 日`)})]},
     {role:'商务内勤',title:'查清长账期的提单条件',short:'授信提单',en:'CREDIT TERMS',problem:'查账期写提单条件',
-      prompt:'砾川这笔 452 万想做 60 天账期，客户说先付三成。帮我查下公司规定，这单怎么提？给我一段能转给业务的话。',
-      scene:'60 天特批已齐。按含税订单、实收预付款和实时占用计算本单可用额度。',
+      prompt:'砾川这笔 452 万想做 60 天账期，三成定金已实收到账。帮我查下公司规定，这单怎么提？给我一段能转给业务的话。',
+      scene:'60 天特批已齐。按含税订单、实收预付款和样本中的已占额度计算本单可用额度。',
       pitfall:'看到 60 天特批与三成定金就答复可提单，忽略 ERP 内已占用的 700 万授信。',
-      controls:[range('prepay','实收预付款比例',30,0,100,'%',1)],
+      controls:[range('prepay','预付款比例',30,0,100,'%',1),tick('received','预付款已实收到账',true)],
       checks:[
         check('含税金额','S03 S05','从待交单未税金额按 13% 税率还原',()=>ref(452,'含税 452 万'),f=>{const n=round(activeOrder(f).net*(1+f.S05.taxRate));return reading(n,wan(n),'400 × 1.13 = 452 万')}),
         check('账期特批','S09 S11','核对本单账期与授权特批','60 天已特批',f=>reading(f.S09.term===f.S09.approvedTerm&&f.S11.creditApproval.days===f.S09.term&&f.S11.creditApproval.order==='DD-127','60 天特批已齐')),
         check('可用授信','S09','授信上限减去已占用金额',()=>ref(300,'可用 300 万'),f=>reading(f.S09.limit-f.S09.used,'1,000 − 700 = 300 万')),
-        check('尾款敞口','S05 S09','含税额扣实收定金，尾款与剩余额度比较','尾款不超 300 万',f=>{const d=credit(f);return reading(d.room>=0&&f.S09.percent>=f.S09.minDeposit,d.room<0?`授信差 ${fmt(-d.room)} 万，已备补款提单话术`:`尾款 ${fmt(d.balance)} 万，可提单，余 ${fmt(d.room)} 万`,`${fmt(d.tax)} − ${fmt(d.paid)} = ${fmt(d.balance)} 万；占用合计 ${fmt(d.used)} 万`)})]},
+        check('尾款敞口','S05 S09','含税额扣实收定金，尾款与剩余额度比较','实收比例 ≥ 30% 且尾款不超 300 万',f=>{const d=credit(f);return reading(d.cleared,!d.received?pendingPayment(f,d):d.room<0?`授信差 ${fmt(-d.room)} 万，已备补款提单话术`:`尾款 ${fmt(d.balance)} 万，可提单，余 ${fmt(d.room)} 万`,`${d.received?'实收':'条件测算'}：${fmt(d.tax)} − ${fmt(d.deposit)} = ${fmt(d.balance)} 万；预计占用合计 ${fmt(d.used)} 万`)})]},
     {role:'数字化运营',title:'导对客样张，算周会净工时',short:'样张与工时',en:'OPERATIONS',problem:'导样张算工时',
       prompt:'商超组也想用经销这套报价流程。把砾川那份对客报价样张导一份给我，再捞下 11 月到底省了多少时间，周会上我要讲。',
       scene:'对客样张按白名单投影。11 月提效按去重办结量计入，再扣流程维护投入。',
@@ -2428,7 +2446,7 @@ const EvidenceLab = (() => {
         check('对客字段投影','S01 S10','按外发清单选择字段',()=>ref(3,'对客三字段'),f=>reading(Object.keys(sample(f)).length,Object.keys(sample(f)).join(' / '))),
         check('敏感列剥离','S01 S10','核对样张未包含底价和签批人','仅白名单字段',f=>reading(!['底价','签批人'].some(k=>k in sample(f)),'成本与签批人已剥离')),
         check('办结单去重','S12','限定 11 月真实办结，按单号去重','去重有效办结',f=>{const d=labor(f);return reading(d.jobs===(f.S12.group==='经销'?36:44),d.jobs+' 单 × 12 分钟')}),
-        check('扩面净工时','S12','毛省分钟减维护分钟，以正净收益判断扩面','净省工时 > 0',f=>{const d=labor(f);return reading(d.net>0,d.net>0?`联跑净省 ${d.net} 分钟，可扩面`:`扣除维护后净耗 ${-d.net} 分钟，暂缓扩面`,`${d.gross} − ${d.cost} = ${d.net} 分钟`)})]}
+        check('扩面净工时','S12','扣除维护投入后核对本样本净收益','本样本净省工时 > 0，可继续小范围验证',f=>{const d=labor(f);return reading(d.net>0,d.net>0?pilotResult(d):`扣除维护后净耗 ${-d.net} 分钟，暂缓扩面`,`${d.gross} − ${d.cost} = ${d.net} 分钟`)})]}
   ];
 
   const sourceSet=m=>[...new Set(modules[m].checks.flatMap(c=>c.ids))].sort();
@@ -2454,7 +2472,7 @@ const EvidenceLab = (() => {
         const d=margin(f),s=f.S07,c=f.S03.channels;
         return [{heading:'四渠道基准 · 万元',columns:['渠道','净收入','毛利'],rows:c.map(v=>[v.name,v.sales,v.gp])},
           {heading:'12 月措施反推',columns:['措施','当前值','新增毛利 / 万'],rows:[['经销转电商',s.transfer+' 万',fmt(d.mix)],['商超提价',s.raise+'%',fmt(d.price)],['常规包材',s.saving+' 元/套',fmt(d.pack)]]},
-          section('给老板',`四季度预计毛利 ${wan(d.gp)}，收入 ${wan(d.revenue)}，毛利率 ${d.rateText}%，${d.gap>0?`距 30.00% 还差 ${wan(d.gap)}。`:'达到 30.00% 目标。'}${s.strip?'前 11 月降本 99 万元已入账，12 月新增计零。':'送审稿误含历史年化 108 万元，本表已剔除。'}\n冲刺目标对应经销转电商 300 万、未锁价商超提价 3%、24 万套常规包材每套净降 1.75 元，分别增毛利 45、30、42 万元，合计 117 万元。`)];
+          section('给老板',`四季度预计毛利 ${wan(d.gp)}，收入 ${wan(d.revenue)}，毛利率 ${d.rateText}%，${d.gap>0?`距 30.00% 还差 ${wan(d.gap)}。`:marginLimit+'。'}${s.strip?'前 11 月降本 99 万元已入账，12 月新增计零。':'送审稿误含历史年化 108 万元，本表已剔除。'}\n冲刺目标对应经销转电商 300 万、未锁价商超提价 3%、24 万套常规包材每套净降 1.75 元，分别增毛利 45、30、42 万元，合计 117 万元。`)];
       }
       case 4:{
         const r=f.S06;
@@ -2466,17 +2484,18 @@ const EvidenceLab = (() => {
         return [section('可直发客户的微信',!d.feasible?`这批货末批 12 日完工，运输需两天，最早 12 月 ${d.earliest} 日到仓，${d.day} 日赶不到。系统按原约 ${old} 日保留，请您确认可接受的日期。`:
           d.same?`已核对排产，按原约 12 月 ${old} 日到仓，订单日期无需调整。`:
           d.authorized?`已收到贵司本单授权人的书面确认，排产与运输排得开，我们将按 12 月 ${d.day} 日到仓更新订单。`:
-          `看过排产了，这批货按 12 月 ${d.day} 日到仓排得开。麻烦请贵司本单授权人书面确认一下新日期，收到后我们立即更新；当前系统仍按原约 ${old} 日保底。`)];
+          f.S11.letter?dateMismatch(f)+'。':`看过排产了，这批货按 12 月 ${d.day} 日到仓排得开。麻烦请贵司本单授权人书面确认一下新日期，收到后我们立即更新；当前系统仍按原约 ${old} 日保底。`)];
       }
       case 6:{
         const d=credit(f);
+        if(!d.received)return [section('转给销售',pendingPayment(f,d))];
         return [section('转给销售',`这单含税 ${wan(d.tax)}，60 天特批可用。客户剩余可用额度 ${wan(d.available)}，按 ${f.S09.percent}% 已收 ${wan(d.paid)}，尾款 ${wan(d.balance)}。`+
           (d.room<0?`请再补付 ${wan(-d.room)}，或按整点谈至 ${d.whole}% 预付，到账后即可提单。`:`尾款已在额度内，可按特批提单，提单后余 ${wan(d.room)}。`))];
       }
       case 7:{
         const d=labor(f),row=sample(f);
         return [section('对客报价样张',Object.entries(row).map(([k,v])=>k+'　'+v+(k==='数量'?' 套':'')).join('\n')),
-          section('内部周会结论',`11 月${f.S12.group}去重后办结 ${d.jobs} 单，每单节约 12 分钟，共 ${d.gross} 分钟。扣除维护 ${d.cost} 分钟，${d.net>0?`净省 ${d.net} 分钟，联跑已取得正收益，可扩面。`:`净多花 ${-d.net} 分钟，先保留经销试点，暂缓扩面。`}`)];
+          section('内部周会结论',`11 月${f.S12.group}去重后办结 ${d.jobs} 单，每单节约 12 分钟，共 ${d.gross} 分钟。扣除维护 ${d.cost} 分钟，${d.net>0?pilotResult(d)+'。':`净多花 ${-d.net} 分钟，先保留经销试点，暂缓扩面。`}`)];
       }
     }
   }
@@ -2531,7 +2550,7 @@ const EvidenceLab = (() => {
   }
   class Machine {
     constructor(params=defaults()){
-      this.params=params;this.ledger=slots.map(()=>null);this.completed=slots.map(()=>null);this.manual=null;this.log=[];this.rules=new Map();this.conflicts=new Map();
+      this.params=params;this.ledger=slots.map(()=>null);this.completed=slots.map(()=>null);this.manual=null;this.log=[];this.logSequence=0;this.rules=new Map();this.conflicts=new Map();
       this.photons=[];this.lightTime=0;this.span=320;this.scanBeat=beat;
       this.serial=0;this.t=0;this.next=0;this.inner=0;this.middle=0;this.outer=0;
       this.speed=1;this.paused=false;this.focus=null;this.elapsed=0;this.job=null;
@@ -2581,7 +2600,8 @@ const EvidenceLab = (() => {
     }
     record(j,stage,message,address){
       const internal=j.params.audience==='self'&&j.check.ids.includes('S10');
-      this.log.push({time:this.t,doc:j.doc,key:j.key,stage,message,address,mode:j.mode,internal});
+      this.log.push({sequence:++this.logSequence,time:this.t,doc:j.doc,key:j.key,stage,message,address,mode:j.mode,internal});
+      if(this.log.length>500)this.log.shift();
     }
     start(m,a){
       const check=modules[m].checks[a],ids=check.ids,primary=m===1&&ids.includes('S03')?'S03':ids[0];
@@ -2723,7 +2743,7 @@ const EvidenceLab = (() => {
     }
 
     archive(j){
-      if(j.verdict.status==='VERIFIED'){j.written.receipt='成稿依据已登记 · 已核 '+this.rules.size+' 条已存规则';this.record(j,'AUDIT',j.written.receipt);return}
+      if(j.verdict.status==='VERIFIED'){j.written.receipt='成稿依据已登记 · 本会话已登记 '+this.rules.size+' 条排雷记录';this.record(j,'AUDIT',j.written.receipt);return}
       const prior=this.rules.get(j.key);
       this.rules.set(j.key,{doc:j.doc,rule:j.check.logic,visits:(prior?.visits||0)+1});
       j.written.receipt='排雷依据已登记 · '+j.measurement.text;
@@ -3205,7 +3225,7 @@ class Instrument{
     if(i===1)return `帮我拉砾川 11 月返利对账表，客户报 ${p.claim} 万。`;
     if(i===3&&(p.transfer||p.raise||p.saving))return `经销转电商 ${p.transfer} 万，商超提价 ${p.raise}%，包材降 ${p.saving} 元，帮我重算毛利。`;
     if(i===5)return `砾川问原约 18 号那批能不能 ${p.day} 号到，帮我回微信。`;
-    if(i===6)return `砾川这笔 452 万做 60 天账期，预付 ${p.prepay}%，给销售写段提单条件。`;
+    if(i===6)return `砾川这笔 452 万做 60 天账期，预付 ${p.prepay}%${p.received?'已实收到账':'尚未到账'}，给销售写段提单条件。`;
     return m.prompt;
   }
   $('question-presets').innerHTML=L.modules.map((m,i)=>`<button type="button" data-question="${i}"><span>${m.id}</span>${m.role} · ${m.problem}</button>`).join('');
@@ -3216,10 +3236,10 @@ class Instrument{
     <h3>${m.title}</h3><p class="case-question" id="case-question-${i}"></p><p class="scenario">${m.scene}</p>
     <p class="case-verdict" id="verdict-${i}"></p><div class="chart-well"><svg id="chart-${i}" class="micro-chart" viewBox="0 0 480 204" role="img"></svg></div>
     <div class="controls">${m.controls.map(c=>controlMarkup(i,c)).join('')}</div>
-    <div class="deliverable-compare"><div class="draft-pane"><h4>普通 AI 初稿的翻车点</h4><p>${m.pitfall}</p></div>
+    <div class="deliverable-compare"><div class="draft-pane"><h4>常见错误示例</h4><p>${m.pitfall}</p></div>
       <div class="final-pane"><div class="delivery-head"><h4>知识底座可用成稿</h4><button type="button" class="copy-draft" data-copy="${i}" aria-live="polite">复制可用成稿</button></div>
       <div id="delivery-${i}" class="delivery-body"></div>${i===0?'<button type="button" class="file-action" data-file="quote">↓ P3 签发报价单</button>':i===7?'<button type="button" class="file-action" data-file="sample">↓ 导出对客三字段样张</button>':''}</div></div>
-    <p class="assets">成稿依据 · ${moduleAssets(m)}</p>
+    <details class="source-detail"><summary>查看本次读取的样本字段与规则原句</summary><div id="sources-${i}"></div></details>
     <details class="check-detail"><summary>核对四项明细</summary><table class="checks"><thead><tr><th>检查项</th><th>标准值</th><th>实测值</th><th>结果</th></tr></thead><tbody id="results-${i}"></tbody></table></details>
     <div class="card-foot"><button class="replay" data-run="${i}"><span aria-hidden="true">▷</span> 在飞轮查看五步依据</button></div></article>`).join('');
   $('method').innerHTML=L.nodes.map(n=>`<div><dt>${n.id} · ${n.code} · ${n.name}</dt><dd>${n.action}</dd></div>`).join('');
@@ -3271,15 +3291,48 @@ class Instrument{
     },
     f=>{
       const d=L.credit(f);
-      return header('尾款授信敞口','含税 452 万')+row(78,'剩余额度',d.available.toFixed(2)+' 万',d.available/d.tax)+row(132,'本单尾款',d.balance.toFixed(2)+' 万',d.balance/d.tax,d.room<0?'ink-warn':'ink-good')+
-        out(18,186,d.room<0?'需补预付':'提单后可用')+out(462,186,Math.abs(d.room).toFixed(2)+' 万','end','readout');
+      return header('尾款授信敞口','含税 452 万')+row(78,'剩余额度',d.available.toFixed(2)+' 万',d.available/d.tax)+row(132,d.received?'本单尾款':'拟付后尾款',d.balance.toFixed(2)+' 万',d.balance/d.tax,!d.cleared?'ink-warn':'ink-good')+
+        out(18,186,!d.received?(d.room<0?'拟付后缺口':'拟付后余量'):d.room<0?'需补预付':'提单后可用')+out(462,186,Math.abs(d.room).toFixed(2)+' 万','end','readout');
     },
     f=>{
       const d=L.labor(f);
       return header('11 月净工时',d.jobs+' 单已去重')+row(78,'毛省工时',d.gross+' 分钟',d.gross/540)+row(132,'维护投入',d.cost+' 分钟',d.cost/540,'ink-muted')+out(18,186,d.net>0?'净省工时':'净耗工时')+out(462,186,Math.abs(d.net)+' 分钟','end','readout');
     }
   ];
-  const drafts=[];
+  function sampleFields(id,r,m){
+    switch(id){
+      case 'S01':return m===7?`${r.model} · ${r.units} 套，${r.signedVersion} 签发单价 ${r.prices[r.signedVersion]} 元/套`:`目录 ${r.directory.join('、')}；P2 为 ${r.prices.P2} 元/套，P3 为 ${r.prices.P3} 元/套`;
+      case 'S02':return m===0?r.since+'起生效 '+r.active:m===1?`常规返利 ${r.rebateRate*100}%，排除${r.excluded.join('、')}`:'四季度目标毛利率 '+r.target*100+'%';
+      case 'S03':return m===3?r.channels.map(c=>`${c.name}收入 ${c.sales} 万、毛利 ${c.gp} 万`).join('；'):r.orders.filter(o=>m===1?o.state==='已交已结':o.state==='待交').map(o=>`${o.client} ${o.id} · ${o.month} 月${o.state} · ${o.net} 万元`).join('；');
+      case 'S04':return r.rows.map(row=>`${row.id||row.type} 销售 ${row.sales} 万、退货 ${row.returns} 万`).join('；')+'；客户申报 '+r.claim+' 万元';
+      case 'S05':{
+        const order=`${r.client} ${r.id} · ${r.model} · ${r.units} 套 · 未税 ${r.net} 万元`;
+        if(m===2)return order+`；${r.drawing.name}；主合同${r.mainSigned?'已双签':'待签'}；补充页 ${r.supplement.units} 套 / ${r.supplement.net} 万；签章：${r.supplement.seals.join('、')}`;
+        if(m===5)return order+'；原约 12 月 '+r.originalDay+' 日';
+        return m===6?order+'；税率 '+r.taxRate*100+'%':order;
+      }
+      case 'S06':return `${r.model} · ${r.condition} · ${r.term} ${r.kg} kg；外箱 / 商详待印用词：${r.draft.join(' / ')}`;
+      case 'S07':return `前 ${r.months} 月已入账 ${r.booked} 万，送审稿${r.strip?'已':'未'}剔除年化；未锁价 ${r.unlockedSales} 万、常规包材 ${r.regularUnits} 套。当前迁移 / 提价 / 净降：${r.transfer} 万 / ${r.raise}% / ${r.saving} 元，上限 ${r.maxTransfer} 万 / ${r.maxRaise}% / ${r.maxSaving} 元`;
+      case 'S08':return `${r.batches} 批共 ${r.scheduledUnits} 套；末批 ${r.lastEnd} 日完工，运输 ${r.transit} 天，申请 ${r.requested} 日到仓`;
+      case 'S09':return `授信 ${r.limit} 万，已占 ${r.used} 万；账期 ${r.term} 天，最低定金 ${r.minDeposit}%；本次 ${r.percent}% · ${r.received?'已实收到账':'尚未实收到账'}`;
+      case 'S10':return m===3?'常规包材适用：'+(r.regularPack?'是':'否'):'允许外发：'+r.publicFields.join('、')+'；内部底价和签批人从对客样张中剥离';
+      case 'S11':return m===2?'变更补签人：'+r.changeSeal:m===4?'印前核准术语：'+r.loadTerm:m===6?`${r.creditApproval.order} 书面特批 ${r.creditApproval.days} 天`:r.reschedule+'；'+(r.letter?`${r.letter.order} 授权批复 12 月 ${r.letter.day} 日`:'档案无书面批复');
+      case 'S12':return `11 月${r.group}，原始记录 ${r.tickets.length} 行（含重复单、测试单及未办结单），每单节约 ${r.minutes} 分钟，维护 ${r.maintenance.join(' + ')} 分钟`;
+    }
+  }
+  function premiseText(m,f){
+    if(m===1)return `${f.S03.orders[0].client} · ${f.S04.rows[2].order} / XS-43 定制 ${f.S04.rows[2].sales} 万元排除；11 月常规净额 800 万，申报 ${f.S04.claim} 万`;
+    if(m===3)return `矩岸家居 · 四渠道收入 ${L.margin(f).base} 万，常规包材 ${f.S07.regularUnits/10000} 万套；迁移 ${f.S07.transfer} 万 / 提价 ${f.S07.raise}% / 净降 ${f.S07.saving} 元，历史年化${f.S07.strip?'已':'未'}剔除`;
+    if(m===7)return `砾川商贸 · ${f.S01.model} 报价样张 ${f.S01.units/10000} 万套 × ${f.S01.prices[f.S01.signedVersion]} 元；11 月${f.S12.group}，去重办结 ${L.labor(f).jobs} 单`;
+    const o=f.S05,base=`${o.client} · ${o.id} / ${o.model} · ${o.units/10000} 万套 / 未税 ${o.net} 万`;
+    if(m===0)return base+'；附件目录 '+f.S01.directory.join('、')+'，生效 '+f.S02.active;
+    if(m===2)return base+'；补充页'+(L.signed(f)?'已双签归档':'待客方签回');
+    if(m===4)return base+'；试验 '+f.S06.term+' '+f.S06.kg+' kg，待印稿 '+f.S06.draft.join(' / ');
+    if(m===5)return base+`；原约 ${o.originalDay} 日，申请 ${f.S08.requested} 日；`+(f.S11.letter?'档案书面批复 '+f.S11.letter.day+' 日':'档案无书面批复');
+    return base+`；含税 ${L.credit(f).tax} 万，预付 ${f.S09.percent}% · ${f.S09.received?'已实收到账':'尚未实收到账'}，可用额度 ${L.credit(f).available} 万`;
+  }
+  const premises=[],drafts=[];
+  let premiseNote='';
   const partText=part=>part.text??[part.columns,...part.rows].map(row=>row.join('\t')).join('\n');
   const tableHTML=part=>`<table><thead><tr>${part.columns.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${part.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const outcomeText=(m,a,result)=>result.measurement.text;
@@ -3287,6 +3340,9 @@ class Instrument{
     const mod=L.modules[m],p=engine.params[m],rows=previews[m],issue=rows.findIndex(r=>r.status==='FLAGGED');
     const records=L.getRecords(L.sourceSet(m),p),parts=L.deliverable(m,p);
     drafts[m]=parts;
+    premises[m]=mod.id+' '+premiseText(m,records);
+    $('sources-'+m).innerHTML=Object.entries(records).map(([id,r])=>`<p><b>${sourceLabel(id)}</b>　${esc(sampleFields(id,r,m))}</p>`).join('')+
+      mod.checks.map((c,i)=>`<p><b>${L.keyOf(m,i)} 规则</b>　${esc(c.logic)}。标准：${esc(rows[i].basis.text)}</p>`).join('');
     $('case-question-'+m).textContent=currentQuestion(m);
     $('verdict-'+m).textContent=(issue<0?'✓ 已核对成稿':'▲ 已替你排雷')+' · '+rows[issue<0?3:issue].measurement.text;
     const chart=$('chart-'+m);
@@ -3337,10 +3393,11 @@ class Instrument{
   function renderLog(){
     const count=engine.log.length;$('event-count').textContent=count+' 笔记录';
     if(!$('audit').open)return;
-    const end=anchor===null?count:Math.min(count,anchor),start=Math.max(0,end-pageSize),internal=engine.params[7].audience==='self',key=[end,count,internal].join('|');
+    const first=engine.log[0]?.sequence??1,latest=engine.logSequence;
+    const end=anchor===null?latest:Math.max(first,Math.min(latest,anchor)),start=Math.max(first,end-pageSize+1),internal=engine.params[7].audience==='self',key=[end,latest,internal].join('|');
     if(key===logKey)return;logKey=key;
-    $('logs').innerHTML=engine.log.slice(start,end).reverse().map(r=>'<tr><td>'+timecode(r.time)+'</td><td>'+r.doc+' / '+r.key+'</td><td>'+r.stage+'</td><td>'+esc(r.internal&&!internal?'内部授权记录 · 详情已脱敏':r.message)+' <span class="micro">· '+r.mode+'</span></td></tr>').join('');
-    $('page-info').textContent=(start+1)+'–'+end+' / '+count;$('newer').disabled=anchor===null;$('older').disabled=start===0;
+    $('logs').innerHTML=engine.log.slice(start-first,end-first+1).reverse().map(r=>'<tr><td>'+timecode(r.time)+'</td><td>'+r.doc+' / '+r.key+'</td><td>'+r.stage+'</td><td>'+esc(r.internal&&!internal?'内部授权记录 · 详情已脱敏':r.message)+' <span class="micro">· '+r.mode+'</span></td></tr>').join('');
+    $('page-info').textContent=start+'–'+end+' / '+latest;$('newer').disabled=anchor===null;$('older').disabled=start<=first;
   }
   let lastInletDoc=null;
   let hudKey='',questionError=false;
@@ -3351,16 +3408,17 @@ class Instrument{
     const key=[idx,f?f.held?'held':'focus':'scan',...row.map(r=>r?.doc),record?.receipt,engine.phase,job.doc,job.stage,job?.verdict?.status,engine.revision[m]].join('|');
     if(key===hudKey)return;
     hudKey=key;
+    if(!questionError)$('active-premises').textContent='当前采用前提 ｜ '+premises[m]+(premiseNote?'。'+premiseNote:'');
     $('focus-title').textContent=module.id+' '+module.title;
     $('question-receipt').hidden=!f?.question||questionError;
     $('question-delivery').hidden=!f?.question||questionError;
     $('question-delivery').href='#case-'+module.id;
     if(f?.question&&!questionError){
-      const target=L.keyOf(m,f.requestedCheck??a);
-      $('question-status').dataset.state=target===job.key?record?.status||'':'';
+      const selected=f.requestedCheck??a,target=L.keyOf(m,selected),preview=previews[m][selected];
+      $('question-status').dataset.state=target===job.key&&record?record.status:preview.status;
       $('question-status').textContent=target===job.key&&record?
         job.key+'　'+(record.status==='VERIFIED'?'已核对成稿':'已替你排雷'):
-        target===job.key?'正在检阅 '+job.key:'目标 '+target+' · 正在检阅 '+job.key;
+        target+' '+(preview.status==='FLAGGED'?'已拦截':'已对齐')+' · 五步依据检阅中';
     }
     $('hud-mode').textContent=f?(f.held?'单案定格 · READHEAD':'单案演练 · READHEAD'):'轮巡检阅 · READHEAD';
     $('focus-card').href='#case-'+module.id;
@@ -3418,7 +3476,7 @@ class Instrument{
         feed.animate?.([{transform:'translateX(-5px)'},{transform:'translateX(0)'}],{duration:150});
       }
     }
-    const key=[e.paused,j.doc,e.focus?.held,e.speed,e.phase,e.log.length,idx].join('|');
+    const key=[e.paused,j.doc,e.focus?.held,e.speed,e.phase,e.logSequence,idx].join('|');
     if(key!==panelKey||force){
       $('viewport').dataset.blocked=String(e.gateBlocked);
       syncLens(e,j);
@@ -3452,18 +3510,62 @@ class Instrument{
 
   const intents=[
     /报价单|报价邮件|报价|附件|价盘|P[23]|催价/gi,/返利|核销|对账|XS-43|DD-088/gi,
-    /侧标|换标|补充页|签回|车间|切版|换版/g,/毛利|冲刺|转线上|转电商|转线[上]|商超提价|包材|年化|降本/g,
-    /静载|动载|承重|箱稿|外箱|商详|检测报告/g,/到仓|改期|排产|微信|交期|运输|号到|日到/g,
+    /侧标|换标|补充页|签回|车间|切版|换版|双签|签全|待客方签/g,/毛利|冲刺|转线上|转电商|转线[上]|商超提价|包材|年化|降本/g,
+    /静载|动载|承重|箱稿|外箱|商详|检测报告/g,/到仓|改期|申请日|排产|微信|交期|运输|号到|日到/g,
     /预付|提单|授信|账期|定金/g,/样张|净耗|省时|工时|净省|周会|联跑|提效/g
   ];
+  const scopeError='超出当前模拟样本范围：本演示仅内置「矩岸家居 · 砾川商贸 F40（十万套 DD-127 / 定制单 DD-088）」等 8 个预设场景，未检索到匹配台账，不生成成稿。';
+  const knownIds=new Set(['F40','P2','P3','DD-088','DD-127','XS-43',...L.modules.map(m=>m.id),...L.sources.map(s=>s.id)]);
+  const roles=/^(?:我(?:们)?|他(?:们)?|她(?:们)?|客户(?:财务)?|业务(?:员)?|销售(?:部)?|财务(?:部)?|老板|车间|设计|授权代表|采购|跟单|仓库|供应链|矩岸(?:家居)?|砾川(?:商贸)?)$/;
+  function sampleNumber(raw){
+    const digits='零一二三四五六七八九',value=raw.replace(/[〇两]/g,c=>c==='两'?'二':'零');
+    if(/^\d+(?:\.\d+)?[万亿]?$/.test(value))return parseFloat(value)*(value.endsWith('万')?10000:value.endsWith('亿')?1e8:1);
+    if(!/^[零一二三四五六七八九十百千万]+$/.test(value))return NaN;
+    let total=0,group=0,n=0;
+    for(const c of value){
+      if(digits.includes(c))n=n*10+digits.indexOf(c);
+      else if(c==='万'){total+=(group+n)*10000;group=0;n=0}
+      else {group+=(n||1)*({十:10,百:100,千:1000}[c]);n=0}
+    }
+    return total+group+n;
+  }
+  function outsideSample(q,m){
+    const ids=(q.match(/[A-Za-z]+[-‐‑–]?\d+[A-Za-z]*/g)||[]).map(s=>s.toUpperCase());
+    if(ids.some(id=>!knownIds.has(id)))return true;
+    const unnamed=q.replace(/矩岸家居|砾川商贸/g,' ').replace(/(?:本|该|贵|我|我们|你们|对方|客户)公司|公司(?:规定|政策|要求)/g,' ');
+    if(/[\u3400-\u9fffA-Za-z]+(?:商贸|家居|公司|集团|实业|贸易|有限|超市|百货|电器|科技)/.test(unnamed))return true;
+    // A named addressee can precede the action directly or be separated by sample identifiers.
+    const recipientText=q.replace(/(?:[零〇一二两三四五六七八九十百千万亿\d.]+)\s*套|[A-Za-z]+-?\d+/g,' ').replace(/\s+/g,' ');
+    if(/(?:客户(?:名称|名|全称)|客户[：:])\s*[：:]?\s*(?!砾川|矩岸)[\u3400-\u9fffA-Za-z]+/.test(q))return true;
+    for(const hit of recipientText.matchAll(/(?:为|给|替|向)\s*([\u3400-\u9fffA-Za-z]{1,16}?)\s*(?:起草|拟写|写(?:封|一封|个|条|报价|邮件)|发(?:送|封|一封)?|拟(?:个|条|通知)|报价)/g)){
+      if(!roles.test(hit[1]))return true;
+    }
+    if(m<0)return false;
+    if(ids.some(id=>(id==='DD-088'||id==='XS-43')&&m!==1||id==='DD-127'&&m===1||/^M\d+$/.test(id)&&id!==L.modules[m].id))return true;
+    const quantities=/([零〇一二两三四五六七八九十百千万亿\d.]+)\s*套/g;
+    if([...q.matchAll(quantities)].some(hit=>sampleNumber(hit[1])!==(m===3?240000:100000)))return true;
+    const amounts=q.replace(quantities,' ');
+    const contract=/(含税|未税|主合同|合同|订单|报价)(?:订单|合同)?(?:金额|总额|总价|合计|价款|净额|价)?\s*(?:是|为|改为|改成|按)?\s*[￥¥]?\s*([零〇一二两三四五六七八九十百千万亿\d.]+)\s*元?/g;
+    for(const hit of amounts.matchAll(contract)){
+      if(hit[1]==='报价'&&amounts.slice(hit.index+hit[0].length).startsWith('/套'))continue;
+      if(sampleNumber(hit[2])!==(hit[1]==='含税'?4520000:4000000))return true;
+    }
+    if([0,2,4,5,6].includes(m)){
+      for(const hit of amounts.matchAll(/([零〇一二两三四五六七八九十百千万亿\d.]+[万亿])\s*元?/g)){
+        if(m===6&&/(?:授信|额度|占用|定金|尾款|预付|需补|余|差)\s*$/.test(amounts.slice(0,hit.index)))continue;
+        if(![4000000,4520000].includes(sampleNumber(hit[1])))return true;
+      }
+    }
+    return false;
+  }
   function routeQuestion(raw){
-    const q=raw.normalize('NFKC').replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
+    const q=raw.normalize('NFKC').replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/(?<=[零〇一二两三四五六七八九十百千\d])\s+(?=[万亿])/g,'');
     const preset=L.modules.findIndex(mod=>mod.prompt===raw||mod.problem===raw);
-    if(preset>=0)return {m:preset,a:3,params:L.defaults()[preset]};
     const named=L.modules.findIndex(mod=>mod.checks.some(c=>q===c.name||q===c.question.normalize('NFKC')));
     const scores=intents.map(words=>(q.match(words)||[]).length);
-    const best=Math.max(...scores),m=named>=0?named:scores.indexOf(best);
-    if(named<0&&(!best||scores.filter(n=>n===best).length>1))return {error:'请选择下方岗位，或用一句话说明这次要交的活。'};
+    const best=Math.max(...scores),m=preset>=0?preset:named>=0?named:best?scores.indexOf(best):-1;
+    if(outsideSample(q,m))return {error:scopeError};
+    if(preset<0&&named<0&&(!best||scores.filter(n=>n===best).length>1))return {error:'请选择下方岗位，或用一句话说明这次要交的活。'};
     const params={};
     const pick=(key,regex)=>{const match=q.match(regex);if(match)params[key]=Number(match[1])};
     if(m===0&&/已移出|只附|仅附|只留|仅留/.test(q))params.clean=true;
@@ -3471,7 +3573,6 @@ class Instrument{
       const n=q.match(/(?:申报|报(?:了|额)?|应返|返利)\s*(?:金额|为|是)?\s*[￥¥]?\s*(-?\d+(?:\.\d+)?)\s*(万(?:元)?|元)/);
       if(n)params.claim=Number(n[1])/(n[2]==='元'?10000:1);
     }
-    if(m===2&&/未签|待签|缺章|未盖|已签|双签|已盖/.test(q))params.signed=!/未签|待签|缺章|未盖/.test(q);
     if(m===3){
       pick('transfer',/转(?:电商|线上)\s*(?:收入|为|至)?\s*(-?\d+(?:\.\d+)?)\s*万/);
       pick('raise',/商超(?:提价|涨价)\s*(?:为|至)?\s*(-?\d+(?:\.\d+)?)\s*%/);
@@ -3480,12 +3581,12 @@ class Instrument{
     }
     if(m===4&&/已改|已校正|误写/.test(q))params.staticOnly=!q.includes('误写');
     if(m===5){
-      const n=q.match(/(?:改到|改至|能不能|要求|希望|想要|改为)\s*(?:12\s*月\s*)?(\d+)\s*[号日]/)||q.match(/(\d+)\s*[号日]\s*(?:到仓|到)/);
+      const n=q.match(/(?:改到|改至|改成|能不能|要求|希望|想要|改为|申请日)\s*(?:12\s*月\s*)?(\d+)\s*[号日]/)||q.match(/(\d+)\s*[号日]\s*(?:到仓|到)/);
       if(n)params.day=Number(n[1]);
-      if(/已书面确认|授权函已归档|缺授权函/.test(q))params.written=!q.includes('缺授权函');
     }
     if(m===6){
-      const n=q.match(/预付(?:款|比例)?\s*(?:为|至|到)?\s*(-?\d+(?:\.\d+)?)\s*%/)||q.match(/(-?\d+(?:\.\d+)?)\s*%\s*(?:预付|定金)/);
+      const n=q.match(/(?:预付(?:款)?|定金)(?:比例)?\s*(?:为|至|到)?\s*(-?\d+(?:\.\d+)?)\s*%/)||q.match(/(-?\d+(?:\.\d+)?)\s*%\s*(?:预付|定金)/);
+      params.received=false;
       if(n)params.prepay=Number(n[1]);else if(/先付三成|预付三成/.test(q))params.prepay=30;
     }
     if(m===7&&/联跑|44\s*单|36\s*单|单经销/.test(q))params.pack=/联跑|44\s*单/.test(q)?'joint':'single';
@@ -3494,16 +3595,18 @@ class Instrument{
       if(c.type==='range'&&(value<c.min||value>c.max||Math.abs(value/c.step-Math.round(value/c.step))>1e-6))
         return {error:`${c.label}可在 ${c.min}–${c.max} ${c.unit}间调整，步长为 ${c.step}。`};
     }
-    const index=L.modules[m].checks.findIndex(c=>q.includes(c.name));
+    const index=L.modules[m].checks.findIndex(c=>q===c.name||q===c.question.normalize('NFKC'));
     return {m,a:index<0?3:index,params};
   }
 
   const questionInput=$('question-input');
-  function submitQuestion(raw){
-    const q=raw.trim(),route=routeQuestion(q);
+  function submitQuestion(raw,preset=null){
+    const q=raw.trim(),route=preset===null?routeQuestion(q):{m:preset,a:3,params:{}};
     questionError=Boolean(route.error);
-    if(questionError){$('question-delivery').hidden=true;$('question-status').dataset.state='';$('question-status').textContent=route.error;$('question-receipt').hidden=true;return}
-    const {m,a,params}=route;
+    if(questionError){$('active-premises').textContent='当前输入未采用场景前提，未生成本次成稿。';$('question-delivery').hidden=true;$('question-status').dataset.state='';$('question-status').textContent=route.error;$('question-receipt').hidden=true;return}
+    const {m,a}=route,params={...L.defaults()[m],...route.params};
+    premiseNote=preset!==null?'':m===2?'签章状态未从自由文本自动采信，按默认【待客方签回】核算；如需模拟已双签请切换卡片控件':
+      m===5?'书面授权须在档案控件中核选具体批复日期':m===6?'自由文本仅作条件测算，模拟实收须在卡片中确认到账':'其余条件采用本场景默认值，具体状态以卡片控件为准';
     for(const [key,value] of Object.entries(params)){
       engine.params[m][key]=value;
       const el=$(controlId(m,key)),c=L.modules[m].controls.find(control=>control.key===key);
@@ -3526,15 +3629,16 @@ class Instrument{
     b.addEventListener('blur',()=>{focusedQuestion=null;previewQuestion()});
     b.addEventListener('click',()=>{
       pointedQuestion=focusedQuestion=null;previewQuestion();
-      questionInput.value=b.title;submitQuestion(b.title);
+      questionInput.value=b.title;submitQuestion(b.title,i);
     });
   });
   function focusModule(m,scroll=false,a=null){
+    premiseNote='';
     $('question-status').textContent='';
     questionError=false;
     const question=a===null?currentQuestion(m):L.modules[m].checks[a].question;
     questionInput.value=question;
-    if(a===null)engine.focusModule(m,null,question);
+    if(a===null)engine.focusModule(m,null,question,3);
     else engine.focusModule(m,a,question,a);
     sync(true);optic.draw();
     if(scroll){
@@ -3545,7 +3649,7 @@ class Instrument{
   checkButtons.forEach((b,a)=>b.addEventListener('click',()=>{
     focusModule(engine.job.m,false,a);
   }));
-  $('scan-all').addEventListener('click',()=>{$('question-status').textContent='';engine.resumeScan();sync(true);optic.draw()});
+  $('scan-all').addEventListener('click',()=>{premiseNote='';questionError=false;$('question-status').textContent='';engine.resumeScan();sync(true);optic.draw()});
   const layerTabs = Array.from(document.querySelectorAll('.layer-tabs [role="tab"]'));
   function selectLayer(selected){
     for(const tab of layerTabs){
@@ -3639,8 +3743,8 @@ class Instrument{
   });
   $('audit').addEventListener('toggle',()=>{logKey='';renderLog()});
   $('open-audit').addEventListener('click', () => { $('audit').open = true; });
-  $('older').addEventListener('click',()=>{anchor=Math.max(1,(anchor??engine.log.length)-pageSize);renderLog()});
-  $('newer').addEventListener('click',()=>{if(anchor!==null){anchor+=pageSize;if(anchor>=engine.log.length)anchor=null}renderLog()});
+  $('older').addEventListener('click',()=>{anchor=Math.max(1,(anchor??engine.logSequence)-pageSize);renderLog()});
+  $('newer').addEventListener('click',()=>{if(anchor!==null){anchor+=pageSize;if(anchor>=engine.logSequence)anchor=null}renderLog()});
   const domainCases={all:L.modules.map(m=>m.id),sales:['M01','M07'],finance:['M02','M04'],quality:['M03','M05','M06'],ops:['M08']};
   const domainButtons=Array.from(document.querySelectorAll('[data-domain]'));
   function selectDomain(domain){
@@ -3678,12 +3782,12 @@ class Instrument{
   window.addEventListener('scroll',updateNav,{passive:true});
   window.addEventListener('resize',updateNav);
   updateNav();
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)optic.draw()}).observe($('viewport'));
   let last=null;
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=null;if(visible)optic.draw()}).observe($('viewport'));
   function frame(t){
     const moving=!engine.focus?.held||engine.photons.some(p=>p.end>engine.lightTime);
     const elapsed=last===null?0:Math.min(t-last,150);
-    if(last!==null)engine.tick(elapsed);
+    if(visible&&last!==null)engine.tick(elapsed);
     const previewMoving=optic.updateHover(elapsed);
     last=t;sync();if(visible&&(previewMoving||(!engine.paused&&moving)))optic.draw();
     requestAnimationFrame(frame);
