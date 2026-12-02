@@ -4,39 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Traceworks · 知识生产力实验室</title>
+<title>Traceworks · 个人知识库演示示例</title>
 <style>
 /* The optical bench uses solid pigments shared with the canvas renderer. */
 :root {
   color-scheme: dark;
-  --bg: #090A0F;
-  --deck: #0D0F16;
-  --surface: #11131A;
-  --face: #11131A;
+  --bg: #090B10;
+  --deck: #0E121B;
+  --surface: #131824;
+  --face: #131824;
   --high: #27272A;
-  --ink: #F4F4F5;
-  --body: #D4D4D8;
-  --muted: #A1A1AA;
-  --code: #A1A1AA;
-  --fine: rgba(255, 255, 255, 0.08);
-  --line: rgba(255, 255, 255, 0.08);
+  --ink: #EEF3FA;
+  --body: #D6DFEC;
+  --muted: #A6B4CA;
+  --code: #A6B4CA;
+  --fine: #243146;
+  --line: #243146;
   --grid: var(--fine);
-  --accent: #10B981;
-  --ok: #10B981;
-  --flag: #F59E0B;
-  --brass: #A1A1AA;
-  --blue: #A1A1AA;
+  --accent: #7DD3FC;
+  --ok: #52D6A4;
+  --flag: #F2BC6D;
+  --brass: #A6B4CA;
+  --blue: #A6B4CA;
   --light: #E4E4E7;
   --track: rgba(255, 255, 255, 0.025);
-  --dock: #0C0E14;
+  --dock: #0E121B;
   --card-shadow: none;
-  --active-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  --active-shadow: inset 0 1px 0 rgba(125,211,252,0.16);
   --halt: var(--flag);
   --mint: var(--ok);
-  --instrument: #090A0F;
-  --architecture: #0B0C12;
-  --faults: #090A0F;
-  --bench: #0B0C12;
+  --instrument: #090B10;
+  --architecture: #090B10;
+  --faults: #090B10;
+  --bench: #090B10;
   --corner: 5px;
   --edge: var(--line);
   --hairline: 1px solid var(--edge);
@@ -94,7 +94,7 @@
   --fine: #E4E4E7;
   --line: #E4E4E7;
   --grid: var(--fine);
-  --accent: #059669;
+  --accent: #0369A1;
   --ok: #059669;
   --flag: #D97706;
   --brass: #71717A;
@@ -283,7 +283,7 @@ header {
 .hero-copy { min-width: 0; }
 .hero-intro .micro,.eyebrow { color: var(--accent); font-weight: 600; }
 .hero-intro .micro { display: flex; align-items: center; gap: 10px; font-size: clamp(9px,.70vw,11px); letter-spacing: .045em; }
-.hero-intro .micro::before { content: ""; width: 23px; height: 2px; flex: none; background: linear-gradient(90deg,var(--ok),var(--blue)); }
+.hero-intro .micro::before { content: ""; width: 23px; height: 2px; flex: none; background: linear-gradient(90deg,var(--accent),var(--blue)); }
 .hero h1 { margin: 19px 0 16px; font-size: clamp(32px,2.86vw,47px); line-height: 1.17; letter-spacing: -.047em; }
 .hero h1 .headline,.hero h1 .promise,.console-lead .sentence { display: block; }
 .headline { font-weight: 610; }
@@ -316,7 +316,7 @@ header {
 .plate-title,.tools,.toolgroup { gap: 6px; }
 .plate-title strong,.tools button { font-size: 11px; }
 .plate-title .micro { color: var(--muted); font-size: 10px; letter-spacing: 0; }
-.lamp { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 9px var(--ok); }
+.lamp { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
 .lamp.off { background: var(--brass); box-shadow: none; }
 .tools { gap: 7px; } .toolgroup { gap: 2px; }
 .toolgroup+.toolgroup { padding-left: 7px; border-left: var(--hairline); }
@@ -1240,8 +1240,8 @@ header {
   background: var(--muted);
 }
 .controls input[type=checkbox]:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ok);
+  border-color: var(--ok);
 }
 .controls input[type=checkbox]:checked::after {
   transform: translateX(12px);
@@ -1816,7 +1816,7 @@ footer {
 #question-label { display:flex; align-items:center; gap:7px; margin-bottom:7px; color:var(--accent); font:600 11px var(--mono); }
 #question-label [lang] { letter-spacing:.09em; font-size:10px; }
 .prompt-lamp { width:13px; height:13px; border:1px solid var(--accent); border-radius:50%; display:grid; place-items:center; }
-.prompt-lamp::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--ok); animation:prompt-pulse 2.4s ease-in-out infinite alternate; }
+.prompt-lamp::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); animation:prompt-pulse 2.4s ease-in-out infinite alternate; }
 @keyframes prompt-pulse { to { box-shadow:0 0 6px 1px var(--ok); } }
 .question-entry { display:flex; gap:6px; align-items:center; padding:4px; border-radius:7px; background:var(--surface); border:1px solid color-mix(in srgb,var(--accent) 40%,var(--fine)); box-shadow:0 2px 12px color-mix(in srgb,var(--deck) 20%,transparent); }
 .question-entry:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 17%,transparent); }
@@ -1851,7 +1851,7 @@ footer {
 [data-theme=space] .view::before {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(circle 174px at var(--prism-x) var(--prism-y),
-    color-mix(in srgb,rgba(16,185,129,.10),rgba(245,158,11,.09) var(--gate-warm)) 0%,transparent 62%);
+    color-mix(in srgb,rgba(125,211,252,.10),rgba(242,188,109,.09) var(--gate-warm)) 0%,transparent 62%);
   animation:prism-breath 4.8s ease-in-out infinite alternate;
   transition:--gate-warm .36s ease;
 }
@@ -1871,7 +1871,7 @@ footer {
 :is([data-theme=space],[data-theme=day]) .diagnostics { background:var(--faults); }
 :is([data-theme=space],[data-theme=day]) .catalog { background:var(--bench); }
 :is([data-theme=space],[data-theme=day]) #engagement { background:var(--bg); }
-:is([data-theme=space],[data-theme=day]) :is(.question-dock,.experiment,.telemetry,.fault-card,.layer-panel,.layer-tabs button,.engagement-steps li) {
+:is([data-theme=space],[data-theme=day]) :is(.question-dock,.experiment,.fault-card,.layer-panel,.layer-tabs button,.engagement-steps li) {
   background:var(--surface); border:1px solid var(--line); box-shadow:var(--card-shadow);
 }
 :is([data-theme=space],[data-theme=day]) .engagement-steps li { padding:16px; border-radius:var(--corner); }
@@ -1880,15 +1880,15 @@ footer {
 :is([data-theme=space],[data-theme=day]) .stage-index { color:var(--code); }
 :is([data-theme=space],[data-theme=day]) .experiment::before { content:none; }
 :is([data-theme=space],[data-theme=day]) :is(.layer-tabs [aria-selected=true],.experiment:is(:hover,:focus-within,:target,.selected)) { box-shadow:var(--active-shadow); }
-:is([data-theme=space],[data-theme=day]) .layer-tabs [aria-selected=true] { border-left-color:var(--ok); }
+:is([data-theme=space],[data-theme=day]) .layer-tabs [aria-selected=true] { border-left-color:var(--accent); }
 :is([data-theme=space],[data-theme=day]) :is(.layer-tabs b,.card-id>span:first-child,.mini-head span,#question-label [lang]) { color:var(--code); }
 :is([data-theme=space],[data-theme=day]) .schema-layer .plate-code { fill:var(--code); }
 :is([data-theme=space],[data-theme=day]) :is(.chart-well,.schema-bay,.fault-diagram) { background:var(--deck); border:1px solid var(--fine); }
 :is([data-theme=space],[data-theme=day]) .chart-well::before { opacity:.16; }
 :is([data-theme=space],[data-theme=day]) .wafer-top { fill:var(--surface); stroke:var(--line); }
 :is([data-theme=space],[data-theme=day]) .wafer-side { fill:var(--high); stroke:var(--line); }
-:is([data-theme=space],[data-theme=day]) .schema-layer[aria-pressed=true] .wafer-top { fill:var(--surface); stroke:var(--ok); filter:none; }
-:is([data-theme=space],[data-theme=day]) .schema-layer[aria-pressed=true] .wafer-art { stroke:var(--ok); }
+:is([data-theme=space],[data-theme=day]) .schema-layer[aria-pressed=true] .wafer-top { fill:var(--surface); stroke:var(--accent); filter:none; }
+:is([data-theme=space],[data-theme=day]) .schema-layer[aria-pressed=true] .wafer-art { stroke:var(--accent); }
 :is([data-theme=space],[data-theme=day]) :is(#labor-net,#rebate-claim)[data-tone=warn] { fill:var(--flag); }
 :is([data-theme=space],[data-theme=day]) :is(#labor-net,#rebate-claim)[data-tone=good] { fill:var(--ok); }
 :is([data-theme=space],[data-theme=day]) .micro-chart linearGradient[id$="-signal"] stop { stop-color:var(--ok); }
@@ -1902,16 +1902,16 @@ footer {
   transition:border-color .18s,box-shadow .18s;
 }
 :is([data-theme=space],[data-theme=day]) .question-presets button span { color:var(--code); transition:color .18s; }
-:is([data-theme=space],[data-theme=day]) .question-presets button:is(:hover,:focus,[aria-pressed=true]) { border-color:var(--ok); box-shadow:var(--active-shadow); }
-:is([data-theme=space],[data-theme=day]) .question-presets button:is(:hover,:focus,[aria-pressed=true]) span { color:var(--ok); }
+:is([data-theme=space],[data-theme=day]) .question-presets button:is(:hover,:focus,[aria-pressed=true]) { border-color:var(--accent); box-shadow:var(--active-shadow); }
+:is([data-theme=space],[data-theme=day]) .question-presets button:is(:hover,:focus,[aria-pressed=true]) span { color:var(--accent); }
 [data-theme=space] .nav a:not(.active) { color:var(--body); }
 [data-theme=day] .hero h1,[data-theme=day] .hero h1 .promise { letter-spacing:-.03em; }
 [data-theme=day] .headline em { color:#065F46; }
 [data-theme=day] .headline .punct { color:var(--ink); }
 [data-theme=day] .question-entry,[data-theme=day] .theme-wrap select { border:1px solid #D4D4D8; background:#FFFFFF; }
 [data-theme=day] .question-entry button,[data-theme=day] .replay,[data-theme=day] .action[href="#console"] { background:#18181B; color:#FFFFFF; border:1px solid #E4E4E7; }
-[data-theme=day] .question-entry button span { color:#34D399; }
-[data-theme=day] :is(.replay,.action) [aria-hidden] { color:#059669; }
+[data-theme=day] .question-entry button span { color:#7DD3FC; }
+[data-theme=day] :is(.replay,.action) [aria-hidden] { color:#7DD3FC; }
 [data-theme=day] #brass-metal { --brass:#A1A1AA; --flag:#D4D4D8; }
 [data-theme=space] #brass-metal { --brass:#52525B; --light:#A1A1AA; --flag:#71717A; }
 [data-theme=space] .micro-chart linearGradient[id$="-stock"] stop:last-child { stop-color:#202228; }
@@ -1939,8 +1939,9 @@ body * { font-variant-numeric:tabular-nums !important; }
 
 /* Axial optics. The readout and its controls use the same pigments in all chapters. */
 :root {
-  --label:#E4E4E7; --reader:#14161F; --pass-type:#86EFBB; --stop-type:#FFDD89;
-  --seek:#38BDF8; --reader-edge:rgba(255,255,255,.16);
+  --label:#D6DFEC; --reader:#141B29; --pass-type:#7CE8BE; --stop-type:#FFD48A;
+  --seek:#7DD3FC; --reader-edge:#2B3B54;
+  --pending-ink:var(--stop-type); --recess:var(--deck); --elevated:var(--surface); --action-type:var(--accent);
 }
 :root[data-theme=gold] {
   --label:#F3E6D6; --reader:#211D19; --pass-type:#B9F5D6; --stop-type:#FFD392;
@@ -1968,7 +1969,7 @@ body * { font-variant-numeric:tabular-nums !important; }
 #lens-step {border:1px solid var(--reader-edge); border-radius:4px; padding:1px 6px; font:500 14px/19px var(--sans); color:var(--label)}
 #lens-verdict {display:block; margin:9px 0 5px; font:700 21px/29px var(--sans); text-wrap:pretty}
 #readout-lens[data-state=VERIFIED] #lens-verdict {color:var(--pass-type)}
-#readout-lens[data-state=FLAGGED] #lens-verdict {color:var(--stop-type)}
+#readout-lens[data-state=FLAGGED] #lens-verdict {color:var(--pending-ink)}
 #lens-evidence {font:400 15.5px/24px var(--sans);color:var(--body)}
 @media(max-width:699px){
   #readout-lens {position:relative;width:100%;left:auto;top:auto;transform:none;margin-top:6px}
@@ -1980,7 +1981,7 @@ body * { font-variant-numeric:tabular-nums !important; }
 .tools {display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px;border:var(--hairline);border-radius:7px;background:var(--dock);max-width:100%}
 .tools button {font:550 15px/20px var(--sans);color:var(--label);padding:4px 6px}
 #scan-all {border:1px solid transparent;border-radius:4px}
-#scan-all[aria-pressed=true]{border-color:color-mix(in srgb,var(--ok) 42%,var(--line));color:var(--pass-type);background:color-mix(in srgb,var(--ok) 8%,var(--deck))}
+#scan-all[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));color:var(--action-type);background:color-mix(in srgb,var(--accent) 8%,var(--deck))}
 .tools button:disabled {opacity:1;color:var(--muted)}
 .plate-title strong,.plate-title .micro,.metric small,.brand small,.theme-wrap label,.theme-wrap select,
 .hero-intro .micro,.flywheel-heading .field-label,.field-label,.read-detail,.gear small,.mini-head :is(b,span),.gear b,
@@ -2002,17 +2003,18 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .hud-steps p,.layer-compare p,.symptom p,.engagement-steps p,.scenario,.case-question,.intro,.method dd,.audit-info {font-size:16px;line-height:26px;color:var(--body)}
 #hud-judge[data-status]{color:var(--body)}
 .case-verdict {margin:13px 0 0;padding:10px 12px;border-left:3px solid var(--status);background:var(--deck);font:650 17px/26px var(--sans);color:var(--pass-type)}
-.experiment[data-status=hold] .case-verdict {color:var(--stop-type)}
+.experiment[data-status=hold] .case-verdict {color:var(--pending-ink)}
 .case-verdict+.chart-well{margin-top:0}
 [data-theme=space] :is(.tools button,.plate-title strong,.layer-tabs button,.nav a,.domain-bar button){color:var(--label)}
-[data-theme=space] :is(.layer-tabs [aria-selected=true],.layer-tabs [aria-selected=true] :is(i,b,small),#focus-checks [aria-pressed=true],#focus-checks .verified,.domain-bar [aria-pressed=true]){color:var(--pass-type)}
-[data-theme=space] #focus-checks .held {color:var(--stop-type)}
+[data-theme=space] #focus-checks .verified {color:var(--pass-type)}
+[data-theme=space] #focus-checks button:not(.held):not(.verified)[aria-pressed=true] {color:var(--accent)}
+[data-theme=space] #focus-checks .held {color:var(--pending-ink)}
 [data-theme=space] :is(.micro-chart [data-hit=false],#rule-network[data-mounted=false]){opacity:1}
 .schema-layer text,.fault-diagram text,.micro-chart text,.micro-chart .file-state {font-size:15px}
 .schema-layer text:not(.plate-code){fill:var(--label)}
 #foundation-schematic {width:100%;max-width:none}
 [data-theme=space] #foundation-schematic .wafer-top {fill:#19212B;stroke:#5F7180}
-[data-theme=space] #foundation-schematic [aria-pressed=true] .wafer-top {fill:#10332E;stroke:#52EAB6}
+[data-theme=space] #foundation-schematic [aria-pressed=true] .wafer-top {fill:#1D3347;stroke:var(--accent)}
 [data-theme=space] #foundation-schematic .wafer-side {fill:#0D131B;stroke:#485763}
 .question-presets button {min-width:0}
 @media(max-width:700px){
@@ -2056,7 +2058,7 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .chapter-deck {font-size:clamp(16px,1.1vw,18px)}
 .card-id span+span {font-size:14px}
 [data-theme=space] .preview {color:var(--pass-type)}
-[data-theme=space] .domain-bar [aria-pressed=true]{background:#15372E;color:#DCFFEE}
+[data-theme=space] .domain-bar [aria-pressed=true]{background:#1A3042;color:var(--accent)}
 [data-theme=space] .seal text,[data-theme=space] .fault-diagram text{fill:var(--ink)}
 .chart-well{container-type:inline-size}
 @container(max-width:420px){
@@ -2074,20 +2076,21 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 #lens-proof {margin-left:auto;color:var(--label);font:500 14px/18px var(--sans);letter-spacing:0}
 #lens-proof:hover {text-decoration:underline;text-underline-offset:3px}
 [data-theme=space] #packet-v5-label{fill:var(--pass-type)}
-[data-theme=space] .audit-pages button:disabled{opacity:1;color:var(--muted);border-style:dashed}
+.audit-pages button:disabled{opacity:1;color:var(--muted);border-style:dashed}
 [data-theme=space] #hud-judge[data-status]{color:var(--body)}
 #lens-fact:not(:empty) {display:block;margin-bottom:3px}
 #lens-sources span {display:inline-block}
 .logview .micro,#lens-doc{font-size:14px}
 #question-status {color:var(--body)}
-#question-status[data-state=FLAGGED]{color:var(--stop-type)}
+#question-status[data-state=FLAGGED]{color:var(--pending-ink)}
 #question-status[data-state=VERIFIED]{color:var(--pass-type)}
 
-:root[data-theme=day] {--muted:#4B4B52;--code:#4B4B52;--pass-type:#064C37;--stop-type:#693C10}
+:root[data-theme=day] {--muted:#4B4B52;--code:#4B4B52;--action-type:#06476B;--pending-ink:#74420C}
 [data-theme=day] :is(.hero-intro .micro,.field-label,.gear b,.stage-io span,.controls output,.preview,.preview span,#question-receipt,#focus-card,.tools .pause,.layer-compare h3,.card-id span+span){color:var(--pass-type)}
 [data-theme=day] #focus-checks :is(button,[aria-pressed=true],.verified){color:var(--pass-type)}
-[data-theme=day] #focus-checks .held,[data-theme=day] .experiment[data-status=hold] .card-id span+span{color:var(--stop-type)}
+[data-theme=day] #focus-checks .held,[data-theme=day] .experiment[data-status=hold] .card-id span+span{color:var(--pending-ink)}
 [data-theme=day] .fault-diagram text{fill:var(--ink)}
+[data-theme=day] .method dt {color:var(--action-type)}
 :root[data-theme=gold] {--muted:#C4AF97;--code:#C4AF97}
 [data-theme=gold] .fault-diagram text{fill:var(--ink)}
 [data-theme=gold] .fault-diagram :is(.lit-box,.pending){fill:#282016}
@@ -2105,13 +2108,13 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .deliverable-compare h4,.deliverable-compare h5 {margin:0;letter-spacing:0}
 .draft-pane,.final-pane {padding:15px 18px}
 .draft-pane {border-bottom:1px solid var(--line)}
-.draft-pane h4 {font:650 14px/22px var(--sans);color:var(--stop-type)}
+.draft-pane h4 {font:650 14px/22px var(--sans);color:var(--pending-ink)}
 .draft-pane p,.delivery-body p {margin:5px 0 0;font:400 16px/1.65 var(--sans);white-space:pre-line;overflow-wrap:anywhere;color:var(--body)}
-.final-pane {background:var(--surface);border-left:3px solid var(--ok)}
+.final-pane {background:var(--elevated)}
 .delivery-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.delivery-head h4 {font:680 17px/25px var(--sans);color:var(--pass-type)}
+.delivery-head h4 {font:680 17px/25px var(--sans);color:var(--ink)}
 .copy-draft,.file-action {padding:5px 10px;border:1px solid var(--line);border-radius:4px;color:var(--label);background:var(--deck);font:550 14px/20px var(--sans)}
-.copy-draft:hover,.file-action:hover {border-color:var(--ok)}
+.copy-draft:hover,.file-action:hover {border-color:var(--accent)}
 .file-action {margin-top:10px}
 .draft-section {margin-top:10px}
 .draft-section + .draft-section {border-top:1px solid var(--fine);padding-top:10px}
@@ -2134,7 +2137,8 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 #active-premises {padding:5px 0 8px}
 .source-detail {margin:12px 0;color:var(--body);font:400 16px/1.6 var(--sans)}
 .source-detail summary {cursor:pointer;color:var(--label);font-weight:600}
-.source-detail p {margin:6px 0;overflow-wrap:anywhere}
+.source-detail p {margin:8px 0;overflow-wrap:anywhere}
+.source-detail p b {display:block;color:var(--ink)}
 @media(max-width:699px){
   .hero {row-gap:6px}
   .hero .console-lead {order:0;margin:0}
@@ -2142,7 +2146,7 @@ html .hero .console-lead {font-size:17px;line-height:29px}
   .hero .hero-flywheel {order:2}
   .question-presets {grid-template-rows:auto}
 }
-[data-theme=gold] :is(p,.delivery-body table,.story-stage a>span:last-child) {--body:var(--label)}
+[data-theme=gold] :is(p,.basis-list,.delivery-body table,.story-stage a>span:last-child) {--body:var(--label)}
 .console-work {min-width:0}
 #lens-title {white-space:nowrap}
 #hero-story-preview,#story-rail,.story-badge {
@@ -2157,10 +2161,10 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .preview-spread {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .preview-brief,.preview-product {padding:18px 20px;min-width:0}
 .preview-brief {background:var(--deck)}
-.preview-product {border-left:3px solid var(--ok)}
+.preview-product {border-left:1px solid var(--line)}
 .preview-spread h3,.premise-label {margin:0;color:var(--label);font:650 15px/23px var(--sans)}
-.preview-product h3 {color:var(--pass-type)}
-.preview-brief .mistake-label {margin-top:16px;color:var(--stop-type)}
+.preview-product h3 {color:var(--ink)}
+.preview-brief .mistake-label {margin-top:16px;color:var(--pending-ink)}
 .preview-brief p,.story-background,.story-orders p,.story-stage a>span:last-child {
   margin:4px 0 0;color:var(--body);font:400 16px/1.6 var(--sans);
 }
@@ -2171,21 +2175,21 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 .story-background {max-width:66em;margin:10px 0 0}
 .story-orders {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 25px}
 .story-orders>div {padding:11px 16px;background:var(--deck);border-left:3px solid var(--brass)}
-.story-orders>div+div {border-color:var(--ok)}
+.story-orders>div+div {border-color:var(--accent)}
 .story-orders b,.stop-role,.story-stage small {font:650 14px/21px var(--sans);color:var(--label)}
 .story-orders strong {font-family:var(--mono);color:var(--ink)}
 #story-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,38px)}
 .story-stage h4 {margin:0;border-top:2px solid var(--reader-edge);padding-top:10px;color:var(--ink);font:650 18px/1.45 var(--sans)}
-.story-stage h4 small {display:block;margin-bottom:3px;color:var(--pass-type)}
+.story-stage h4 small {display:block;margin-bottom:3px;color:var(--muted)}
 .story-stage ol {padding:0;margin:14px 0 0;list-style:none}
 .story-stage li {position:relative;margin-left:4px;padding-left:15px;border-left:1px solid var(--reader-edge)}
 .story-stage li:last-child {border-left-color:transparent}
-.story-stage li::before {content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.story-stage li::before {content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .story-stage a {display:block;padding:0 5px 13px;border-radius:3px}
 .story-stage a:hover strong,.story-stage a[aria-current=step] strong,.next-stop:hover {text-decoration:underline;text-underline-offset:4px}
-.story-stage a[aria-current=step] .stop-role,.next-stop {color:var(--pass-type)}
+.story-stage a[aria-current=step] .stop-role,.next-stop {color:var(--action-type)}
 .story-stage a strong,.story-stage a span {display:block}
-.stop-role::after {content:"↗";margin-left:7px;color:var(--pass-type)}
+.stop-role::after {content:"↗";margin-left:7px;color:var(--action-type)}
 .story-stage a strong {font:680 17px/1.5 var(--sans);color:var(--ink)}
 .case-story {margin-top:10px}
 .case-story p {margin:0;font:500 14px/22px var(--sans);color:var(--body)}
@@ -2201,19 +2205,85 @@ html .hero .console-lead {font-size:17px;line-height:29px}
   .story-orders {gap:8px}
   #story-stages {gap:12px}
 }
+[data-theme=gold] .headline em {background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
+[data-theme=space] #readout-lens[data-state=VERIFIED] #lens-verdict {color:#96F2C9}
+[data-theme=day] #focus-checks button[aria-pressed=true] {background:var(--surface)}
+:root[data-theme=space] {
+  --elevated:#182030; --top-edge:#364863; --lift:0 12px 28px rgba(0,0,0,.26);
+}
+[data-theme=space] :is(.question-dock,#hero-story-preview,#case-M01,.final-pane) {
+  background:var(--elevated); border:1px solid var(--line); border-top-color:var(--top-edge); box-shadow:var(--lift);
+}
+[data-theme=day] .telemetry { background:var(--surface);border:1px solid var(--line);box-shadow:var(--card-shadow) }
+[data-theme=space] .telemetry { border:1px solid var(--line) }
+[data-theme=space] :is(.telemetry,.source-detail,.check-detail,.schema-bay,.audit,.logview) { background:var(--recess) }
+:is(.source-detail,.check-detail) { padding:10px 12px; border-radius:4px }
+:is([data-theme=space],[data-theme=day]) .headline em { color:var(--action-type) }
+.hero h1 .promise { font:500 clamp(16px,1.18vw,19px)/1.55 var(--sans); color:var(--body); max-width:34em }
+html .hero .console-lead { font-size:16px;line-height:25px }
+.hero .metrics {margin-block:18px}
+[data-theme=space] .question-entry button { color:#090B10; background:var(--accent) }
+[data-theme=space] .question-entry button:hover { background:#ADE6FF;filter:none }
+.question-entry button { border:0 }
+:is([data-theme=space],[data-theme=day]) :is(.preview,.preview span,.tools .pause,#focus-card,#question-receipt,#question-delivery,.layer-tabs [aria-selected=true],.layer-tabs [aria-selected=true] :is(i,b,small),.domain-bar [aria-pressed=true]) {color:var(--action-type)}
+[data-theme=day] .domain-bar [aria-pressed=true] {background:#E4F0F8}
+[data-theme=day] :is(.hero-intro .micro,.field-label,.gear b,.stage-io span,.controls output,.layer-compare h3){color:var(--ink)}
+[data-theme=day] .layer-tabs button small {color:var(--muted)}
+:is([data-theme=space],[data-theme=day]) #focus-checks button[aria-pressed=true]{border-color:var(--accent)}
+[data-theme=day] #focus-checks button:not(.held):not(.verified) {color:var(--action-type)}
+.layer-tabs button small {font:500 14px/1.5 var(--sans)}
+input[type=checkbox] {accent-color:var(--ok)}
+.case-entry {display:block;padding:12px 16px;margin:12px 0 24px;background:var(--deck);border-left:3px solid var(--accent)}
+.case-entry small,.representative {font:650 14px/1.6 var(--sans);color:var(--action-type)}
+.case-entry strong {display:block;font:650 20px/1.5 var(--sans);color:var(--ink)}
+.representative {border-left:3px solid var(--accent); padding-left:10px;margin:10px 0 0}
+.case-entry:hover strong {text-decoration:underline}
+.basis-list {margin:8px 0 12px;display:grid;gap:5px}
+.basis-list>div {display:flex;align-items:baseline;gap:8px;color:var(--body);font:400 16px/1.6 var(--sans)}
+.basis-list b {flex:none;font:600 14px/1.6 var(--mono);color:var(--muted)}
+.preview-brief .basis-label {margin-top:16px}
+.preview-brief #preview-carry {margin-top:14px;padding:8px 0 0;border-top:1px solid var(--line);color:var(--body);font:400 16px/1.6 var(--sans)}
+.draft-status {display:inline-block;font:600 14px/1.6 var(--sans);padding:3px 8px;margin:9px 0 2px;border:1px solid var(--flag);border-radius:4px;color:var(--pending-ink);background:var(--deck)}
+.draft-status[data-ready=true] {border-color:var(--ok);color:var(--pass-type)}
+.carryover-note,.confirmed-boundary {font:500 14px/1.6 var(--sans);color:var(--pending-ink)}
+.experiment .carryover-note {border-left:2px solid var(--flag);padding:6px 10px;margin:0;background:var(--deck)}
+.story-stage .carryover-note {display:block;color:var(--pending-ink);margin:4px 0 0}
+.carryover-note[data-confirmed=true],.story-stage .carryover-note[data-confirmed=true],.confirmed-boundary {color:var(--pass-type);border-color:var(--ok)}
+@media(max-width:760px){
+  .nav {justify-content:space-between;align-items:stretch}
+  .nav a {display:grid;align-content:center;justify-items:start;white-space:normal;font-size:13.5px;line-height:1.28;max-width:7em}
+  .nav b {display:block;font:600 9px/10px var(--mono);color:var(--muted)}
+  .hero h1 {font-size:clamp(21px,6.25vw,34px)}
+  .hero h1 .promise {font-size:15px;line-height:1.45;text-wrap:pretty}
+  .hero {padding-top:7px;row-gap:4px}
+  .flywheel-heading {padding-bottom:3px}
+  .nav a {row-gap:1px}
+  .hero .inlet-feed {padding-block:2px}
+  #active-premises {padding-block:3px 5px}
+  #question-label [lang] {white-space:nowrap}
+  #question-label {display:block;margin:0 0 5px;line-height:1.4;text-wrap:balance}
+  #question-label .prompt-lamp {display:none}
+  .inlet-feed {padding:4px 8px}
+  .inlet-feed b,.inlet-feed output {display:inline}
+  .inlet-feed b {margin-right:6px}
+  .question-dock {padding:8px}
+  .question-presets {margin-top:6px}
+  html .hero .console-lead {font-size:15px;line-height:21px}
+  .hero .metrics {margin-block:8px}
+}
 </style></head>
-<body><header><div class="shell mast"><a class="brand" href="#console"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 25 13 5h5L7 25Zm9 0L22 5h5L16 25ZM3 29h22"/></svg><span>Traceworks</span><small>知识生产力实验室</small></a>
+<body><header><div class="shell mast"><a class="brand" href="#console"><svg viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 25 13 5h5L7 25Zm9 0L22 5h5L16 25ZM3 29h22"/></svg><span>Traceworks</span><small>个人知识库演示示例</small></a>
 <nav class="nav" aria-label="章节导航">
-<a href="#console" class="active" aria-current="location"><b>01</b> 知识引擎</a>
-<a href="#experiments"><b>02</b> 一单串八岗</a>
-<a href="#foundation"><b>03</b> 底座架构</a>
-<a href="#engagement"><b>04</b> 落地路径</a>
+<a href="#console" class="active" aria-current="location"><b>01</b> 本次判断</a>
+<a href="#experiments"><b>02</b> 核心案例与沙盘</a>
+<a href="#foundation"><b>03</b> 四类个人积累</a>
+<a href="#engagement"><b>04</b> 下次复用与沉淀</a>
 </nav><div class="theme-wrap"><label for="theme">仪表配色</label><select id="theme"><option value="space">旗舰黑曜石</option><option value="gold">曜石暖金</option><option value="day">瑞士白昼</option></select></div></div></header>
 <svg class="material-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="badge-sapphire" x2=".8" y2="1"><stop stop-color="#68c4ed"/><stop offset=".44" stop-color="#e4f8ff"/><stop offset=".6" stop-color="#98d4f3"/><stop offset="1" stop-color="#327eae"/></linearGradient>
 <linearGradient id="wafer-metal" x2=".82" y2="1"><stop stop-color="var(--high)"/><stop offset=".34" stop-color="var(--blue)"/><stop offset=".58" stop-color="var(--face)"/><stop offset="1" stop-color="var(--blue)"/></linearGradient>
 <linearGradient id="wafer-edge"><stop stop-color="var(--surface)"/><stop offset=".48" stop-color="var(--muted)"/><stop offset=".5" stop-color="var(--surface)"/><stop offset="1" stop-color="var(--line)"/></linearGradient>
-<linearGradient id="wafer-jade" x2=".9" y2="1"><stop stop-color="var(--light)"/><stop offset=".34" stop-color="var(--ok)"/><stop offset=".66" stop-color="var(--high)"/><stop offset="1" stop-color="var(--face)"/></linearGradient>
+<linearGradient id="wafer-jade" x2=".9" y2="1"><stop stop-color="var(--light)"/><stop offset=".34" stop-color="var(--accent)"/><stop offset=".66" stop-color="var(--high)"/><stop offset="1" stop-color="var(--face)"/></linearGradient>
 <linearGradient id="prism-glass" x2=".82" y2="1"><stop stop-color="var(--face)" stop-opacity=".66"/><stop offset=".35" stop-color="var(--body)" stop-opacity=".25"/><stop offset=".57" stop-color="var(--high)" stop-opacity=".40"/><stop offset="1" stop-color="var(--face)" stop-opacity=".65"/></linearGradient>
 <linearGradient id="brass-metal" x2=".85" y2="1"><stop stop-color="var(--brass)"/><stop offset=".27" stop-color="var(--brass)"/><stop offset=".43" stop-color="var(--light)"/><stop offset=".63" stop-color="var(--flag)"/><stop offset="1" stop-color="var(--brass)"/></linearGradient>
 <radialGradient id="meter-glass" cx=".36" cy=".25" r=".79"><stop stop-color="var(--high)"/><stop offset=".67" stop-color="var(--deck)"/><stop offset=".88" stop-color="var(--face)"/><stop offset="1" stop-color="var(--line)"/></radialGradient>
@@ -2222,23 +2292,23 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <main>
 <section id="console" aria-labelledby="main-title">
 <figure class="instrument" id="instrument-panel"><div class="hero inset">
-<div class="hero-copy"><div class="hero-intro"><p class="micro">01 // KNOWLEDGE ENGINE · 矩岸家居业务知识底座</p>
-<h1 id="main-title" tabindex="-1"><span class="headline"><span class="words">让业务知识库</span><em class="words">真正转起来<span class="punct">，</span></em></span><span class="promise"><span class="words">把 AI 变成</span><strong class="words">拿来就能用</strong><span class="words">的生产力</span></span></h1>
-<p class="console-lead"><span class="sentence">沙盘中，矩岸家居年营收 2.40 亿，八岗接手砾川商贸十万套 F40 订单。</span><span class="sentence">出稿先核 S01–S12 台账与排除规则，拦旧附件、错算返利和未到账提单。</span></p></div>
-<div class="metrics" aria-label="当前条件下的结果"><div class="asset-totals"><div class="metric"><b>12</b><small>同源账本与规矩</small></div><div class="metric"><b>08</b><small>岗位日常派活</small></div><div class="metric"><b id="total">—</b><small>页内核对项</small></div></div><div class="outcomes"><div class="metric"><b id="passed">—</b><small>已核对对齐</small></div><div class="metric"><b id="flagged">—</b><small>已替你排雷</small></div></div></div>
+<div class="hero-copy"><div class="hero-intro"><p class="micro">01 // PERSONAL KNOWLEDGE · 个人知识库实盘方法演示（虚构业务沙盘）</p>
+<h1 id="main-title" tabindex="-1"><span class="headline"><span class="words">让过去的积累，</span><em class="words">参与这次判断</em></span><span class="promise">用一组虚构业务沙盘，演示个人资料、规则、复盘与已确认纠正如何转化为可追溯的工作成果</span></h1>
+<p class="console-lead"><span class="sentence">这套个人知识库已在日常工作中持续使用；本页借「矩岸家居 × 砾川商贸」十万套 F40 沙盘，展示过往积累怎样介入当下任务。</span><span class="sentence">每次处理任务时调出相关资料、适用规则与历史纠偏，修正错误前提后生成成稿，经本人确认的边界可供后续任务继续复用。</span></p></div>
+<div class="metrics" aria-label="当前条件下的结果"><div class="asset-totals"><div class="metric"><b>12</b><small>份个人积累样本</small></div><div class="metric"><b>08</b><small>项连续沙盘任务</small></div><div class="metric"><b id="total">—</b><small>项核对点</small></div></div><div class="outcomes"><div class="metric"><b id="passed">—</b><small>已核对通过</small></div><div class="metric"><b id="flagged">—</b><small>待本人确认</small></div></div></div>
 <form id="question-form" class="question-dock" aria-labelledby="question-label">
-<label id="question-label" for="question-input"><span class="prompt-lamp" aria-hidden="true"></span><span lang="en">PROMPT //</span> 今天让 AI 帮你干件什么活？</label>
-<p id="simulation-scope">交互模拟演示 ｜ 8 个预设业务场景 ｜ 使用页内虚构账本（S01–S12），未连接真实 AI 或企业正式数据</p>
+<label id="question-label" for="question-input"><span class="prompt-lamp" aria-hidden="true"></span><span lang="en">TASK //</span> 选一项手头工作，看个人积累怎样改变这次判断</label>
+<p id="simulation-scope">个人知识库离线演示示例 ｜ 8 个预设沙盘任务 ｜ 使用页内虚构数据（S01–S12），未连接真实 AI 或正式知识库，经验仅在本页本人确认后参与后续示例</p>
 <p id="active-premises"></p>
-<div class="question-entry"><input id="question-input" type="text" maxlength="240" autocomplete="off" required placeholder="例如：砾川返利报 24 万，帮我拉表"><button type="submit">帮我出活 <span aria-hidden="true">↵</span></button></div>
+<div class="question-entry"><input id="question-input" type="text" maxlength="240" autocomplete="off" required placeholder="例如：砾川返利报 24 万，帮我拉表"><button type="submit">调用积累核对 <span aria-hidden="true">↵</span></button></div>
 <div id="question-presets" class="question-presets" aria-label="八个岗位日常任务"></div>
 <div class="question-feedback"><p id="question-status" role="status"></p><a id="question-receipt" href="#focus-hud" hidden>看五步依据 ↓</a><a id="question-delivery" href="#case-M01" hidden>取可用成稿 ↓</a></div></form>
 <div class="toolbar"><div class="platebar"><div class="plate-title"><i class="lamp" id="lamp"></i><strong id="run-status">正在过单</strong><span class="micro">本地样例</span></div><div class="tools" aria-label="轮巡与运行控制"><button id="scan-all" aria-pressed="true">↻ 全盘自动轮巡</button><div class="toolgroup"><button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button></div><div class="toolgroup"><button class="pause" id="pause">Ⅱ 暂停</button><button id="step">▸│ 单步</button></div></div></div>
 
 </div></div>
 <div class="hero-flywheel">
-<div class="flywheel-heading"><strong>知识生产力飞轮 <small lang="en">KNOWLEDGE FLYWHEEL</small></strong><span class="field-label">三层差速 / 40 槽</span></div>
-<div class="inlet-feed"><b>日常派活 // 08 个岗位</b><output id="inlet-question" aria-label="正在输入问题" aria-live="off"></output></div>
+<div class="flywheel-heading"><strong>个人知识飞轮 <small lang="en">KNOWLEDGE FLYWHEEL</small></strong><span class="field-label">三层差速 / 40 槽</span></div>
+<div class="inlet-feed"><b>正在读取 // 沙盘任务</b><output id="inlet-question" aria-label="正在输入问题" aria-live="off"></output></div>
 <div class="view" id="viewport"><canvas id="optic" tabindex="0" aria-label="十二项同源账本与规矩、同单五步检阅、三环合轴读头及成稿和排雷回流导轨。聚焦后可用左右方向键或滚轮拨盘，空格暂停或继续。">每项检查都有自己的位置。打开下方运行记录，能看到它调用了哪份原件、在哪一步排雷。</canvas>
 <div id="readout-lens" tabindex="0" role="group" aria-label="当前单据的光学主读数">
 <div class="lens-trace"><span id="lens-doc"></span><a id="lens-proof" href="#focus-hud">五步依据 ↓</a><span id="lens-hold" hidden>HOLD · 悬停细读</span></div>
@@ -2251,13 +2321,13 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 </div>
 <figcaption class="console-instruments inset"><div class="console-work">
 <div id="hero-story-preview" aria-labelledby="preview-title">
-  <div class="preview-heading"><h2 id="preview-title">当前岗位交件快览</h2><span class="story-badge" id="preview-position"></span></div>
+  <div class="preview-heading"><h2 id="preview-title">本次判断与交件快览</h2><span class="story-badge" id="preview-position"></span></div>
   <div class="preview-spread"><div class="preview-brief">
     <h3 id="preview-role"></h3><p id="preview-question"></p>
-    <h3 class="mistake-label">常见错误示例</h3><p id="preview-pitfall"></p>
+    <h3 class="basis-label">本次调用的个人积累</h3><div id="preview-basis" class="basis-list"></div><h3 class="mistake-label">常见错误示例</h3><p id="preview-pitfall"></p><p id="preview-carry" class="carryover-note"></p>
   </div><div class="preview-product">
-    <h3>当前条件下的可用成稿</h3><div id="preview-draft" class="delivery-body"></div>
-    <div class="preview-actions"><button type="button" class="copy-draft" id="preview-copy" aria-live="polite">复制成稿</button><a id="focus-card" data-scene href="#case-M01">去该岗卡片改参 ↓</a></div>
+    <h3>可用成稿</h3><span id="preview-status" class="draft-status"></span><div id="preview-draft" class="delivery-body"></div>
+    <div class="preview-actions"><button type="button" class="copy-draft" id="preview-copy" aria-live="polite">复制成稿</button><a id="focus-card" data-scene href="#case-M01">查看本单依据与条件 ↓</a></div>
   </div></div>
 </div>
 <div id="focus-hud" tabindex="-1" aria-labelledby="focus-title"><div class="hud-heading"><div><span class="field-label" id="hud-mode">读头实况</span><h2 id="focus-title"></h2></div></div>
@@ -2265,7 +2335,21 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <ol class="hud-steps"><li><span>01 / PARSE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 17 11 4l10 13-11 4Zm8-13-1 17m-7-4 11-4 7 4"/></svg><h3>听懂派活</h3><p id="hud-parse"></p></li><li><span>02 / FETCH</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M4 5h10v5H4zm2 3h4m7 5 4 7m-2-7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><h3>双轨回源</h3><p id="hud-fetch"></p></li><li><span>03 / CALC</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M2 6h20v4H2zm3 1v3m4-3v2m4-2v3m4-3v2M3 15h18v4H3zm3 0v2m5-2v4m5-4v2"/></svg><h3>确定性精算</h3><p id="hud-calc"></p></li><li><span>04 / JUDGE</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M3 4v15h7v-4H6V4m15 0v15h-7v-4h4V4M9 9h6m-3-3v6"/></svg><h3>核对差额</h3><p id="hud-judge"></p></li><li><span>05 / GUARD</span><svg viewBox="0 0 24 24" aria-hidden="true" class="step-icon"><path d="M5 11h14v10H5zm3 0V7a4 4 0 0 1 8 0v4m-4 4v3"/></svg><h3>成稿留据</h3><p id="hud-guard"></p></li></ol></div></div>
 <div class="telemetry"><div><div class="mini-head"><b>现在查哪项</b><span>READHEAD</span></div><div class="capture"><strong id="read-slot">—</strong><span id="read-name">—</span></div><div class="read-detail" id="read-state">—</div></div><div><div class="mini-head"><b>差速传动</b><span title="在轮盘上滚动以逐槽检阅，点击继续返回当前单据">滚轮拨盘 ↕</span></div><div class="gears"><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-inner" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>正向寻道</b><small id="inner-deg">内环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-middle" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>反向寻道</b><small id="middle-deg">中环</small></div><div class="gear"><svg class="tach" viewBox="0 0 64 64" aria-hidden="true"><circle class="tach-bezel" cx="32" cy="32" r="30"/><circle class="tach-ticks" cx="32" cy="32" r="22" style="stroke-dasharray:none;stroke-width:1"/><g id="needle-outer" class="tach-needle"><circle cx="32" cy="10" r="4"/></g></svg><b>9° / 格</b><small id="outer-deg">外环</small></div></div></div><div><div class="mini-head"><b>场景检查矩阵</b><span id="written-count">— / 32</span></div><div class="matrix" id="matrix"></div><div class="read-detail">□ 待重算　<span class="okay">■</span> 已对齐　<span class="warn">■</span> 已排雷</div></div></div></figcaption></figure>
 </section>
-<section id="experiments" class="chapter" aria-labelledby="faults-title exp-title"><div id="faults" class="diagnostics"><div class="inset"><div class="chapter-intro"><p class="eyebrow">02 // SCENARIO WORKBENCH</p><h2 id="faults-title"><span class="words">企业 AI 落地的</span><span class="words">四个翻车现场</span></h2><p class="chapter-deck">原件都在，为什么一封报价、一张返利表还要返工？</p></div>
+<section id="experiments" class="chapter" aria-labelledby="exp-title"><div class="catalog"><div class="inset"><div class="chapter-intro"><p class="eyebrow">02 // CASE STUDY</p><h2 id="exp-title">核心案例与沙盘</h2><p class="chapter-deck">先看一封报价邮件如何拦下 20 万元偏差，再沿同一组样本查看其余七项任务。</p></div>
+<div id="story-rail" aria-labelledby="story-title">
+  <h3 id="story-title">矩岸家居 × 砾川商贸</h3>
+  <p class="story-background">这套沙盘里，矩岸家居年营收 2.40 亿，四季度四渠道基准收入 6,000 万元、毛利 1,692 万元，毛利率 28.20%。客户砾川商贸名下有两笔未税 400 万元的订单。</p>
+  <div class="story-orders">
+    <div><b>11 月 · 已交已结</b><p><strong>DD-088</strong> 定制专供单。流水 XS-43 归在这笔旧单，月末核销时须从返利基数剔除。</p></div>
+    <div><b>12 月 · 待交</b><p><strong>DD-127</strong> 十万套 F40 专版单，含税 452 万元，原约 18 日到仓。前五棒都围绕这笔单交件。</p></div>
+  </div>
+  <a class="case-entry" data-scene href="#case-M01"><small>代表性精读案例 · 先走通这一单</small><strong>M01　十万套 F40 正式报价 <span aria-hidden="true">↘</span></strong></a>
+  <div id="story-stages"></div>
+</div>
+<div class="domain-bar" role="group" aria-label="按岗位筛选"><button type="button" data-domain="all" aria-pressed="true" aria-controls="cards">按业务主线顺读 <small>08</small></button><button type="button" data-domain="sales" aria-pressed="false" aria-controls="cards">销售与商务 <small>M01·M07</small></button><button type="button" data-domain="finance" aria-pressed="false" aria-controls="cards">财务与经营分析 <small>M02·M04</small></button><button type="button" data-domain="quality" aria-pressed="false" aria-controls="cards">品控、法务与计划 <small>M03·M05·M06</small></button><button type="button" data-domain="ops" aria-pressed="false" aria-controls="cards">数字化运营 <small>M08</small></button>
+</div><div id="cards" class="cards"></div>
+<details class="audit" id="audit"><summary><strong>全链路溯源日志 <em>Audit trail</em></strong><span class="micro" id="event-count"></span></summary><div class="audit-body"><dl class="method" id="method"></dl><p class="audit-info">按单号与检查项追踪寻址、原件返回、计算、裁定与归档。日志与规则回执保存在本次演练会话内。</p><div class="audit-pages"><button id="newer">← 较新</button><span id="page-info"></span><button id="older">较早 →</button></div><div class="logview"><table><thead><tr><th>运行时刻</th><th>单号 / 把关项</th><th>站点</th><th>处理记录</th></tr></thead><tbody id="logs"></tbody></table></div></div></details></div></div>
+<div id="faults" class="diagnostics"><div class="inset"><div class="chapter-intro"><h2 id="faults-title">四个容易沿用的错误前提</h2><p class="chapter-deck">原件都在，为什么一封报价、一张返利表还要返工？</p></div>
 <div class="symptoms"><article class="symptom fault-card"><svg class="fault-diagram" viewBox="0 0 310 112" role="img" aria-label="口语指代难锁真身的诊断图"><path d="m25 66 77-23 97 25-77 23z" fill="var(--face)" opacity=".46"/>
 <g fill="url(#prism-glass)" stroke="var(--blue)" stroke-width=".75"><path d="m16 24 10-4 11 5-10 5z m0 0v5l11 5v-4m0 4 10-5v-4"/><path d="m35 52 10-4 11 5-10 5z"/><path d="m16 82 10-4 11 5-10 5z"/></g>
 <path d="M31 26c48 0 58 20 98 28M50 54c34 2 46-17 79-12M31 83c46 0 65-31 98-25" class="ghost"/>
@@ -2282,57 +2366,45 @@ html .hero .console-lead {font-size:17px;line-height:29px}
 <circle class="lit-box" cx="47" cy="55" r="17"/><path class="signal-line" d="m39 55 6 6 10-12"/>
 <rect x="112" y="29" width="79" height="44" rx="4" fill="var(--line)"/><rect class="lit-box" x="106" y="34" width="79" height="44" rx="4"/><path d="M114 43h15" class="signal-line"/><text x="146" y="62" text-anchor="middle">白名单</text>
 <g class="lit-box"><rect x="251" y="16" width="43" height="26" rx="3"/><rect x="251" y="66" width="43" height="26" rx="3"/></g><path class="ghost" d="M252 24h40m-40 50h40"/><circle cx="257" cy="20" r="1.5" fill="var(--accent)"/><circle cx="257" cy="70" r="1.5" fill="var(--accent)"/><text x="22" y="23">外发</text></svg><h3>静态旧稿与底价裸奔</h3><p>38 元废稿与 40 元现行版挤在同一目录，整表导出还会把 31.2 元内部底价发给客户。</p></article></div>
-</div></div><div class="catalog"><div class="inset"><div class="chapter-intro"><h2 id="exp-title"><span class="words">一单串八岗，</span><span class="words">从报价到复盘</span></h2></div>
-<div id="story-rail" aria-labelledby="story-title">
-  <h3 id="story-title">矩岸家居 × 砾川商贸</h3>
-  <p class="story-background">这套沙盘里，矩岸家居年营收 2.40 亿，四季度四渠道基准收入 6,000 万元、毛利 1,692 万元，毛利率 28.20%。客户砾川商贸名下有两笔未税 400 万元的订单。</p>
-  <div class="story-orders">
-    <div><b>11 月 · 已交已结</b><p><strong>DD-088</strong> 定制专供单。流水 XS-43 归在这笔旧单，月末核销时须从返利基数剔除。</p></div>
-    <div><b>12 月 · 待交</b><p><strong>DD-127</strong> 十万套 F40 专版单，含税 452 万元，原约 18 日到仓。前五棒都围绕这笔单交件。</p></div>
-  </div>
-  <div id="story-stages"></div>
-</div>
-<div class="domain-bar" role="group" aria-label="按岗位筛选"><button type="button" data-domain="all" aria-pressed="true" aria-controls="cards">按业务主线顺读 <small>08</small></button><button type="button" data-domain="sales" aria-pressed="false" aria-controls="cards">销售与商务 <small>M01·M07</small></button><button type="button" data-domain="finance" aria-pressed="false" aria-controls="cards">财务与经营分析 <small>M02·M04</small></button><button type="button" data-domain="quality" aria-pressed="false" aria-controls="cards">品控、法务与计划 <small>M03·M05·M06</small></button><button type="button" data-domain="ops" aria-pressed="false" aria-controls="cards">数字化运营 <small>M08</small></button>
-</div><div id="cards" class="cards"></div>
-<details class="audit" id="audit"><summary><strong>全链路溯源日志 <em>Audit trail</em></strong><span class="micro" id="event-count"></span></summary><div class="audit-body"><dl class="method" id="method"></dl><p class="audit-info">按单号与检查项追踪寻址、原件返回、计算、裁定与归档。日志与规则回执保存在本次演练会话内。</p><div class="audit-pages"><button id="newer">← 较新</button><span id="page-info"></span><button id="older">较早 →</button></div><div class="logview"><table><thead><tr><th>运行时刻</th><th>单号 / 把关项</th><th>站点</th><th>处理记录</th></tr></thead><tbody id="logs"></tbody></table></div></div></details></div></div>
+</div></div>
 </section>
 <section id="foundation" class="chapter" aria-labelledby="foundation-title"><div class="inset">
-<div class="chapter-intro"><p class="eyebrow">03 // ARCHITECTURE</p><h2 id="foundation-title"><span class="words">企业活台账</span><span class="words">与业务规矩中枢</span></h2><p class="chapter-deck">用同一份页内 S01–S12 模拟账本演练四层核对。每项判断一同读取样本记录与适用规则，成稿随当前场景条件更新。</p></div>
-<div class="anatomy-grid"><div class="layer-tabs" role="tablist" aria-label="选择知识层" aria-orientation="vertical"><button type="button" role="tab" id="layer-tab-1" aria-controls="layer-1" aria-selected="true" tabindex="0"><b>L1</b><span>听懂行话锁真身<small lang="en">Source & Version</small></span><i aria-hidden="true">→</i></button>
-<button type="button" role="tab" id="layer-tab-2" aria-controls="layer-2" aria-selected="false" tabindex="-1"><b>L2</b><span>捞数据时带规矩<small lang="en">Policy & Scope</small></span><i aria-hidden="true">→</i></button>
-<button type="button" role="tab" id="layer-tab-3" aria-controls="layer-3" aria-selected="false" tabindex="-1"><b>L3</b><span>查数算账走代码<small lang="en">Deterministic Calculation</small></span><i aria-hidden="true">→</i></button>
-<button type="button" role="tab" id="layer-tab-4" aria-controls="layer-4" aria-selected="false" tabindex="-1"><b>L4</b><span>交活安全算净账<small lang="en">Delivery &amp; Impact</small></span><i aria-hidden="true">→</i></button></div>
+<div class="chapter-intro"><p class="eyebrow">03 // PERSONAL ARCHIVE</p><h2 id="foundation-title">个人知识库的四层积累结构</h2><p class="chapter-deck">[资料] 定事实，[规则] 定适用范围，[复盘经验] 留下算错的原因，[已确认纠正] 把核实过的边界带进下一单。选择一层查看样本。</p></div>
+<div class="anatomy-grid"><div class="layer-tabs" role="tablist" aria-label="选择知识层" aria-orientation="vertical"><button type="button" role="tab" id="layer-tab-1" aria-controls="layer-1" aria-selected="true" tabindex="0"><b>L1</b><span>资料与版本<small>锁对象与生效版</small></span><i aria-hidden="true">→</i></button>
+<button type="button" role="tab" id="layer-tab-2" aria-controls="layer-2" aria-selected="false" tabindex="-1"><b>L2</b><span>规则与例外<small>连带调出排除边界</small></span><i aria-hidden="true">→</i></button>
+<button type="button" role="tab" id="layer-tab-3" aria-controls="layer-3" aria-selected="false" tabindex="-1"><b>L3</b><span>算式与复盘<small>代码精算防历史虚增</small></span><i aria-hidden="true">→</i></button>
+<button type="button" role="tab" id="layer-tab-4" aria-controls="layer-4" aria-selected="false" tabindex="-1"><b>L4</b><span>纠偏与净账<small>外发白名单与维护净耗时</small></span><i aria-hidden="true">→</i></button></div>
 <div class="schema-bay"><svg id="foundation-schematic" viewBox="0 0 432 320" role="group" aria-label="四层知识架构剖面，选择层板查看业务资产"><defs><pattern id="schema-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0v18" fill="none" stroke="var(--line)" opacity=".38" stroke-width=".65"/></pattern></defs><rect width="432" height="320" fill="url(#schema-grid)"/>
 <ellipse cx="141" cy="274" rx="102" ry="14" fill="var(--high)" opacity=".12"/><g class="datum"><path d="M16 16h12m-6-6v12m307 281h12m-6-6v12M40 259l96 34 107-37M49 73v186m89-155v177m92-214v183"/><path class="pulse-path" d="M49 73v186m89-155v177m92-214v183"/></g>
-<g transform="translate(9 50)"><g class="schema-layer" role="button" id="plate-1" aria-label="L1 听懂行话锁真身" aria-controls="layer-1" aria-pressed="true" tabindex="0">
+<g transform="translate(9 50)"><g class="schema-layer" role="button" id="plate-1" aria-label="L1 资料与版本" aria-controls="layer-1" aria-pressed="true" tabindex="0">
 <path class="wafer-side" d="m27 27 101 35 105-36v9L128 71 27 36Z"/><path class="wafer-top" d="m27 27 104-35 102 34-105 36Z"/><path d="m27 27 104-35 102 34-105 36Z" fill="url(#etch)"/><path d="m38 27 93-31 90 30-93 32Z" fill="none" stroke="var(--body)" stroke-opacity=".73" stroke-width=".8"/><path d="m32 34 95 33m9-2 90-31" stroke="var(--accent)" stroke-opacity=".5" fill="none"/><path d="m43 38 14 5m4 1.2 3 1m4 1.3 7 2.4" stroke="var(--high)" stroke-width="2"/>
-<g class="wafer-art"><path d="m76 26 42-15 28 10-42 15z m5 5 23 8 42-15m-59 12 17 6 42-15m16-6 22 8-17 6-22-8z"/><circle cx="170" cy="32" r="2"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L1</text><text x="250" y="51">听懂行话锁真身</text></g></g>
-<g transform="translate(9 105)"><g class="schema-layer" role="button" id="plate-2" aria-label="L2 捞数据时带规矩" aria-controls="layer-2" aria-pressed="false" tabindex="0">
+<g class="wafer-art"><path d="m76 26 42-15 28 10-42 15z m5 5 23 8 42-15m-59 12 17 6 42-15m16-6 22 8-17 6-22-8z"/><circle cx="170" cy="32" r="2"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L1</text><text x="250" y="51">资料与版本</text></g></g>
+<g transform="translate(9 105)"><g class="schema-layer" role="button" id="plate-2" aria-label="L2 规则与例外" aria-controls="layer-2" aria-pressed="false" tabindex="0">
 <path class="wafer-side" d="m27 27 101 35 105-36v9L128 71 27 36Z"/><path class="wafer-top" d="m27 27 104-35 102 34-105 36Z"/><path d="m27 27 104-35 102 34-105 36Z" fill="url(#etch)"/><path d="m38 27 93-31 90 30-93 32Z" fill="none" stroke="var(--body)" stroke-opacity=".73" stroke-width=".8"/><path d="m32 34 95 33m9-2 90-31" stroke="var(--accent)" stroke-opacity=".5" fill="none"/><path d="m43 38 14 5m4 1.2 3 1m4 1.3 7 2.4" stroke="var(--high)" stroke-width="2"/>
-<g class="wafer-art"><path d="m65 27 88-26m-65 34 87-26m-66 34 85-26m-113 7 67 24m-42-31 67 23m-42-32 65 23"/><circle cx="112" cy="22" r="3"/><circle cx="142" cy="32" r="3"/><circle cx="155" cy="13" r="3"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L2</text><text x="250" y="51">捞数据时带规矩</text></g></g>
-<g transform="translate(9 160)"><g class="schema-layer" role="button" id="plate-3" aria-label="L3 查数算账走代码" aria-controls="layer-3" aria-pressed="false" tabindex="0">
+<g class="wafer-art"><path d="m65 27 88-26m-65 34 87-26m-66 34 85-26m-113 7 67 24m-42-31 67 23m-42-32 65 23"/><circle cx="112" cy="22" r="3"/><circle cx="142" cy="32" r="3"/><circle cx="155" cy="13" r="3"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L2</text><text x="250" y="51">规则与例外</text></g></g>
+<g transform="translate(9 160)"><g class="schema-layer" role="button" id="plate-3" aria-label="L3 算式与复盘" aria-controls="layer-3" aria-pressed="false" tabindex="0">
 <path class="wafer-side" d="m27 27 101 35 105-36v9L128 71 27 36Z"/><path class="wafer-top" d="m27 27 104-35 102 34-105 36Z"/><path d="m27 27 104-35 102 34-105 36Z" fill="url(#etch)"/><path d="m38 27 93-31 90 30-93 32Z" fill="none" stroke="var(--body)" stroke-opacity=".73" stroke-width=".8"/><path d="m32 34 95 33m9-2 90-31" stroke="var(--accent)" stroke-opacity=".5" fill="none"/><path d="m43 38 14 5m4 1.2 3 1m4 1.3 7 2.4" stroke="var(--high)" stroke-width="2"/>
-<g class="wafer-art"><path d="m91 22 43-14 36 13-44 14z m11 1 32-10 25 8-33 10z M99 18l-10-3m21 0-10-3m23 0-10-4m38 6 13-5m-3 8 13-5m-4 9 13-4m-42 14 10 4m-22 0 10 3m-37-12-14 4m25 0-15 5"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L3</text><text x="250" y="51">查数算账走代码</text></g></g>
-<g transform="translate(9 215)"><g class="schema-layer" role="button" id="plate-4" aria-label="L4 交活安全算净账" aria-controls="layer-4" aria-pressed="false" tabindex="0">
+<g class="wafer-art"><path d="m91 22 43-14 36 13-44 14z m11 1 32-10 25 8-33 10z M99 18l-10-3m21 0-10-3m23 0-10-4m38 6 13-5m-3 8 13-5m-4 9 13-4m-42 14 10 4m-22 0 10 3m-37-12-14 4m25 0-15 5"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L3</text><text x="250" y="51">算式与复盘</text></g></g>
+<g transform="translate(9 215)"><g class="schema-layer" role="button" id="plate-4" aria-label="L4 纠偏与净账" aria-controls="layer-4" aria-pressed="false" tabindex="0">
 <path class="wafer-side" d="m27 27 101 35 105-36v9L128 71 27 36Z"/><path class="wafer-top" d="m27 27 104-35 102 34-105 36Z"/><path d="m27 27 104-35 102 34-105 36Z" fill="url(#etch)"/><path d="m38 27 93-31 90 30-93 32Z" fill="none" stroke="var(--body)" stroke-opacity=".73" stroke-width=".8"/><path d="m32 34 95 33m9-2 90-31" stroke="var(--accent)" stroke-opacity=".5" fill="none"/><path d="m43 38 14 5m4 1.2 3 1m4 1.3 7 2.4" stroke="var(--high)" stroke-width="2"/>
-<g class="wafer-art"><path d="m95 22 34-11 37 13-34 11z m15 0 19-7 22 8-19 7z m-16 5-19 6 16 6m75-15 19-6-16-6"/><circle cx="91" cy="39" r="3"/><circle cx="169" cy="12" r="3"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L4</text><text x="250" y="51">交活安全算净账</text></g></g></svg></div>
-<div class="layer-panel" role="tabpanel" id="layer-1" aria-labelledby="layer-tab-1" tabindex="0"><p class="field-label">同源依据</p><p>砾川订单、F40 报价目录与 11 月生效价盘。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>搜“砾川 400 万”会同时命中 11 月已结和 12 月待交单，P2 废稿也会排在 P3 旁边。</p></div><div><h3>底座交件</h3><p>按客户别称、批次和履约状态锁定 DD-127，压低历史报价权重，附件只取 P3。</p></div></div><div class="capabilities"><ul><li>别称映射</li><li>履约状态</li><li>版本降权</li></ul></div><button class="preview" data-preview="M01.04"><span>五步依据 →</span>核对报价附件<b>M01.04</b></button>
+<g class="wafer-art"><path d="m95 22 34-11 37 13-34 11z m15 0 19-7 22 8-19 7z m-16 5-19 6 16 6m75-15 19-6-16-6"/><circle cx="91" cy="39" r="3"/><circle cx="169" cy="12" r="3"/></g><path class="leader" d="m208 36 22 7h17"/><circle cx="208" cy="36" r="2.5" fill="currentColor"/><text x="250" y="33" class="plate-code">L4</text><text x="250" y="51">纠偏与净账</text></g></g></svg></div>
+<div class="layer-panel" role="tabpanel" id="layer-1" aria-labelledby="layer-tab-1" tabindex="0"><p class="field-label">同源依据</p><p>砾川订单、F40 报价目录与 11 月生效价盘。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>搜“砾川 400 万”会同时命中 11 月已结和 12 月待交单，P2 废稿也会排在 P3 旁边。</p></div><div><h3>本次判断</h3><p>按客户别称、批次和履约状态锁定 DD-127，压低历史报价权重，附件只取 P3。</p></div></div><div class="capabilities"><ul><li>别称映射</li><li>履约状态</li><li>版本降权</li></ul></div><button class="preview" data-preview="M01.04"><span>五步依据 →</span>核对报价附件<b>M01.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-2" aria-labelledby="layer-tab-2" tabindex="0" hidden><p class="field-label">同源依据</p><p>11 月销售流水、核销明细与返利口径通告。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>只取销售流水，XS-43 的定制专供就会混入经销返利。</p></div><div><h3>底座交件</h3><p>本页从 S01–S12 模拟样本中一同读取记录与规则字段。核销时逐行排除特价、定制交易，改期时核对档案中的书面批复。</p></div></div><div class="capabilities"><ul><li>逐行核销</li><li>例外条款</li><li>双轨召回</li></ul></div><button class="preview" data-preview="M02.04"><span>五步依据 →</span>核对返利差额<b>M02.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-2" aria-labelledby="layer-tab-2" tabindex="0" hidden><p class="field-label">同源依据</p><p>11 月销售流水、核销明细与返利口径通告。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>只取销售流水，XS-43 的定制专供就会混入经销返利。</p></div><div><h3>本次判断</h3><p>本页从 S01–S12 模拟样本中一同读取记录与规则字段。核销时逐行排除特价、定制交易，改期时核对档案中的书面批复。</p></div></div><div class="capabilities"><ul><li>逐行核销</li><li>例外条款</li><li>双轨召回</li></ul></div><button class="preview" data-preview="M02.04"><span>五步依据 →</span>核对返利差额<b>M02.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-3" aria-labelledby="layer-tab-3" tabindex="0" hidden><p class="field-label">同源依据</p><p>四渠道总账、12 月措施表与前 11 月采购降本明细。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>把 99 万历史降本直接年化，再用旧分母报毛利率，三项措施的真实缺口被掩盖。</p></div><div><h3>底座交件</h3><p>从结构化底表取数，用代码重算措施增量与收入。提价后目标毛利随收入变为 1,809 万元。</p></div></div><div class="capabilities"><ul><li>结构化底表</li><li>同步重算</li><li>目标反推</li></ul></div><button class="preview" data-preview="M04.04"><span>五步依据 →</span>查看毛利反推<b>M04.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-3" aria-labelledby="layer-tab-3" tabindex="0" hidden><p class="field-label">同源依据</p><p>四渠道总账、12 月措施表与前 11 月采购降本明细。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>把 99 万历史降本直接年化，再用旧分母报毛利率，三项措施的真实缺口被掩盖。</p></div><div><h3>本次判断</h3><p>从结构化底表取数，用代码重算措施增量与收入。提价后目标毛利随收入变为 1,809 万元。</p></div></div><div class="capabilities"><ul><li>结构化底表</li><li>同步重算</li><li>目标反推</li></ul></div><button class="preview" data-preview="M04.04"><span>五步依据 →</span>查看毛利反推<b>M04.04</b></button>
 </div>
-<div class="layer-panel" role="tabpanel" id="layer-4" aria-labelledby="layer-tab-4" tabindex="0" hidden><p class="field-label">同源依据</p><p>对客字段清单、办结记录与维护工时。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>整表外发会夹带底价，按毛省工时扩面又会漏掉维护成本。</p></div><div><h3>底座交件</h3><p>样张只投影三项公开字段，按办结单号去重后扣维护工时。经销组净耗 48 分钟，联跑样本净省 36 分钟。</p></div></div><div class="capabilities"><ul><li>白名单投影</li><li>去重办结</li><li>真实净工时</li></ul></div><button class="preview" data-preview="M08.04"><span>五步依据 →</span>核算扩面净收益<b>M08.04</b></button>
+<div class="layer-panel" role="tabpanel" id="layer-4" aria-labelledby="layer-tab-4" tabindex="0" hidden><p class="field-label">同源依据</p><p>对客字段清单、办结记录与维护工时。</p><div class="layer-compare"><div><h3>常见错误示例</h3><p>整表外发会夹带底价，只记节省的工时会漏掉维护成本。</p></div><div><h3>本次判断</h3><p>样张只投影三项公开字段，按办结单号去重后扣维护工时。单类任务净耗 48 分钟，两类报价合计净省 36 分钟。</p></div></div><div class="capabilities"><ul><li>白名单投影</li><li>去重办结</li><li>真实净工时</li></ul></div><button class="preview" data-preview="M08.04"><span>五步依据 →</span>复算个人维护净账<b>M08.04</b></button>
 </div></div></div>
 </section>
 <section id="engagement" class="chapter" aria-labelledby="engagement-title"><div class="inset">
-<div class="chapter-intro"><p class="eyebrow">04 // IMPLEMENTATION</p><h2 id="engagement-title"><span class="words">从一件每周</span><span class="words">必做的活切入</span></h2><p class="chapter-deck">用真实结案单验成稿，用扣除维护后的净工时决定何时扩面。</p></div>
+<div class="chapter-intro"><p class="eyebrow">04 // NEXT TIME</p><h2 id="engagement-title">下一次同类工作，能直接复用什么</h2><p class="chapter-deck">下次遇到相似的委托，先看哪些判断已有依据，哪些条件还需要本人核实。</p></div>
 <div class="milestones"><svg class="stage-rail" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14H600"/><path class="rail-bright" d="M100 14H500"/><path d="m194 9 6 5-6 5m201-10 6 5-6 5"/></svg><ol class="engagement-steps">
-<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="m16 62 30-16 36 13-31 18z" fill="url(#wafer-edge)"/><path d="m16 57 30-16 36 13-31 18z" fill="url(#wafer-metal)"/><path d="m16 49 30-17 36 13-31 18z" fill="url(#wafer-edge)"/><path d="m16 45 30-17 36 13-31 18z" fill="url(#wafer-metal)"/><path d="m16 37 30-17 36 13-31 18z" fill="url(#wafer-jade)" stroke="var(--accent)"/><path d="m31 36 18-9 18 6-18 9z m0 5 12 4" fill="none" stroke="var(--blue)"/></svg></span><span class="stage-index">01</span><h3>挑一件每周必做、做错必返工的活</h3><p>从一个岗位取过去一个月的真实结案单与原件，遮住原结果做盲测。以经办人实际交出的邮件或核销表作为基准。</p><div class="stage-io"><span><small>输入</small>结案单与原件</span><i aria-hidden="true">→</i><span><small>交付</small>盲测交件基准</span></div></li>
-<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><g stroke="var(--brass)" stroke-width="2"><path d="m20 38 7 3m-12 2 7 3m-11 2 7 3m18 17-1 7m8-9-1 7m8-10-1 6m12-11 8 3m-3-8 8 3m-2-8 8 3m-33-26 1-7m5 10 1-7m5 10 1-7"/></g><path d="m14 51 35-22 36 15v9L50 75 14 60Z" fill="url(#wafer-edge)"/><path d="m14 51 35-22 36 15-35 23Z" fill="url(#brass-metal)" stroke="var(--brass)"/><path d="m28 50 21-13 22 9-21 14z" fill="var(--face)" stroke="var(--light)"/><path d="m36 50 12-7 13 5-12 8z" fill="url(#wafer-jade)"/></svg></span><span class="stage-index">02</span><h3>锁死行话映射、双轨规矩与精算代码</h3><p>把口语别称映射到单号，给流水挂上排除条款，用结构化算式核准差额，同时压低历史废稿和草案的权重。</p><div class="stage-io"><span><small>输入</small>别称与排除条款</span><i aria-hidden="true">→</i><span><small>交付</small>可复算的底座</span></div></li>
-<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><g transform="rotate(-23 50 48)"><ellipse cx="50" cy="53" rx="33" ry="17" fill="none" stroke="var(--line)" stroke-width="8"/><ellipse cx="50" cy="48" rx="33" ry="17" fill="none" stroke="url(#brass-metal)" stroke-width="7"/><ellipse cx="50" cy="48" rx="23" ry="11" fill="none" stroke="var(--line)" stroke-dasharray="1 4"/><path d="m74 31 8 5-10 2" fill="var(--light)"/></g><path d="m36 50 13-8 16 5-14 9z" fill="url(#wafer-jade)" stroke="var(--accent)"/><circle cx="22" cy="60" r="5" fill="var(--accent)" stroke="var(--accent)"/></svg></span><span class="stage-index">03</span><h3>嵌入日常派活出成稿，按净省工时扩面</h3><p>员工一句话取走成稿。逐单记录办结，扣除维护耗时，确认净省工时为正，再扩到第二个部门。</p><div class="stage-io"><span><small>输入</small>成稿与工时明细</span><i aria-hidden="true">→</i><span><small>交付</small>第二部门扩面依据</span></div></li>
-</ol></div><div class="actions end-links"><a class="action" href="#console"><span aria-hidden="true">↑</span> 回到知识引擎</a><a class="action" id="open-audit" href="#audit">检阅全链路日志</a></div></div></section>
-<footer class="inset"><span>Traceworks　/　知识生产力实验室</span><span>矩岸家居 · 模拟经营账本 · 会话内执行</span></footer></main>
+<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="m16 62 30-16 36 13-31 18z" fill="url(#wafer-edge)"/><path d="m16 57 30-16 36 13-31 18z" fill="url(#wafer-metal)"/><path d="m16 49 30-17 36 13-31 18z" fill="url(#wafer-edge)"/><path d="m16 45 30-17 36 13-31 18z" fill="url(#wafer-metal)"/><path d="m16 37 30-17 36 13-31 18z" fill="url(#wafer-jade)" stroke="var(--accent)"/><path d="m31 36 18-9 18 6-18 9z m0 5 12 4" fill="none" stroke="var(--blue)"/></svg></span><span class="stage-index">01</span><h3>下次报价与外发</h3><p>直接复用已锁定的生效版本与脱敏白名单。报价取 P3 签发版，对客样张按清单导出，不必再翻旧邮件核对内部列。</p><div class="stage-io"><span><small>输入</small>历史价盘与外发清单</span><i aria-hidden="true">→</i><span><small>复用</small>P3 唯一有效版与对客三字段</span></div></li>
+<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><g stroke="var(--brass)" stroke-width="2"><path d="m20 38 7 3m-12 2 7 3m-11 2 7 3m18 17-1 7m8-9-1 7m8-10-1 6m12-11 8 3m-3-8 8 3m-2-8 8 3m-33-26 1-7m5 10 1-7m5 10 1-7"/></g><path d="m14 51 35-22 36 15v9L50 75 14 60Z" fill="url(#wafer-edge)"/><path d="m14 51 35-22 36 15-35 23Z" fill="url(#brass-metal)" stroke="var(--brass)"/><path d="m28 50 21-13 22 9-21 14z" fill="var(--face)" stroke="var(--light)"/><path d="m36 50 12-7 13 5-12 8z" fill="url(#wafer-jade)"/></svg></span><span class="stage-index">02</span><h3>下次对账与测算</h3><p>直接复用排除条款与分母联动算式。定制单剔出常规返利，已入账降本不重算年化，提价时同步更新收入分母。</p><div class="stage-io"><span><small>输入</small>过往复盘与规则卡</span><i aria-hidden="true">→</i><span><small>复用</small>防错精算口径</span></div></li>
+<li><span class="stage-badge"><svg viewBox="0 0 100 96" aria-hidden="true"><g transform="rotate(-23 50 48)"><ellipse cx="50" cy="53" rx="33" ry="17" fill="none" stroke="var(--line)" stroke-width="8"/><ellipse cx="50" cy="48" rx="33" ry="17" fill="none" stroke="url(#brass-metal)" stroke-width="7"/><ellipse cx="50" cy="48" rx="23" ry="11" fill="none" stroke="var(--line)" stroke-dasharray="1 4"/><path d="m74 31 8 5-10 2" fill="var(--light)"/></g><path d="m36 50 13-8 16 5-14 9z" fill="url(#wafer-jade)" stroke="var(--accent)"/><circle cx="22" cy="60" r="5" fill="var(--accent)" stroke="var(--accent)"/></svg></span><span class="stage-index">03</span><h3>值得继续沉淀的积累</h3><p>只把本人确认过的纠偏写入卡片。把静载写成动载、把计划预付算作实收、缺书面批复却答应改期，都要先回到原件核实。</p><div class="stage-io"><span><small>输入</small>本人确认的当次纠偏</span><i aria-hidden="true">→</i><span><small>沉淀</small>下一轮可调用的边界卡</span></div></li>
+</ol></div><div class="actions end-links"><a class="action" href="#console"><span aria-hidden="true">↑</span> 回到本次判断</a><a class="action" id="open-audit" href="#audit">检阅全链路日志</a></div></div></section>
+<footer class="inset"><span>Traceworks　/　个人知识库演示示例</span><span>矩岸家居 · 虚构业务沙盘 · 本页会话内复用</span></footer></main>
 
 <script id="engine">
 'use strict';
@@ -2343,7 +2415,7 @@ const EvidenceLab = (() => {
 
   const sourceNames=['F40 签发价盘与版本目录','渠道政策与返利口径通告','客户订单与四渠道经营总账','11 月销售与退货核销明细','砾川合同与专版变更卷','F40 技术备案与试验原页','12 月冲刺措施与采购历史账','车间排程与运输时效表','客户授信与实收定金台账','成本底表与外发字段清单','授权人与业务纠偏规则卡','流程办结与维护工时账'];
   const shortNames=['签发价盘','渠道通告','经营总账','核销明细','专版合同','试验原页','冲刺措施','排产运输','授信台账','外发清单','授权规则','工时账本'];
-  const sources=sourceNames.map((name,i)=>({id:'S'+pad(i+1),name,short:shortNames[i]}));
+  const sources=sourceNames.map((name,i)=>({id:'S'+pad(i+1),name,short:shortNames[i],kind:i===6?'复盘经验':[1,9,10].includes(i)?'规则':'资料'}));
   const nodes=[
     {id:'N1',code:'PARSE',name:'听懂派活',action:'从口语识别岗位、订单和本次要交的成稿。'},
     {id:'N2',code:'FETCH',name:'双轨回源',action:'取回相关原件，同时带上适用规则和例外。'},
@@ -2380,7 +2452,7 @@ const EvidenceLab = (() => {
       const joint=p.pack==='joint',n=joint?44:36;
       const tickets=Array.from({length:n},(_,i)=>({id:'BJ-'+pad(i+1),closed:true,kind:'业务',month:11}));
       return {tickets:[...tickets,tickets[0],{id:'TEST',closed:true,kind:'测试',month:11},{id:'OPEN',closed:false,kind:'业务',month:11}],
-        minutes:12,maintenance:joint?[480,12]:[480],group:joint?'经销＋商超':'经销'};
+        minutes:12,maintenance:joint?[480,12]:[480],group:joint?'两类报价':'单类报价'};
     }
   };
   const fetchSource=(id,p)=>ledger[id](p);
@@ -2521,16 +2593,16 @@ const EvidenceLab = (() => {
         check('账期特批','S09 S11','核对本单账期与授权特批','60 天已特批',f=>reading(f.S09.term===f.S09.approvedTerm&&f.S11.creditApproval.days===f.S09.term&&f.S11.creditApproval.order==='DD-127','60 天特批已齐')),
         check('可用授信','S09','授信上限减去已占用金额',()=>ref(300,'可用 300 万'),f=>reading(f.S09.limit-f.S09.used,'1,000 − 700 = 300 万')),
         check('尾款敞口','S05 S09','含税额扣实收定金，尾款与剩余额度比较','实收比例 ≥ 30% 且尾款不超 300 万',f=>{const d=credit(f);return reading(d.cleared,!d.received?pendingPayment(f,d):d.room<0?`授信差 ${fmt(-d.room)} 万，已备补款提单话术`:`尾款 ${fmt(d.balance)} 万，可提单，余 ${fmt(d.room)} 万`,`${d.received?'实收':'条件测算'}：${fmt(d.tax)} − ${fmt(d.deposit)} = ${fmt(d.balance)} 万；预计占用合计 ${fmt(d.used)} 万`)})]},
-    {role:'数字化运营',title:'导对客样张，算周会净工时',short:'样张与工时',en:'OPERATIONS',problem:'导样张算工时',
-      prompt:'商超组也想用经销这套报价流程。把砾川那份对客报价样张导一份给我，再捞下 11 月到底省了多少时间，周会上我要讲。',
+    {role:'数字化运营',title:'导对客样张，算个人维护净账',short:'样张与工时',en:'OPERATIONS',problem:'导样张算工时',
+      prompt:'帮我导一份砾川的对客报价样张，再算算 11 月这类报价省下的时间够不够抵回我的整理维护工时？',
       scene:'对客样张按白名单投影。11 月提效按去重办结量计入，再扣流程维护投入。',
       pitfall:'样张夹带 31.2 元内部成本，周报把 36 单 × 12 分钟全记为节省，漏算 8 小时维护。',
-      controls:[select('pack','11 月办结实证包','single',[['single','经销组 · 36 单'],['joint','经销＋商超联跑 · 44 单']])],
+      controls:[select('pack','11 月办结实证包','single',[['single','单类报价 · 36 单'],['joint','两类报价复用 · 44 单']])],
       checks:[
         check('对客字段投影','S01 S10','按外发清单选择字段',()=>ref(3,'对客三字段'),f=>reading(Object.keys(sample(f)).length,Object.keys(sample(f)).join(' / '))),
         check('敏感列剥离','S01 S10','核对样张未包含底价和签批人','仅白名单字段',f=>reading(!['底价','签批人'].some(k=>k in sample(f)),'成本与签批人已剥离')),
-        check('办结单去重','S12','限定 11 月真实办结，按单号去重','去重有效办结',f=>{const d=labor(f);return reading(d.jobs===(f.S12.group==='经销'?36:44),d.jobs+' 单 × 12 分钟')}),
-        check('扩面净工时','S12','扣除维护投入后核对本样本净收益','本样本净省工时 > 0，可继续小范围验证',f=>{const d=labor(f);return reading(d.net>0,d.net>0?pilotResult(d):`扣除维护后净耗 ${-d.net} 分钟，暂缓扩面`,`${d.gross} − ${d.cost} = ${d.net} 分钟`)})]}
+        check('办结单去重','S12','限定 11 月真实办结，按单号去重','去重有效办结',f=>{const d=labor(f);return reading(d.jobs===(f.S12.group==='单类报价'?36:44),d.jobs+' 单 × 12 分钟')}),
+        check('维护净工时','S12','扣除维护投入后核对本样本净收益','本样本净省工时 > 0，可继续小范围验证',f=>{const d=labor(f);return reading(d.net>0,d.net>0?pilotResult(d):`扣除维护后净耗 ${-d.net} 分钟，尚未抵回维护投入`,`${d.gross} − ${d.cost} = ${d.net} 分钟`)})]}
   ];
 
   const sourceSet=m=>[...new Set(modules[m].checks.flatMap(c=>c.ids))].sort();
@@ -2579,7 +2651,7 @@ const EvidenceLab = (() => {
       case 7:{
         const d=labor(f),row=sample(f);
         return [section('对客报价样张',Object.entries(row).map(([k,v])=>k+'　'+v+(k==='数量'?' 套':'')).join('\n')),
-          section('内部周会结论',`11 月${f.S12.group}去重后办结 ${d.jobs} 单，每单节约 12 分钟，共 ${d.gross} 分钟。扣除维护 ${d.cost} 分钟，${d.net>0?pilotResult(d)+'。':`净多花 ${-d.net} 分钟，先保留经销试点，暂缓扩面。`}`)];
+          section('个人维护净账',`11 月${f.S12.group}去重后办结 ${d.jobs} 单，每单节约 12 分钟，共 ${d.gross} 分钟。个人维护净账为 ${d.jobs}×12 - ${d.cost} = ${d.net>0?'+':''}${d.net} 分钟。${d.net>0?pilotResult(d)+'。':`净多花 ${-d.net} 分钟，本类任务尚未抵回维护投入。`}`)];
       }
     }
   }
@@ -2865,9 +2937,9 @@ class Instrument{
     this.glass=[1,2,3,4].map(i=>s.getPropertyValue('--glass-'+i).trim());
     this.gold=theme==='gold';this.day=theme==='day';this.blend=this.day?'source-over':'lighter';
     this.codeColor=c.code;
-    this.spectralColors=this.day?['#059669','#71717A','#0F766E','#52525B','#059669','#71717A','#0F766E','#059669']:
-      this.gold?['#8ae2ce','#d4ba8b','#e9cf91','#d8a9ae','#a9d2c5','#b9a6df','#8bc9cc','#edc59e']:
-      ['#10B981','#34D399','#E4E4E7','#10B981','#34D399','#E4E4E7','#10B981','#34D399'];
+    this.spectralColors=this.gold?
+      ['#8ae2ce','#d4ba8b','#e9cf91','#d8a9ae','#a9d2c5','#b9a6df','#8bc9cc','#edc59e']:
+      Array(8).fill(c.ok);
   }
   resize(){
     const box=this.canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
@@ -3131,7 +3203,7 @@ class Instrument{
       const routed=name==='return';
       const reached=e.route===name&&e.fraction>=.94;
       const live=this.pulses().some(p=>p.name===name);
-      const tone=routed?(reached?c.flag:c.line):live?c.ok:this.day?'#A1A1AA':c.line;
+      const tone=routed?(reached?c.flag:c.line):live?c.accent:this.day?'#A1A1AA':c.line;
       if(routed)this.line(path,c.deck,5);
       this.line(path,tone,reached?2:1.35,routed&&!reached?.65:1);
     }
@@ -3151,13 +3223,13 @@ class Instrument{
     g.save();g.setLineDash([2,5]);
     for(let m=0;m<8;m++){
       const y=cy+this.laneOffset(m);
-      this.line([[x+8,y],[W,y]],m===this.hoverModule?c.ok:c.fine,1,m===this.hoverModule?.55:1);
+      this.line([[x+8,y],[W,y]],m===this.hoverModule?c.accent:c.fine,1,m===this.hoverModule?.55:1);
     }
     g.restore();
     const radius=this.compact?7:11;
     if(!this.day){
       const halo=g.createRadialGradient(x,cy,0,x,cy,this.compact?53:100);
-      const beam=this.engine.gateBlocked?'#F59E0B':'#42E9BC';
+      const beam=this.engine.route==='return'?c.flag:this.engine.route==='pass'?c.ok:c.accent;
       halo.addColorStop(0,beam+'44');halo.addColorStop(.35,beam+'15');halo.addColorStop(1,beam+'00');
       this.box(x-100,cy-100,200,200,halo);
     }
@@ -3165,10 +3237,10 @@ class Instrument{
     g.save();g.beginPath();g.moveTo(x-radius,cy);g.lineTo(x,cy-radius*1.55);
     g.lineTo(x+radius,cy);g.lineTo(x,cy+radius*1.55);g.closePath();
     g.fillStyle=this.day?'#FFFFFF':c.face;g.fill();
-    g.strokeStyle=this.engine.gateBlocked?c.flag:c.ok;g.lineWidth=1.5;g.stroke();
-    const light=this.engine.gateBlocked?c.flag:c.ok;
+    const light=this.engine.route==='return'?c.flag:this.engine.route==='pass'?c.ok:c.accent;
+    g.strokeStyle=light;g.lineWidth=1.5;g.stroke();
     g.beginPath();g.moveTo(x-radius,cy);g.lineTo(x,cy-radius*1.55);g.lineTo(x+2,cy);g.closePath();
-    g.fillStyle=this.day?'#A7F3D0':light;g.fill();
+    g.fillStyle=light;g.fill();
     this.line([[x,cy-radius*1.55],[x+2,cy],[x,cy+radius*1.55]],this.day?c.ink:'#E6FFF6',1.2);
     this.dot(x+1,cy,2,light,this.day?0:9);g.restore();
   }
@@ -3191,7 +3263,7 @@ class Instrument{
     const {g}=this,span=this.W-this.prismX;
     const head=EvidenceLab.flightDistance(p,age),end=Math.min(head,span),back=Math.max(0,head-p.tail);
     if(end<=back)return;
-    const tone=!this.day&&!this.gold&&p.m===7&&p.i%7===0?'#38BDF8':this.spectralColors[p.m],tip=this.flightPoint(p,end),start=this.flightPoint(p,back);
+    const tone=this.spectralColors[p.m],tip=this.flightPoint(p,end),start=this.flightPoint(p,back);
     const twinkle=.5+.5*Math.sin(age*(5+p.scatter*4)+p.phase);
     const tint=this.ramp(g.createLinearGradient(...start,...tip),[[0,tone+'00'],[.52,tone+'85'],[1,tone]]);
     g.save();g.globalCompositeOperation=this.blend;g.lineCap='round';g.beginPath();g.moveTo(...start);
@@ -3208,7 +3280,7 @@ class Instrument{
   spectra(){
     const {c}=this;
     for(const pulse of this.pulses()){
-      const tone=['rule','bridge'].includes(pulse.name)?c.blue:c.ok;
+      const tone=c.accent;
       // A single packet front with staggered followers. Nothing precedes the active station.
       for(let i=0;i<5;i++){
         const u=EvidenceLab.progress((pulse.t-i*.048)/(1-i*.048),1);
@@ -3223,7 +3295,7 @@ class Instrument{
     const top=y-this.jaw,bottom=y+this.jaw;
     const heads=[[this.cx+this.assetR,this.assetWidth],[this.cx+this.ruleR,this.ruleWidth],
       [this.cx+this.checkR,this.checkWidth]];
-    const signalInk=e.gateBlocked?c.flag:e.route==='pass'?c.ok:this.day?'#036E9D':'#79DAF9';
+    const signalInk=e.gateBlocked?c.flag:e.route==='pass'?c.ok:c.accent;
     for(const [center,width] of heads){
       const span=Math.min(20,width/3);
       for(const [edge,sign] of [[top,1],[bottom,-1]]){
@@ -3260,7 +3332,7 @@ class Instrument{
     EvidenceLab.nodes.forEach((n,i)=>{
       const {x,y}=this.chips[i],top=y-h/2,lit=e.locked&&j.stage>=i;
       const current=(e.locked?j.stage:0)===i;
-      const signal=e.gateBlocked&&i>=3?c.flag:c.ok;
+      const signal=i>=3&&e.route?(e.gateBlocked?c.flag:c.ok):c.accent;
       const g=this.g;
       g.save();
       if(this.day){g.shadowColor='rgba(0,0,0,.03)';g.shadowBlur=8;g.shadowOffsetY=2}
@@ -3270,9 +3342,9 @@ class Instrument{
       if(lit&&!this.day&&!this.gold)this.box(x+1,top+1,w-2,1,'rgba(255,255,255,.15)');
       if(current)this.box(x,top,w,h,null,signal);
       const left=x+8;
-      this.dot(left+2,top+12,2.5,current?signal:lit?c.ok:c.muted,current?4+2*Math.sin(e.lightTime/240):0);
+      this.dot(left+2,top+12,2.5,current?signal:lit?c.accent:c.muted,current?4+2*Math.sin(e.lightTime/240):0);
       this.txt(n.id+' / '+n.code,left+9,top+15,compact?9:10,this.codeColor,'left',600,'mono');
-      this.txt(n.name,left,top+36,14,this.day?c.ink:this.gold?c.ink:'#E4E4E7','left',600,'sans',w-12);
+      this.txt(n.name,left,top+36,14,c.ink,'left',600,'sans',w-12);
     });
   }
   draw(){
@@ -3323,35 +3395,82 @@ class Instrument{
     {name:'授信提单与排产改期',steps:[
       {i:6,name:'授信提单',scope:'DD-127 · 含税 452 万元与客户授信台账',task:'申请 60 天账期提单',risk:'扣除已占授信 700 万元，分别核对拟付与实收。'},
       {i:5,name:'排产改期',scope:'DD-127 · 排产批次、运输与改期授权函',task:'回复客户提前到仓的微信',risk:'最早 14 日到仓，改期还须对上书面批复日。'}]},
-    {name:'月度核销、年底冲刺与扩面复盘',steps:[
+    {name:'月度核销、年底冲刺与维护复盘',steps:[
       {i:1,name:'月度核销',scope:'砾川 11 月已结单 DD-088 / XS-43 与常规经销流水',task:'核销砾川 11 月返利',risk:'剥离定制单，拦下默认申报中多算的 12 万元。'},
       {i:3,name:'年底冲刺',scope:'矩岸家居 · 四季度四渠道经营总账与 12 月措施',task:'反推 30% 毛利率',risk:'剔除前 11 月旧账年化，联算渠道、提价与包材。'},
-      {i:7,name:'试点复盘',scope:'F40 对客报价样张与 11 月试点工时账',task:'交报价样张与周会结论',risk:'移除 31.2 元底价，扣完维护再算净工时。'}]}
+      {i:7,name:'维护复盘',scope:'F40 对客报价样张与 11 月个人维护工时账',task:'导报价样张并核算维护投入',risk:'移除 31.2 元底价，扣完维护再算净工时。'}]}
   ];
   const relay=stages.flatMap(stage=>stage.steps);
+  // Each note explains what the named sample contributes to this particular decision.
+  const contributions=[
+    {S05:'锁定 12 月待交的 DD-127 与十万套数量',S01:'对照 P2、P3 两份报价附件',S02:'11 月起仅 P3 生效，旧表少报 20 万元'},
+    {S03:'沿 XS-43 找回已结单 DD-088',S04:'从常规销售中扣除退货',S02:'剔除定制与特价，800 万元才是返利基数'},
+    {S03:'确认待交订单身份',S05:'把专版图及补充页对应到同一单',S11:'换版前须查补充页的客户授权签章'},
+    {S03:'取四渠道收入和毛利',S02:'按新收入重算 30% 目标',S10:'只计常规包材的降本空间',S07:'99 万已入账，年化 108 万不能再计作增量'},
+    {S05:'锁定合同型号 F40',S06:'取标准平整堆码下的静载 30 kg',S11:'外箱与商详必须沿用原试验术语'},
+    {S03:'定位本批待交货',S05:'查原约 18 日到仓',S08:'按末批完工与运输算最早到仓日',S11:'逐日匹配档案中的书面批复'},
+    {S03:'找到对应待交单',S05:'还原含税金额 452 万',S09:'区分实收定金与拟付款，扣除已占额度',S11:'核对这笔订单的 60 天特批'},
+    {S01:'只取签发版的型号、单价与数量',S10:'白名单排除内部底价和签批人',S12:'去重办结量，再扣个人整理维护耗时'}
+  ];
+  const basisMarkup=m=>Object.entries(contributions[m]).map(([id,reason])=>{
+    const source=L.sources[Number(id.slice(1))-1];
+    return `<div><b>[${source.kind}] ${id}</b><span>${reason}</span></div>`;
+  }).join('');
+  // A control edit is a personal confirmation. Defaults, typed scenarios and patrol receipts are not.
+  const confirmed=new Set();
+  const boundaries={
+    0:{key:'clean',matches:p=>p.clean},
+    1:{key:'claim',matches:p=>p.claim===24},
+    2:{key:'signed',matches:p=>p.signed},
+    4:{key:'staticOnly',matches:p=>p.staticOnly},
+    5:{key:'approvedDay',matches:p=>p.approvedDay!=='none'&&Number(p.approvedDay)===p.day},
+    6:{key:'received',matches:p=>p.received}
+  };
+  const handoffs=[
+    [0,'清理旧附件后，这条版本边界可用于 M03 与 M08。','P3 是现行唯一价盘，后续换版核验与外发样张可取用。'],
+    [5,'12 月待交与 11 月已结是两笔单，本次返利仍按 XS-43 原单核销。','已核实的改期只属 DD-127，月末返利仍须回到 DD-088。'],
+    [0,'报价目录清理待确认，侧标先按 DD-127 匹配专版图。','沿用 P3 报价的 DD-127 核对图号，补充页仍须另核双签。'],
+    [1,'常规返利基数尚待本人确认，本表单独核算四渠道毛利。','沿用常规返利基数 800 万、定制单排除的口径，毛利分母另随提价更新。'],
+    [2,'补充页尚待本人确认双签，箱稿参数先按 S06 原页摘录。','专版对应 DD-127，印前承重仍以 S06 的静载试验为准。'],
+    [6,'实收到账尚待本人在 M07 确认，改期只按排产与书面批复回复。','已核实的实收仅供授信判断，回复交期仍须逐日核对书面批复。'],
+    [2,'换版签章尚待本人核实，提单单独核对含税金额与实收。','补充页已双签且价量未变，提单仍须核对本单实收与可用额度。'],
+    [0,'报价目录尚未确认清理 P2 旧稿，本单样张按 S02 规则仅取 P3（40.00 元/套）并剥离 31.2 元底价','现行 P3 唯一有效价盘（40.00 元/套），并叠加 S10 白名单剥离底价']
+  ];
+  function renderHandoffs(){
+    handoffs.forEach(([from,pending,accepted],m)=>{
+      const active=confirmed.has(from),id=L.modules[from].id;
+      const note=$('carry-'+m),rail=$('rail-carry-'+m);
+      note.dataset.confirmed=rail.dataset.confirmed=String(active);
+      if(active)note.textContent=m===7?'✓ 已复用你在 M01 确认的'+accepted:'✓ [已确认纠正] '+id+' · '+accepted;
+      else note.textContent=(m===0?'供后续复用':'前序关联（'+id+'）')+'：'+pending;
+      rail.textContent=(m===0?'传给 M03 / M08':id+' → '+L.modules[m].id)+' · '+(active?'✓ 本人已确认':'待本人确认');
+    });
+  }
   const stopLabel=step=>'第 '+(relay.indexOf(step)+1)+' 棒 · '+step.name;
   $('story-stages').innerHTML=stages.map((stage,n)=>`<div class="story-stage"><h4><small>阶段${['一','二','三'][n]}</small>${stage.name}</h4><ol>${stage.steps.map(step=>{
     const mod=L.modules[step.i];
-    return `<li><a id="stop-${mod.id}" data-scene href="#case-${mod.id}"><span class="stop-role">第 ${relay.indexOf(step)+1} 棒 · ${mod.id} ${mod.role}</span><strong>${step.task}</strong><span>${step.risk}</span></a></li>`;
+    return `<li><a id="stop-${mod.id}" data-scene href="#case-${mod.id}"><span class="stop-role">第 ${relay.indexOf(step)+1} 棒 · ${mod.id} ${mod.role}</span><strong>${step.task}</strong><span>${step.risk}</span><small class="carryover-note" id="rail-carry-${step.i}"></small></a></li>`;
   }).join('')}</ol></div>`).join('');
   $('cards').innerHTML=relay.map((step,n)=>{
     const i=step.i,m=L.modules[i],next=relay[n+1],phase=stages.find(stage=>stage.steps.includes(step));
     const onward=next?L.modules[next.i]:null;
     return `<article class="experiment" id="case-${m.id}" tabindex="-1">
     <div class="card-id"><span>${m.id}　/　<b>${m.role}</b></span><span id="card-count-${i}"></span></div>
+    ${i===0?'<p class="representative">★ 代表案例 · 建议先看这一单：从调出价盘规则到拦下 20 万旧表偏差</p>':''}
     <div class="case-story"><span class="story-badge">主线第 ${n+1} 棒 · ${phase.name}</span><p>关联：${step.scope}</p></div>
     <h3>${m.title}</h3><p class="case-question" id="case-question-${i}"></p>
+    <div class="basis-list">${basisMarkup(i)}</div><p class="confirmed-boundary" id="own-correction-${i}" hidden>[已确认纠正] ${['报价附件只取 P3','定制单不计常规返利','换版补充页已双签','','外箱与商详已统一为静载','申请日与档案批复日相符','已在本单核实到账',''][i]}</p><p class="carryover-note" id="carry-${i}"></p>
     <p class="case-verdict" id="verdict-${i}"></p>
     <div class="deliverable-compare"><div class="draft-pane"><h4>常见错误示例</h4><p>${m.pitfall}</p></div>
-      <div class="final-pane"><div class="delivery-head"><h4>知识底座可用成稿</h4><button type="button" class="copy-draft" data-copy="${i}" aria-live="polite">复制可用成稿</button></div>
-      <div id="delivery-${i}" class="delivery-body"></div>${i===0?'<button type="button" class="file-action" data-file="quote">↓ P3 签发报价单</button>':i===7?'<button type="button" class="file-action" data-file="sample">↓ 导出对客三字段样张</button>':''}</div></div>
+      <div class="final-pane"><div class="delivery-head"><h4>可用成稿</h4><button type="button" class="copy-draft" data-copy="${i}" aria-live="polite">复制可用成稿</button></div>
+      <span class="draft-status" id="draft-status-${i}"></span><div id="delivery-${i}" class="delivery-body"></div>${i===0?'<button type="button" class="file-action" data-file="quote">↓ P3 签发报价单</button>':i===7?'<button type="button" class="file-action" data-file="sample">↓ 导出对客三字段样张</button>':''}</div></div>
     <h4 class="premise-label">切换业务事实前提（实时重算成稿与下方图表）</h4>
-    <div class="controls">${m.controls.map(c=>controlMarkup(i,c)).join('')}</div>
+    <div class="controls">${m.controls.map(c=>controlMarkup(i,c)).join('')}${i===6?'<button type="button" class="file-action" id="confirm-receipt">确认在后续示例复用这笔实收</button>':''}</div>
     <div class="chart-well"><svg id="chart-${i}" class="micro-chart" viewBox="0 0 480 204" role="img"></svg></div>
     <details class="source-detail"><summary>查看本次读取的样本字段与规则原句</summary><p class="scenario">${m.scene}</p><div id="sources-${i}"></div></details>
     <details class="check-detail"><summary>核对四项明细</summary><table class="checks"><thead><tr><th>检查项</th><th>标准值</th><th>实测值</th><th>结果</th></tr></thead><tbody id="results-${i}"></tbody></table></details>
     <div class="card-foot"><button class="replay" data-run="${i}"><span aria-hidden="true">▷</span> 在飞轮查看五步依据</button>
-    ${onward?`<a class="next-stop" data-scene href="#case-${onward.id}">下一棒：${onward.id} ${onward.role} →</a>`:'<a class="next-stop" href="#foundation">下一幕：拆解底座架构 →</a>'}</div></article>`;
+    ${onward?`<a class="next-stop" data-scene href="#case-${onward.id}">下一棒：${onward.id} ${onward.role} →</a>`:'<a class="next-stop" href="#foundation">下一幕：查看四类个人积累 →</a>'}</div></article>`;
   }).join('');
   $('method').innerHTML=L.nodes.map(n=>`<div><dt>${n.id} · ${n.code} · ${n.name}</dt><dd>${n.action}</dd></div>`).join('');
   $('matrix').innerHTML=L.modules.map((m,i)=>`<button data-focus="${i}" title="${m.id} ${m.title}" aria-label="查看${m.role}成稿依据">${m.checks.map((_,a)=>`<i id="slot-${L.slotOf(i,a)}"></i>`).join('')}</button>`).join('');
@@ -3448,13 +3567,21 @@ class Instrument{
   const tableHTML=part=>`<table><thead><tr>${part.columns.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${part.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const outcomeText=(m,a,result)=>result.measurement.text;
   const draftMarkup=parts=>parts.map(part=>`<div class="draft-section"><h5>${esc(part.heading)}</h5>${part.rows?tableHTML(part):`<p>${esc(part.text)}</p>`}</div>`).join('');
+  function draftStatus(element,rows){
+    const ready=rows.every(r=>r.status==='VERIFIED');
+    element.dataset.ready=String(ready);
+    element.textContent=ready?'已确认条件成稿 · 条件核对齐全':'待确认条件成稿 · 已按保守边界起草';
+  }
   function renderCard(m){
     const mod=L.modules[m],p=engine.params[m],rows=previews[m],issue=rows.findIndex(r=>r.status==='FLAGGED');
     const records=L.getRecords(L.sourceSet(m),p),parts=L.deliverable(m,p);
     drafts[m]=parts;
+    draftStatus($('draft-status-'+m),rows);
     premises[m]=mod.id+' '+premiseText(m,records);
-    $('sources-'+m).innerHTML=Object.entries(records).map(([id,r])=>`<p><b>${sourceLabel(id)}</b>　${esc(sampleFields(id,r,m))}</p>`).join('')+
+    $('sources-'+m).innerHTML=Object.entries(records).map(([id,r])=>`<p><b>[${L.sources[Number(id.slice(1))-1].kind}] ${sourceLabel(id)}</b> ${esc(sampleFields(id,r,m))}</p>`).join('')+
       mod.checks.map((c,i)=>`<p><b>${L.keyOf(m,i)} 规则</b>　${esc(c.logic)}。标准：${esc(rows[i].basis.text)}</p>`).join('');
+    $('own-correction-'+m).hidden=!confirmed.has(m);
+    if(m===6)$('confirm-receipt').hidden=!p.received||confirmed.has(m);
     $('case-question-'+m).textContent=currentQuestion(m);
     $('verdict-'+m).textContent=(issue<0?'✓ 已核对成稿':'▲ 已替你排雷')+' · '+rows[issue<0?3:issue].measurement.text;
     const chart=$('chart-'+m);
@@ -3495,7 +3622,7 @@ class Instrument{
       const sel=getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent='已选中，可手动复制';
     }
   }
-  $('preview-copy').addEventListener('click',()=>copyDraft($('preview-copy'),engine.job.m));
+  $('preview-copy').addEventListener('click',()=>copyDraft($('preview-copy'),engine.focus?.m??0));
 
   function totals(){
     const all=previews.flat(),pass=all.filter(r=>r.status==='VERIFIED').length;
@@ -3503,7 +3630,7 @@ class Instrument{
     $('passed').setAttribute('style','--share:'+100*pass/all.length+'%');
     $('flagged').setAttribute('style','--share:'+100*(all.length-pass)/all.length+'%');
   }
-  L.modules.forEach((_,i)=>renderCard(i));totals();
+  L.modules.forEach((_,i)=>renderCard(i));renderHandoffs();totals();
   const optic=new Instrument($('optic'),engine),pageSize=64;
   engine.seed();
   let anchor=null,logKey='',panelKey='',readoutTick='',visible=true;
@@ -3529,9 +3656,14 @@ class Instrument{
     $('preview-question').textContent=question||currentQuestion(m);
     if(previewParts===drafts[m])return;
     previewParts=drafts[m];
-    $('preview-position').textContent=stopLabel(step);
-    $('preview-role').textContent=mod.role+'的派活原话';
+    $('preview-position').textContent=stopLabel(step)+(m===0?' · 代表性精读案例':'');
+    $('preview-basis').innerHTML=basisMarkup(m);
+    draftStatus($('preview-status'),previews[m]);
+    $('preview-role').textContent=mod.role+'的原问题';
     $('preview-pitfall').textContent=mod.pitfall;
+    const carry=$('carry-'+m);
+    $('preview-carry').textContent=carry.textContent;
+    $('preview-carry').dataset.confirmed=carry.dataset.confirmed;
     // The margin brief shows the action table and the decision. Its baseline is in the card.
     $('preview-draft').innerHTML=draftMarkup(m===3?previewParts.slice(1):previewParts);
     $('preview-copy').textContent='复制成稿';
@@ -3543,7 +3675,7 @@ class Instrument{
     const key=[idx,f?f.held?'held':'focus':'scan',...row.map(r=>r?.doc),record?.receipt,engine.phase,job.doc,job.stage,job?.verdict?.status,engine.revision[m]].join('|');
     if(key===hudKey)return;
     hudKey=key;
-    syncPreview(m,f?.question);
+    syncPreview(f?.m??0,f?.question);
     if(!questionError)$('active-premises').textContent='当前采用前提 ｜ '+premises[m]+(premiseNote?'。'+premiseNote:'');
     $('focus-title').textContent=module.id+' '+module.title;
     $('question-receipt').hidden=!f?.question||questionError;
@@ -3557,7 +3689,7 @@ class Instrument{
         target+' '+(preview.status==='FLAGGED'?'已拦截':'已对齐')+' · 五步依据检阅中';
     }
     $('hud-mode').textContent=f?(f.held?'单案定格 · READHEAD':'单案演练 · READHEAD'):'轮巡检阅 · READHEAD';
-    $('focus-card').href='#case-'+module.id;
+    $('focus-card').href='#case-'+L.modules[f?.m??0].id;
     $('scan-all').setAttribute('aria-pressed',String(!f));
     questionButtons.forEach((b,i)=>{
       const selected=!!f&&i===m;
@@ -3726,7 +3858,9 @@ class Instrument{
       params.received=false;
       if(n)params.prepay=Number(n[1]);else if(/先付三成|预付三成/.test(q))params.prepay=30;
     }
-    if(m===7&&/联跑|44\s*单|36\s*单|单经销/.test(q))params.pack=/联跑|44\s*单/.test(q)?'joint':'single';
+    if(m===7&&/联跑|44\s*单|36\s*单|单经销|两类报价|第二类报价/.test(q))params.pack=/联跑|44\s*单|两类报价|第二类报价/.test(q)?'joint':'single';
+    confirmed.delete(m);
+    renderHandoffs();
     for(const [key,value] of Object.entries(params)){
       const c=L.modules[m].controls.find(control=>control.key===key);
       if(c.type==='range'&&(value<c.min||value>c.max||Math.abs(value/c.step-Math.round(value/c.step))>1e-6))
@@ -3744,6 +3878,8 @@ class Instrument{
     const {m,a}=route,params={...L.defaults()[m],...route.params};
     premiseNote=preset!==null?'':m===2?'签章状态未从自由文本自动采信，按默认【待客方签回】核算；如需模拟已双签请切换卡片控件':
       m===5?'书面授权须在档案控件中核选具体批复日期':m===6?'自由文本仅作条件测算，模拟实收须在卡片中确认到账':'其余条件采用本场景默认值，具体状态以卡片控件为准';
+    confirmed.delete(m);
+    renderHandoffs();
     for(const [key,value] of Object.entries(params)){
       engine.params[m][key]=value;
       const el=$(controlId(m,key)),c=L.modules[m].controls.find(control=>control.key===key);
@@ -3826,10 +3962,20 @@ class Instrument{
     const v=c.type==='checkbox'?el.checked:c.type==='range'?el.valueAsNumber:el.value;
     if(engine.params[m][key]===v)return;
     engine.params[m][key]=v;
+    const boundary=boundaries[m];
+    if(boundary){
+      if(key===boundary.key&&boundary.matches(engine.params[m]))confirmed.add(m);
+      else if(!boundary.matches(engine.params[m])||(m===6&&key==='prepay'))confirmed.delete(m);
+      renderHandoffs();
+    }
     if(c.type==='range')$(el.id+'-value').textContent=v+' '+c.unit;
     previews[m]=allReadings(m);renderCard(m);totals();
     focusModule(m);
   }
+  $('confirm-receipt').addEventListener('click',()=>{
+    if(!engine.params[6].received)return;
+    confirmed.add(6);renderHandoffs();renderCard(6);focusModule(6);
+  });
   $('cards').addEventListener('input',ev=>{if(ev.target.matches('input,select'))updateInput(ev.target)});
   $('cards').addEventListener('change',ev=>{if(ev.target.matches('input,select'))updateInput(ev.target)});
   $('cards').addEventListener('click',ev=>{const b=ev.target.closest('[data-run]');if(b){const m=Number(b.dataset.run);focusModule(m,true)}});
