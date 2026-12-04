@@ -513,7 +513,8 @@ const EvidenceLab = (() => {
     emitCluster(j){
       const pass=j.written.status==='VERIFIED',now=this.lightTime,scale=this.span/320;
       if(pass)this.slotBursts[j.slot]=now;
-      this.photons=this.photons.filter(p=>p.end>now && (pass?p.route==='pass':p.route==='return'));
+      // Preserve unexpired prior signals so blocked checks never erase already-emitted outbound streams.
+      this.photons=this.photons.filter(p=>p.end>now && (pass||p.doc!==j.doc));
       const count=pass?30+j.slot%7:9;
       for(let i=0;i<count;i++){
         const seed=(+j.doc.slice(1))*503+i*29,band=flightBands[i%3];
@@ -571,7 +572,7 @@ const EvidenceLab = (() => {
           j.written={...j.verdict,doc:j.doc,time:this.t,key:j.key};
           this.ledger[j.slot]=j.written;this.record(j,'WRITE',j.verdict.status+' · '+j.key);
           if(j.written.status==='VERIFIED')this.slotVerifiedAt[j.slot]=this.t;
-          if(this.gateBlocked){this.photons=this.photons.filter(p=>p.route==='return');this.slotBursts.fill(-Infinity)}
+          if(this.gateBlocked){this.slotBursts[j.slot]=-Infinity}
         }),
         at(.74,()=>this.emitCluster(j)),
         at(.94,()=>{
@@ -725,10 +726,10 @@ class Instrument{
     this.day=document.documentElement.dataset.theme==='day';this.gold=document.documentElement.dataset.theme==='gold';
     this.type={sans:style.getPropertyValue('--sans').trim(),mono:style.getPropertyValue('--mono').trim()};
     this.silver=this.day?'#243B53':'#EEF6FF';
-    this.slate=this.day?'#48627A':'#8BA6C4';
-    this.deepSlate=this.day?'#607A94':'#4E6885';
+    this.slate=this.day?'#48627A':'#7E9AB8';
+    this.deepSlate=this.day?'#607A94':'#435A75';
     this.blend=this.day?'source-over':'lighter';
-    if(this.tracks){this.buildCards();this.buildFieldLayers()}
+    if(this.tracks)this.buildCards();
   }
   resize(){
     const box=this.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
@@ -782,24 +783,27 @@ class Instrument{
         slot:s,layer:'div',drumAngle:(s+(k-1.5)*.07)*PITCH,fan:0,
         idleReach:4+6*unit(s*19+k),stub:4,width:.5,strength:.035,profile:.1,envelope:.1,extension:0
       }));
-      // 72 organic filaments per check slot across 5 depth/luminance layers with peaked Gaussian bundle silhouette.
+      // Distinct per-slot silhouette modulation so neighboring bundles never look like identical repeated fans.
+      const slotReach=.64+.48*unit(s*31+7);
+      const slotSkew=(unit(s*47+3)-.5)*.35;
+      // 72 organic filaments per check slot across 5 depth/luminance layers with peaked asymmetric bundle silhouettes.
       return Array.from({length:72},(_,k)=>{
         const band=k<24?0:k<48?1:2,sub=k%24,seed=s*97+k*19;
-        const jitter=(unit(seed+3)-.5)*PITCH*.028;
-        const drumAngle=(s+(band-1)*.25)*PITCH+((sub-11.5)/23)*PITCH*.21+jitter;
+        const jitter=(unit(seed+3)-.5)*PITCH*.007;
+        const drumAngle=(s+(band-1)*.255)*PITCH+((sub-11.5)/23)*PITCH*.21+jitter;
         const layer=k%18===0?'crest':k%8===0?'near':k%3===0?'main':k%2===0?'mid':'far';
-        const bandMod=[.72,1,.66][(s+band)%3];
-        const centerBell=Math.pow(Math.sin(Math.PI*(.05+.90*(sub/23))),1.25);
-        const profile=.14+.86*(.58*centerBell+.42*unit(seed+7)),envelope=bandMod*profile;
-        const reachDist=layer==='far'?.28+.58*unit(seed+11):layer==='mid'?.18+.44*unit(seed+11):layer==='main'?.14+.36*unit(seed+11):layer==='near'?.32+.54*unit(seed+11):.44+.54*unit(seed+11);
-        const width=layer==='far'?.42+.16*unit(seed+17):layer==='mid'?.54+.22*unit(seed+17):layer==='main'?.72+.28*unit(seed+17):layer==='near'?.88+.30*unit(seed+17):1.05+.30*unit(seed+17);
-        const strength=layer==='far'?.045+.055*unit(seed+23):layer==='mid'?.095+.095*unit(seed+23):layer==='main'?.18+.14*unit(seed+23):layer==='near'?.34+.22*unit(seed+23):.52+.26*unit(seed+23);
-        const fan=(unit(seed+41)-.5)*.028;
+        const bandMod=[.66,1,.58][(s+band)%3]*(1+slotSkew*(band-1));
+        const centerBell=Math.pow(Math.sin(Math.PI*(.05+.90*(sub/23))),1.32);
+        const profile=.12+.88*(.56*centerBell+.44*unit(seed+7)),envelope=Math.max(.18,bandMod*profile);
+        const reachDist=layer==='far'?.26+.58*unit(seed+11):layer==='mid'?.16+.44*unit(seed+11):layer==='main'?.12+.36*unit(seed+11):layer==='near'?.30+.54*unit(seed+11):.42+.56*unit(seed+11);
+        const width=layer==='far'?.40+.15*unit(seed+17):layer==='mid'?.52+.20*unit(seed+17):layer==='main'?.68+.26*unit(seed+17):layer==='near'?.84+.28*unit(seed+17):1.00+.32*unit(seed+17);
+        const strength=layer==='far'?.032+.042*unit(seed+23):layer==='mid'?.075+.075*unit(seed+23):layer==='main'?.14+.12*unit(seed+23):layer==='near'?.28+.20*unit(seed+23):.42+.24*unit(seed+23);
+        const fan=(unit(seed+41)-.5)*.032+slotSkew*.012;
         return {slot:s,layer,drumAngle,fan,profile,envelope,
-          idleReach:span*reachDist*(.55+.55*envelope),
+          idleReach:span*reachDist*slotReach*(.50+.55*envelope),
           stub:12+22*unit(seed+29),
           width,strength,
-          extension:(layer==='crest'?230:layer==='near'?175:105+85*unit(seed+31))*envelope};
+          extension:(layer==='crest'?220:layer==='near'?170:100+85*unit(seed+31))*envelope};
       });
     });
     const widths=[this.assetWidth,this.ruleWidth,this.checkWidth];
@@ -808,7 +812,7 @@ class Instrument{
       const width=widths[k],track={name:['inner','middle','outer'][k],lo,hi:lo+width,width,cells,
         pitch:EvidenceLab.TAU/cells.length};lo+=width+2;return track;
     });
-    this.buildCards();this.buildFieldLayers();
+    this.buildCards();
   }
   limb(y){return this.cx+Math.sqrt(Math.max(0,this.coreR**2-(y-this.cy)**2))}
   xy(r,a){return [this.cx+r*Math.cos(a),this.cy+r*Math.sin(a)]}
@@ -825,102 +829,10 @@ class Instrument{
   dot(x,y,r,color){
     const g=this.g;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,EvidenceLab.TAU);g.fill();
   }
-  buildFieldLayers(){
-    this.fieldLayers=null;
-    if(this.day||this.gold||this.W<=0||this.H<=0||this.coreX<=0)return;
-    const {unit}=EvidenceLab;
-    const layer=(w,h)=>{
-      const c=document.createElement('canvas');
-      c.width=Math.max(1,Math.ceil(w*this.scale));c.height=Math.max(1,Math.ceil(h*this.scale));
-      const g=c.getContext('2d');g.scale(this.scale,this.scale);return [c,g];
-    };
-    // Broad sheets cross the entire crop. Their bends share a spine, with
-    // independent strand offsets so that intersections read as depth.
-    const [web,g]=layer(this.coreX+3,this.H);
-    g.beginPath();g.arc(this.cx,this.cy,this.webR,0,EvidenceLab.TAU);g.clip();
-    const sheets=[[-.16,.04,.85,.61],[-.22,.41,.84,-.08],[-.1,.86,1.06,.27],
-      [.08,1.1,.79,.06],[-.18,.5,1.03,.94],[-.05,-.07,.54,.98],[-.17,.96,1,.52]];
-    sheets.forEach(([x0,y0,x1,y1],s)=>{
-      for(let k=0;k<74;k++){
-        const seed=s*530+k*7,spread=unit(seed+1)-.5,bow=unit(seed+2)-.5;
-        const x=t=>(x0+(x1-x0)*t+.13*bow*Math.sin(Math.PI*t))*this.coreX;
-        const y=t=>(y0+(y1-y0)*t+spread*(.36-.15*t)+(.08*Math.sin(s+1)+bow*.09)*Math.sin(Math.PI*t))*this.H;
-        g.strokeStyle=k%11===0?'#acd8e7':s%3===1?'#b3a9c8':'#92adbf';
-        g.globalAlpha=k%11===0?.25:.09+.12*unit(seed+3);g.lineWidth=.46+.35*unit(seed+4);
-        g.beginPath();g.moveTo(x(0),y(0));
-        for(let n=1;n<=12;n++)g.lineTo(x(n/12),y(n/12));g.stroke();
-        const t=unit(seed+5);g.globalAlpha=.26;
-        if(k%4===0){g.fillStyle='#c4e0ea';g.fillRect(x(t),y(t),1.7,.85)}
-      }
-    });
-    const [channels,field]=layer(this.W,this.H);
-    const groups=[];
-    const arcLimit=Math.asin(this.H*.5/this.R);
-    // Each offscreen tile is a different plume, rooted on the same curved rim.
-    // Masked signal passes reuse the tiles without rebuilding their many paths.
-    [-.78,-.40,0,.37,.76].forEach((offset,i)=>{
-      const a=arcLimit*offset,[x,y]=this.xy(this.R+1.6,a);
-      const length=(this.W-x)*[.75,.92,.90,.73,.84][i],slope=Math.tan(a)*.60;
-      if(length<=4)return;
-      const half=this.H*[.028,.018,.036,.021,.032][i];
-      const minY=Math.floor(Math.min(y,y+length*slope)-half*4-8);
-      const height=Math.ceil(Math.abs(length*slope)+half*8+16);
-      const [tile,p]=layer(length+5,height);p.translate(-x,-minY);
-      const beam=p.createLinearGradient(x,0,x+length,0);
-      beam.addColorStop(0,'#effaff');beam.addColorStop(.20,'#bddce8');
-      beam.addColorStop(.58,'#aac6db');beam.addColorStop(1,'#75849e');
-      const glow=p.createRadialGradient(x,y,0,x,y,half*3.2);
-      glow.addColorStop(0,'rgba(145,213,255,.20)');glow.addColorStop(1,'rgba(83,147,201,0)');
-      p.fillStyle=glow;p.fillRect(x,y-half*3.2,half*3.2,half*6.4);
-      for(let k=0;k<148;k++){
-        const seed=i*3601+k*17,side=(unit(seed+1)+unit(seed+2)-1);
-        const rootA=a+side*half/this.R*2.2,[rx,ry]=this.xy(this.R+2,rootA);
-        const reach=length*(.31+.52*unit(seed+3)+.16*(1-Math.abs(side)));
-        const spread=side*half*(1.5+2.3*unit(seed+4));
-        const lift=half*(unit(seed+5)-.5)*2.4;
-        const point=t=>[rx+t*reach,ry+reach*t*slope+spread*t*t+lift*Math.sin(Math.PI*t)];
-        const section=(lo,hi)=>{
-          const mid=(lo+hi)/2,[ax,ay]=point(lo),[bx,by]=point(mid),[ex,ey]=point(hi);
-          p.beginPath();p.moveTo(ax,ay);p.quadraticCurveTo(2*bx-(ax+ex)/2,2*by-(ay+ey)/2,ex,ey);p.stroke();
-        };
-        const density=.23+.66*unit(seed+6),split=.29+.40*unit(seed+7);
-        p.strokeStyle=beam;p.lineWidth=.5+.7*unit(seed+8);p.globalAlpha=density;
-        section(0,split);
-        p.globalAlpha=density*.5;section(split+.006,Math.min(.95,split+.13*unit(seed+9)));
-        for(let n=0;n<5;n++){
-          const t=split+(1-split)*(n+unit(seed+n+10))/5;
-          p.globalAlpha=density*(1.13-t);section(t,Math.min(1,t+.004+.029*unit(seed+n+19)));
-        }
-      }
-      const tileX=x,tileY=minY,tileW=tile.width/this.scale,tileH=tile.height/this.scale;
-      field.globalAlpha=[.58,.34,.70,.38,.54][i];
-      field.drawImage(tile,tileX,tileY,tileW,tileH);
-      groups.push({tile,x:tileX,y:tileY,w:tileW,h:tileH,a});
-    });
-    this.fieldLayers={web,channels,groups};
-  }
-  paintChannels(){
-    const {g,fieldLayers:f,engine:e}=this;
-    if(!f)return;
-    g.save();g.globalAlpha=e.gateBlocked?.22:.92;
-    g.drawImage(f.channels,0,0,f.channels.width/this.scale,f.channels.height/this.scale);
-    if(!e.gateBlocked){
-      for(const group of f.groups){
-        // Only the band under an actual verified write receives the extra light.
-        const slot=((Math.round((group.a-e.outer-this.hoverOffset)/EvidenceLab.PITCH)%40)+40)%40;
-        const delta=EvidenceLab.wrap(this.angle('outer',slot,EvidenceLab.PITCH)-group.a);
-        const flash=this.burst(slot)*Math.max(0,1-Math.abs(delta)/(.51*EvidenceLab.PITCH));
-        if(flash<=0)continue;
-        g.globalCompositeOperation='lighter';g.globalAlpha=.8*flash;
-        g.drawImage(group.tile,group.x,group.y,group.w,group.h);
-      }
-    }
-    g.restore();
-  }
   buildWeb(){
     const {unit,sourceSet}=EvidenceLab,r=this.webR=this.coreR-2;
     const groups=EvidenceLab.modules.map((_,m)=>sourceSet(m));
-    // 820 layered spatial filaments: sweeping background currents, cohesive mid bundles, and source-coupled strands reaching the ring.
+    // 820 layered spatial filaments: quiet background depth + cohesive mid-bundles + source-coupled constellations.
     this.chords=Array.from({length:820},(_,i)=>{
       const seed=43*i+17,far=i<280,sourceLink=i>=590,points=[];
       let source=null,width,alpha,highlight=false,tint='slate';
@@ -940,8 +852,8 @@ class Instrument{
         }
         source=node.id;
         highlight=slotIdx%5===0;
-        width=highlight?.98:.54+.26*unit(seed+6);
-        alpha=highlight?.13:.045+.065*unit(seed+7);
+        width=highlight?.98:.52+.24*unit(seed+6);
+        alpha=highlight?.095:.032+.045*unit(seed+7);
       }else{
         const lane=(i-280)%6,toLimb=!far&&i%3!==0;
         const lat=far?(unit(seed+1)-.5)*1.48:(unit(seed+1)-.5)*.92;
@@ -959,8 +871,8 @@ class Instrument{
           points.push(normal.map((n,d)=>rad*(n*Math.cos(a)+tangent[d]*Math.sin(a))));
         }
         tint=i%9===0?'lavender':'slate';
-        width=far?.44+.20*unit(seed+7):.56+.36*unit(seed+7);
-        alpha=far?.032+.045*unit(seed+8):.065+.12*unit(seed+8);
+        width=far?.40+.18*unit(seed+7):.52+.30*unit(seed+7);
+        alpha=far?.020+.028*unit(seed+8):.042+.078*unit(seed+8);
       }
       const margin=r*.016+4;
       let first=points.length,last=-1;
@@ -976,7 +888,7 @@ class Instrument{
     const {g,engine:e}=this,yaw=.012*Math.sin(e.lightTime/7800),f=e.fraction;
     const wake=.32*EvidenceLab.progress(f-.02,.34)*(1-EvidenceLab.progress(f-.74,.22));
     const rotations=[yaw,yaw*.55].map(a=>[Math.cos(a),Math.sin(a)]);
-    const lav=this.day?'#544B6E':'#958AB8';
+    const lav=this.day?'#544B6E':'#8A7FAE';
     g.save();g.beginPath();g.arc(this.cx,this.cy,this.webR,0,EvidenceLab.TAU);g.clip();
     for(const chord of this.chords){
       if(!chord.visible.length)continue;
@@ -1016,12 +928,24 @@ class Instrument{
     const rise=this.compact?.25:1,endX=s.x+Math.min(39,this.coreX*.13);
     return [[s.x,s.y],[s.x+4,s.y-28*rise],[endX-7,s.y-38*rise],[endX,s.y-9*rise]];
   }
+  drawFlowPulse(p,lo,hi,color,width,alpha){
+    if(hi<=lo+.005)return;
+    const pts=this.ribbon(p,Math.max(0,lo),Math.min(1,hi));
+    const [sx,sy]=pts[0],[ex,ey]=pts.at(-1),g=this.g;
+    if(Math.hypot(ex-sx,ey-sy)<.5)return;
+    const grad=g.createLinearGradient(sx,sy,ex,ey);
+    grad.addColorStop(0,color+'00');
+    grad.addColorStop(.42,color+'66');
+    grad.addColorStop(.86,color);
+    grad.addColorStop(1,this.silver);
+    this.line(pts,grad,width,alpha);
+    this.dot(ex,ey,width*.85,this.silver);
+  }
   drawBundles(){
     const {engine:e,g}=this,j=e.job,f=e.fraction,a=this.landAngle(),land=this.xy(this.coreR,a);
     const sources=this.sources.filter(s=>j.check.ids.includes(s.id)),station=Math.max(0,Math.min(4,j.stage));
     const n=this.chips[station],bus=this.chips[4],active=[...sources,n],phase=EvidenceLab.progress;
-    const head=phase(f-.06,.32),tail=f<.38?Math.max(0,head-.46):.48;
-    const power=f<.74?1:Math.max(.14,1-.82*phase(f-.74,.20));
+    const swayClock=e.lightTime/950;
     this.returnCurves=Array.from({length:11},(_,i)=>{
       const spread=(i-5)*4.2,end=this.xy(this.coreR,a+(i-5)*.0028);
       return [end,[end[0]-this.coreX*.22,end[1]+42+spread*2.2],
@@ -1029,40 +953,57 @@ class Instrument{
     });
     this.paths.return=this.ribbon(this.returnCurves[5],0,1);
     g.save();g.globalCompositeOperation=this.blend;
-    if((f>=.05&&f<.94)||this.fieldLayers){
-      // Tangentially curved optical coupling filaments: quiet peripheral fibers + crisp core strands entering the ring.
+    // Stage 1: Active source pins -> active processing stage N_station (visible causal travel before/during ring entry).
+    if(f>=.01&&f<.94){
+      for(let sIdx=0;sIdx<sources.length;sIdx++){
+        const s=sources[sIdx],dx=n.x-s.x,dy=n.y-s.y;
+        const link=[[s.x,s.y],[s.x+dx*.32,s.y+dy*.18-18],[s.x+dx*.72,s.y+dy*.85 + 12],[n.x,n.y]];
+        this.line(this.ribbon(link,0,1),this.c.accent,.55,.11);
+        const t1=phase(f-.02-sIdx*.025,.42);
+        if(t1>0&&t1<1){
+          this.drawFlowPulse(link,Math.max(0,t1-.34),t1,this.c.accent,1.05,.86);
+        }
+        // Subtle ambient traveling pulse along collector curve so active sources visibly feed even while settled.
+        const amb=((e.lightTime/1600+sIdx*.37)%1);
+        this.drawFlowPulse(this.collectorCurve(s),Math.max(0,amb-.42),amb,this.c.accent,.8,.45);
+      }
+      // Stage 2: Active sources & stage -> tangential curved coupling filaments into the ring contact arc.
       for(let i=0;i<24;i++){
-        const source=active[i%active.length],fan=(i-11.5)*(this.fieldLayers?3.35:2.1),isCore=i%4===0;
+        const source=active[i%active.length],fan=(i-11.5)*2.2,isCore=i%4===0;
         const spreadAngle=a+(i-11.5)*.0026;
         const end=this.xy(this.coreR,spreadAngle);
-        const tangentIn=[end[0]-Math.cos(spreadAngle)*this.coreX*.28-Math.sin(spreadAngle)*fan*1.8,
-          end[1]-Math.sin(spreadAngle)*this.coreX*.28+Math.cos(spreadAngle)*fan*1.8];
-        const p=[[source.x,source.y],[source.x+this.coreX*.18,source.y-this.H*.065+fan*.9],tangentIn,end];
+        const flutter=Math.sin(swayClock+i*.7)*2.2;
+        const tangentIn=[end[0]-Math.cos(spreadAngle)*this.coreX*.28-Math.sin(spreadAngle)*(fan*1.8+flutter),
+          end[1]-Math.sin(spreadAngle)*this.coreX*.28+Math.cos(spreadAngle)*(fan*1.8+flutter)];
+        const p=[[source.x,source.y],[source.x+this.coreX*.18,source.y-this.H*.065+fan*.9+flutter*.6],tangentIn,end];
         const color=i%5===0?this.c.accent:this.silver;
-        const segStart=f<.38?tail:0;
-        if(this.fieldLayers){
-          this.line(this.ribbon(p,0,1),i%5===0?this.c.accent:this.silver,.68,.16+.08*(i%3));
+        // Whisper-quiet guide trace
+        this.line(this.ribbon(p,0,1),color,.48,isCore?.07:.032);
+        // Primary wave (0.04..0.52): visibly travels from Sxx/N_stage into coreR.
+        const w1=phase(f-.04-(i%6)*.016,.40);
+        if(w1>0&&w1<1){
+          this.drawFlowPulse(p,Math.max(0,w1-(isCore?.36:.26)),w1,color,isCore?1.15:.72,isCore?.88:.48);
         }
-        const ribbon=this.ribbon(p,segStart,head);
-        const sweep=g.createLinearGradient(source.x,source.y,...end);
-        sweep.addColorStop(0,color+'00');sweep.addColorStop(.28,color+(isCore?'88':'44'));
-        sweep.addColorStop(.82,color+(isCore?'DF':'77'));sweep.addColorStop(1,color);
-        if(f<.38&&tail>0)this.line(this.ribbon(p,0,tail),color,.65,power*(.08+.03*(i%3)));
-        if(isCore)this.line(ribbon,color,2.4,power*.07);
-        this.line(ribbon,sweep,isCore?1.08:.62+.28*(i%3)/2,power*(isCore?.82:.36+.22*(i%3)/2));
-      }
-      for(const s of sources){
-        this.line(this.ribbon(this.collectorCurve(s),0,head),this.c.accent,.75,.42*power);
+        // Secondary confirmation wave (0.38..0.88) + continuous ambient trickle while settled/reading.
+        const w2=phase(f-.38-(i%5)*.024,.46);
+        if(w2>0&&w2<1&&i%2===0){
+          this.drawFlowPulse(p,Math.max(0,w2-.30),w2,color,isCore?1.0:.68,isCore?.72:.40);
+        }
+        if(f>=.72&&isCore){
+          const amb=(e.lightTime/1900+(i/24))%1;
+          this.drawFlowPulse(p,Math.max(0,amb-.28),amb,this.c.accent,.82,.42);
+        }
       }
     }
+    // Contact reaction on ring inner edge + radial conduction across tracks.
     if(f>=.26&&f<=.88){
       const ink=e.route==='pass'?this.c.ok:e.gateBlocked?this.c.flag:this.c.accent;
-      this.arc(this.coreR,a-.034,a+.034,ink,5,.11);
-      this.arc(this.coreR,a-.022,a+.022,ink,1.6,.82);
+      this.arc(this.coreR,a-.030,a+.030,ink,3.5,.14);
+      this.arc(this.coreR,a-.020,a+.020,ink,1.3,.85);
       if(e.locked){
         const end=e.gateBlocked?this.tracks[2].lo+4:this.R+1;
-        this.line([this.xy(this.coreR,a),this.xy(end,a)],ink,.9,.55);
-        for(const tr of this.tracks)this.dot(...this.xy(tr.lo+1,a),1.1,ink);
+        this.line([this.xy(this.coreR,a),this.xy(end,a)],ink,.9,.62);
+        for(const tr of this.tracks)this.dot(...this.xy(tr.lo+1,a),1.15,ink);
       }
     }
     if(e.gateBlocked&&f<=.98){
@@ -1075,7 +1016,7 @@ class Instrument{
     g.restore();
   }
   buildCards(){
-    const {unit,modules,sourceSet,pad}=EvidenceLab;
+    const {unit,modules,sourceSet}=EvidenceLab;
     const sampleSnips=[
       ['P2:38.00','P3:40.00','DD-127','100K/F40'],
       ['3.00% EXCL','XS-43:400','920/120','NET:800W'],
@@ -1094,99 +1035,82 @@ class Instrument{
       const fg=this.silver,mid=this.slate,dim=this.deepSlate;
       ctx.save();ctx.translate(w/2,h/2);
       const x=-w/2+3,y=-h/2+2,sw=w-6,sh=h-4;
-      // Subtle asymmetric precision corner ticks instead of closed rectangular panel boxes.
-      ctx.strokeStyle=dim;ctx.lineWidth=.7;ctx.globalAlpha=.36;
+      // Ultra-fine corner register ticks without closed boxy containers or opaque slabs.
+      ctx.strokeStyle=dim;ctx.lineWidth=.6;ctx.globalAlpha=.28;
       ctx.beginPath();
-      ctx.moveTo(x,y+4);ctx.lineTo(x,y);ctx.lineTo(x+6,y);
-      ctx.moveTo(x+sw-6,y+sh);ctx.lineTo(x+sw,y+sh);ctx.lineTo(x+sw,y+sh-4);
+      ctx.moveTo(x,y+3.5);ctx.lineTo(x,y);ctx.lineTo(x+5,y);
+      ctx.moveTo(x+sw-5,y+sh);ctx.lineTo(x+sw,y+sh);ctx.lineTo(x+sw,y+sh-3.5);
       ctx.stroke();
-      const top=y+11,body=Math.max(10,sh-13);
+      const top=y+10,body=Math.max(10,sh-12);
       if(kind==='TABLE'){
-        // Compact 3-column numerical ledger rows.
         for(let r=0;r<5;r++){
           const yy=top+r*(body/5);
-          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=r===1?.64:.28+.18*(r%2);
-          ctx.font='7px '+this.type.mono;ctx.fillText(info.split(/[:/ ]/)[r%2]||info,x+1,yy,sw*.42);
-          ctx.fillRect(x+sw*.46,yy-2.5,sw*(.10+.12*unit(seed+r*5+2)),1.2);
-          ctx.fillRect(x+sw*.72,yy-2.5,sw*(.12+.16*unit(seed+r*7+3)),1.3);
-          ctx.strokeStyle=dim;ctx.globalAlpha=.22;ctx.beginPath();ctx.moveTo(x,yy+1);ctx.lineTo(x+sw,yy+1);ctx.stroke();
+          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=r===1?.58:.18+.14*(r%2);
+          ctx.fillRect(x+1,yy-2.5,sw*(.18+.22*unit(seed+r*3+1)),1.1);
+          ctx.fillRect(x+sw*.46,yy-2.5,sw*(.10+.12*unit(seed+r*5+2)),1.1);
+          ctx.fillRect(x+sw*.72,yy-2.5,sw*(.12+.16*unit(seed+r*7+3)),1.2);
+          ctx.strokeStyle=dim;ctx.globalAlpha=.16;ctx.beginPath();ctx.moveTo(x,yy+1);ctx.lineTo(x+sw,yy+1);ctx.stroke();
         }
       }else if(kind==='DIFF'){
-        // Version / price comparison strip with delta bar.
-        ctx.strokeStyle=mid;ctx.globalAlpha=.40;ctx.lineWidth=.65;
+        ctx.strokeStyle=mid;ctx.globalAlpha=.30;ctx.lineWidth=.55;
         ctx.beginPath();ctx.moveTo(x+sw*.48,top);ctx.lineTo(x+sw*.48,top+body);ctx.stroke();
         for(let r=0;r<4;r++){
           const yy=top+2+r*(body/4),aW=sw*(.14+.22*unit(seed+r)),bW=sw*(.18+.24*unit(seed+r+9));
-          ctx.fillStyle=mid;ctx.globalAlpha=.34;ctx.fillRect(x+1,yy,aW,1.6);
-          ctx.fillStyle=fg;ctx.globalAlpha=.68;ctx.fillRect(x+sw*.54,yy,bW,1.8);
+          ctx.fillStyle=mid;ctx.globalAlpha=.24;ctx.fillRect(x+1,yy,aW,1.4);
+          ctx.fillStyle=fg;ctx.globalAlpha=.56;ctx.fillRect(x+sw*.54,yy,bW,1.6);
         }
       }else if(kind==='CLAUSE'){
-        // Justified rule clause lines with status pips.
         for(let r=0;r<6;r++){
           const yy=top+r*(body/6),len=sw*(.34+.60*unit(seed+r*11));
-          ctx.fillStyle=r%3===1?fg:mid;ctx.globalAlpha=r===1?.74:.24+.18*unit(seed+r);
-          ctx.fillRect(x+5,yy,len-6,1.1);
-          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=.55;ctx.fillRect(x+1,yy-.3,2,1.6);
+          ctx.fillStyle=r%3===1?fg:mid;ctx.globalAlpha=r===1?.66:.18+.14*unit(seed+r);
+          ctx.fillRect(x+5,yy,len-6,1.0);
+          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=.44;ctx.fillRect(x+1,yy-.3,1.8,1.5);
         }
       }else if(kind==='DOTS'){
-        // Fine 16x6 micro-dot audit matrix.
         const cols=16,rows=6,cw=sw/cols,ch=body/rows;
         for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){
           const v=unit(seed+c*17+r*5);
-          ctx.fillStyle=v>.76?fg:mid;ctx.globalAlpha=v>.76?.78:v>.42?.34:.14;
-          ctx.fillRect(x+c*cw+.5,top+r*ch+.5,Math.max(1,cw*.54),Math.max(1,ch*.48));
+          ctx.fillStyle=v>.78?fg:mid;ctx.globalAlpha=v>.78?.68:v>.45?.24:.08;
+          ctx.fillRect(x+c*cw+.5,top+r*ch+.5,Math.max(1,cw*.52),Math.max(1,ch*.45));
         }
       }else if(kind==='SPEC'){
-        // Multi-band micro-density bars + crisp code lines (no coarse zigzag).
         for(let r=0;r<6;r++){
           const yy=top+r*(body/6),len=sw*(.22+.68*unit(seed+r*13));
-          ctx.fillStyle=r===2||r===4?fg:mid;ctx.globalAlpha=r===2?.76:.28+.18*unit(seed+r*7);
-          ctx.fillRect(x+1,yy,len,1.3);
-          if(unit(seed+r*19)>.55){ctx.fillStyle=fg;ctx.globalAlpha=.52;ctx.fillRect(x+sw-.22*sw,yy,.18*sw,1.3)}
+          ctx.fillStyle=r===2||r===4?fg:mid;ctx.globalAlpha=r===2?.68:.20+.14*unit(seed+r*7);
+          ctx.fillRect(x+1,yy,len,1.15);
+          if(unit(seed+r*19)>.58){ctx.fillStyle=fg;ctx.globalAlpha=.45;ctx.fillRect(x+sw-.22*sw,yy,.18*sw,1.15)}
         }
       }else if(kind==='SCALE'){
-        // Precision calibration ruler with threshold marker.
         const midY=top+body*.52;
-        ctx.strokeStyle=mid;ctx.globalAlpha=.46;ctx.lineWidth=.65;
+        ctx.strokeStyle=mid;ctx.globalAlpha=.38;ctx.lineWidth=.55;
         ctx.beginPath();ctx.moveTo(x,midY);ctx.lineTo(x+sw,midY);
         for(let k=0;k<=14;k++){
-          const tx=x+sw*k/14,th=k%4===0?5.5:2.2;
+          const tx=x+sw*k/14,th=k%4===0?5:2;
           ctx.moveTo(tx,midY-th);ctx.lineTo(tx,midY+th);
         }
         ctx.stroke();
         const mk=x+sw*(.35+.45*unit(seed+3));
-        ctx.fillStyle=fg;ctx.globalAlpha=.88;ctx.fillRect(mk-1,midY-6,2,12);
+        ctx.fillStyle=fg;ctx.globalAlpha=.78;ctx.fillRect(mk-.8,midY-5.5,1.6,11);
       }else if(kind==='BARCODE'){
-        // Vertical varied-weight optical barcode / telemetry strips.
         let cx=x+1,k=0;
         while(cx<x+sw-2){
-          const bw=.56 + 1.4*unit(seed+k*7),bh=body*(.32+.62*unit(seed+k*13));
-          ctx.fillStyle=unit(seed+k*19)>.72?fg:mid;
-          ctx.globalAlpha=.22+.52*unit(seed+k*23);
+          const bw=.56 + 1.3*unit(seed+k*7),bh=body*(.32+.62*unit(seed+k*13));
+          ctx.fillStyle=unit(seed+k*19)>.74?fg:mid;
+          ctx.globalAlpha=.16+.44*unit(seed+k*23);
           ctx.fillRect(cx,top+(body-bh)*.5,bw,bh);
-          cx+=bw+1.0+1.1*unit(seed+k*29);k++;
+          cx+=bw+1.1+1.2*unit(seed+k*29);k++;
         }
       }else{
-        // Two traces share a baseline and separate at each sampled peak.
-        ctx.lineWidth=.9;
-        for(let lane=0;lane<2;lane++){
-          ctx.strokeStyle=lane?mid:fg;ctx.globalAlpha=lane?.45:.82;ctx.beginPath();
-          for(let q=0;q<=22;q++){
-            const xx=x+sw*q/22,yy=top+body*(.29+.40*lane+.19*Math.sin(q*.48+lane)*unit(seed+q));
-            if(q)ctx.lineTo(xx,yy);else ctx.moveTo(xx,yy);
-          }
-          ctx.stroke();
-        }
         for(let r=0;r<4;r++){
           const yy=top+body*(.14+r*.24);
-          ctx.strokeStyle=mid;ctx.globalAlpha=.38;ctx.lineWidth=.65;
+          ctx.strokeStyle=mid;ctx.globalAlpha=.32;ctx.lineWidth=.55;
           ctx.beginPath();ctx.moveTo(x+1,yy);ctx.lineTo(x+sw*.74,yy);ctx.stroke();
-          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=r===1?.78:.36;
-          ctx.beginPath();ctx.arc(x+sw*.86,yy,1.4,0,EvidenceLab.TAU);ctx.fill();
+          ctx.fillStyle=r===1?fg:mid;ctx.globalAlpha=r===1?.70:.28;
+          ctx.beginPath();ctx.arc(x+sw*.86,yy,1.25,0,EvidenceLab.TAU);ctx.fill();
         }
       }
       // Subtle ASCII micro-tag at bottom-right inside texture.
-      ctx.fillStyle=mid;ctx.globalAlpha=.52;ctx.font='500 5.5px '+this.type.mono;
+      ctx.fillStyle=mid;ctx.globalAlpha=.42;ctx.font='500 5.5px '+this.type.mono;
       ctx.textAlign='right';ctx.fillText(info,x+sw-1,y+sh-2,sw-4);
       ctx.restore();
     };
@@ -1196,7 +1120,7 @@ class Instrument{
       track.cards=track.cells.map((cell,i)=>{
         const type=outer?['IDX','RULE','REF','CALC','AUDIT'][cell.a+1]:cell.label;
         const key=outer?(cell.a<0?modules[cell.m].id:EvidenceLab.keyOf(cell.m,cell.a)):cell.id;
-        // Vary subdivision density across tracks/cells instead of rigid equal panels everywhere.
+        // Organic subdivision density + dark breathing gaps (no repetitive column blocks).
         const count=type==='IDX'?1:outer?(i%2===0?2:1):(track.name==='middle'?(i%3===0?2:3):2);
         const source=outer?modules[cell.m].checks[cell.a]?.ids[0]:
           track.name==='inner'?cell.id:sourceSet(Math.floor(i/3))[i%3];
@@ -1208,53 +1132,54 @@ class Instrument{
             return {type,archetype:'IDX',key,angle,w,h,sprite:null,title:key};
           }
           const kind=kinds[(Math.floor(unit(seed)*kinds.length)+(outer?cell.a:i)+row)%kinds.length];
-          const moduleIndex=outer?cell.m:track.name==='middle'?Math.floor(i/3):null;
-          const sourceSnips={S01:['P2 38','P3 40'],S02:['P3','3%'],S03:['DD-088','DD-127'],S04:['XS-43','920 / 120'],
-            S05:['F40','DD-127'],S06:['30 kg','平整堆码'],S07:['11 月','99 万'],S08:['12 日','运输 2 天'],
-            S09:['60 天','30%'],S10:['型号','未税单价'],S11:['客户授权','双签'],S12:['12 分','去重']};
-          const snips=moduleIndex===null?sourceSnips[source]:sampleSnips[moduleIndex];
+          const snips=sampleSnips[(i+row)%sampleSnips.length];
           const info=snips[(row+i)%snips.length];
+          const sparse=unit(seed+99)<.16;
           const sprite=document.createElement('canvas');
           sprite.width=Math.ceil(w*2);sprite.height=Math.ceil(h*2);
           const sctx=sprite.getContext('2d');sctx.scale(2,2);
           renderMicroTexture(sctx,w,h,kind,seed,info);
-          if(!this.day&&!this.gold){
-            const label=track.name==='inner'?source:outer?modules[cell.m].checks[cell.a].name:modules[moduleIndex].role;
-            // Read real source / check labels and their sample values in the same cell.
-            sctx.fillStyle='#101b25';sctx.fillRect(1,h-22,w-2,21);
-            sctx.font='600 8px '+this.type.sans;sctx.fillStyle='#a6d8e3';sctx.fillText(label,3,h-12,w-6);
-            sctx.font='8px '+this.type.mono;sctx.fillStyle='#d4e1ea';sctx.fillText(info,3,h-3,w-6);
-          }
-          return {type,archetype:kind,key,angle,w,h,sprite,title:row===0?(outer?key:key+' // '+type):'// '+source+' · '+info};
+          return {type,archetype:kind,key,angle,w,h,sprite,sparse,title:row===0?(outer?key:key+' // '+type):'// '+source+' · '+info};
         });
       });
     }
   }
   rings(){
-    const {g,c,R,coreR}=this;
-    // Obsidian ring base with subtle radial depth gradient.
-    const band=g.createRadialGradient(this.cx,this.cy,coreR,this.cx,this.cy,R);
-    band.addColorStop(0,c.drum);band.addColorStop(.5,this.fieldLayers?'#17232e':this.day?'#E2EAF3':'#060910');band.addColorStop(1,c.drum);
-    this.arc((R+coreR)/2,-.74,.74,band,this.drumW);
-    // Ultra-delicate concentric hairlines instead of thick track borders.
+    const {g,c,R,coreR,engine:e}=this;
+    // Deep matte obsidian base (zero glossy blue-grey plastic gradient or shiny continuous rim borders).
+    this.arc((R+coreR)/2,-.74,.74,c.drum,this.drumW);
+    // Whisper-thin internal track hairlines
     for(const track of this.tracks){
-      this.arc(track.lo,-.74,.74,this.silver,.55,.09);
-      this.arc(track.hi,-.74,.74,this.silver,.55,.08);
+      this.arc(track.lo,-.74,.74,this.silver,.45,.055);
+      this.arc(track.hi,-.74,.74,this.silver,.45,.050);
     }
-    // Precision vernier bezels along inner and outer rims.
+    // Delicate broken vernier bezels along inner and outer edges (bright only near active contact).
+    const focusAngle=this.landAngle();
     for(const [r,sign,name,pitch] of [[R,1,'outer',EvidenceLab.PITCH],[coreR,-1,'inner',EvidenceLab.TAU/24]]){
-      this.arc(r,-.74,.74,this.silver,this.fieldLayers?1:.75,this.fieldLayers?.92:.28);
-      this.arc(r+sign*4,-.74,.74,this.silver,.65,this.fieldLayers?.58:.16);
+      this.arc(r,-.74,.74,this.silver,.6,.16);
+      this.arc(r+sign*3.8,-.74,.74,this.silver,.4,.09);
       const step=.0048,rotation=(this.engine[name]+this.hoverOffset)%(5*step);
-      g.beginPath();g.lineWidth=.65;g.strokeStyle=this.silver;g.globalAlpha=this.fieldLayers?.85:.42;
+      g.beginPath();g.lineWidth=.58;g.strokeStyle=this.silver;g.globalAlpha=.28;
       for(let i=-155;i<=155;i++){
         const a=i*step+rotation;
-        g.moveTo(...this.xy(r,a));g.lineTo(...this.xy(r+sign*(i%5===0?6.5:3.2),a));
+        if(Math.abs(a-focusAngle)<.08)continue;
+        g.moveTo(...this.xy(r,a));g.lineTo(...this.xy(r+sign*(i%5===0?3.8:1.6),a));
       }
-      g.stroke();g.globalAlpha=1;
+      g.stroke();
+      // Localized bright vernier ticks only near active contact window.
+      if(e.fraction>=.26){
+        g.beginPath();g.lineWidth=.72;g.strokeStyle=this.silver;g.globalAlpha=.68;
+        for(let i=-155;i<=155;i++){
+          const a=i*step+rotation;
+          if(Math.abs(a-focusAngle)>=.08)continue;
+          g.moveTo(...this.xy(r,a));g.lineTo(...this.xy(r+sign*(i%5===0?4.5:2.0),a));
+        }
+        g.stroke();
+      }
+      g.globalAlpha=1;
       for(let i=0;i<Math.round(EvidenceLab.TAU/pitch);i++){
         const a=this.angle(name,i+.5,pitch);
-        if(Math.abs(a)<.74)this.line([this.xy(r-sign*1.5,a),this.xy(r+sign*5.5,a)],this.silver,.9,.62);
+        if(Math.abs(a)<.74)this.line([this.xy(r-sign*1.2,a),this.xy(r+sign*4.5,a)],this.silver,.75,.42);
       }
     }
   }
@@ -1267,28 +1192,27 @@ class Instrument{
         if(Math.abs(a)>Math.asin(Math.min(.99,(this.H/2+6)/tr.lo))+tr.pitch/2)return;
         const outer=tr.name==='outer',hot=j.cells[tr.name]===i&&e.locked;
         const active=hot||(outer&&cell.a>=0&&cell.m===this.hoverModule);
-        const limbFade=Math.max(.18,1-Math.abs(a)*1.05);
-        // Subtle radial separator ticks near rim only (avoid slicing the entire arc into boxes).
-        this.line([this.xy(tr.lo+1,a-tr.pitch/2),this.xy(tr.lo+5,a-tr.pitch/2)],this.silver,.55,.22*limbFade);
-        this.line([this.xy(tr.hi-5,a-tr.pitch/2),this.xy(tr.hi-1,a-tr.pitch/2)],this.silver,.55,.22*limbFade);
+        const limbFade=Math.max(.14,1-Math.abs(a)*1.12);
+        // Subtle rim-only register ticks leaving dark negative space inside the band.
+        this.line([this.xy(tr.lo+1,a-tr.pitch/2),this.xy(tr.lo+4,a-tr.pitch/2)],this.silver,.5,.16*limbFade);
+        this.line([this.xy(tr.hi-4,a-tr.pitch/2),this.xy(tr.hi-1,a-tr.pitch/2)],this.silver,.5,.16*limbFade);
         for(let idx=0;idx<tr.cards[i].length;idx++){
           const card=tr.cards[i][idx],aa=a+card.angle,[x,y]=this.xy(r,aa);
           if(y<-card.h||y>this.H+card.h)continue;
           g.save();g.translate(x,y);g.rotate(aa);
-          const alpha=this.fieldLayers?(active?1:.84)*Math.max(.78,limbFade):(active?.95:.58)*limbFade;
+          const baseRest=card.sparse?.24:.44;
+          const alpha=(active?.94:baseRest)*limbFade;
           g.globalAlpha=alpha;
           if(card.sprite){
             g.drawImage(card.sprite,-card.w/2,-card.h/2,card.w,card.h);
           }else{
-            // Divider marker
-            g.strokeStyle=this.silver;g.lineWidth=.75;g.beginPath();
-            g.moveTo(-card.w*.35,0);g.lineTo(card.w*.35,0);g.stroke();
+            g.strokeStyle=this.silver;g.lineWidth=.7;g.beginPath();
+            g.moveTo(-card.w*.30,0);g.lineTo(card.w*.30,0);g.stroke();
           }
-          // Primary micro-label: quiet when resting, crisp when active/hovered; only top sub-card emits rotated text to keep spacing uncluttered.
           if(idx===0){
             const status=outer&&cell.a>=0?e.ledger[i]?.status:null;
             g.fillStyle=active?(status==='FLAGGED'?c.flag:status==='VERIFIED'?c.ok:c.accent):this.silver;
-            g.globalAlpha=active?.96:.52*limbFade;
+            g.globalAlpha=active?.96:(card.sparse?.22:.38)*limbFade;
             g.font='600 '+(outer?7.5:6.5)+'px '+this.type.mono;
             g.fillText(card.title,-card.w/2+4,card.type==='IDX'?-4:-card.h/2+8,card.w-8);
           }
@@ -1296,14 +1220,14 @@ class Instrument{
         }
         if(hot&&e.fraction>=.38&&e.fraction<=.72){
           const cursor=a+tr.pitch*(-.45+.9*EvidenceLab.progress(e.fraction-.38,.34));
-          this.line([this.xy(tr.lo+2,cursor),this.xy(tr.hi-2,cursor)],c.accent,1.1,.85);
+          this.line([this.xy(tr.lo+2,cursor),this.xy(tr.hi-2,cursor)],c.accent,1.0,.82);
         }
       });
     }
   }
   burst(slot){
     const e=this.engine;
-    if(e.gateBlocked||e.ledger[slot]?.status!=='VERIFIED')return 0;
+    if(e.ledger[slot]?.status!=='VERIFIED')return 0;
     const dt=(e.lightTime-e.slotBursts[slot])/1000;
     if(dt<0||dt>=1.25)return 0;
     if(dt<.24)return 1-(1-dt/.24)**3;
@@ -1316,10 +1240,10 @@ class Instrument{
     if(slot.a<0)return {a,marked:false,pulse:0,reach:ray.idleReach,color:this.silver,alpha:.035};
     if(e.ledger[ray.slot]?.status!=='VERIFIED'){
       const heldStub=e.gateBlocked&&ray.slot===e.job.slot;
-      return {a,marked,pulse:0,reach:marked?46+38*ray.profile:heldStub?ray.stub*1.4:ray.stub,
-        color:marked?this.c.accent:heldStub?this.c.flag:this.deepSlate,alpha:marked?.52:heldStub?.16:.055};
+      return {a,marked,pulse:0,reach:marked?46+38*ray.profile:heldStub?ray.stub*1.35:ray.stub,
+        color:marked?this.c.accent:heldStub?this.c.flag:this.deepSlate,alpha:marked?.52:heldStub?.16:.052};
     }
-    const dimGate=e.gateBlocked?(this.fieldLayers?.08:.52):1;
+    const dimGate=e.gateBlocked?.46:1;
     const trail=e.gateBlocked?0:Math.max(0,1-(e.t-e.slotVerifiedAt[ray.slot])/11000);
     const pulse=this.burst(ray.slot);
     const pulseWeight=ray.layer==='far'?.08:ray.layer==='mid'?.24:ray.layer==='main'?.58:ray.layer==='near'?.88:1;
@@ -1328,9 +1252,11 @@ class Instrument{
     return {a,marked,pulse,trail,reach,color,verified:true,alpha:(marked?.76:ray.strength+.14*trail*pulseWeight+.44*pulse*pulseWeight)*dimGate};
   }
   drawStreams(){
-    const {R,g}=this,white=this.day?this.silver:'#F4FAFF';
+    const {R,g,engine:e}=this,white=this.day?this.silver:'#F4FAFF';
+    const {unit,PITCH,slots,wrap}=EvidenceLab;
     g.save();
     g.globalCompositeOperation=this.blend;
+    // 1. Resting & surge fiber channels (differentiated by slot, feathered root-to-tip).
     for(const ray of this.rays){
       const {a,pulse,reach,color,alpha,verified}=this.rayState(ray);
       if(Math.abs(a)>=.68)continue;
@@ -1341,28 +1267,62 @@ class Instrument{
         this.line([root,end],color,ray.width,alpha);
         continue;
       }
-      // Smooth root-to-tip optical gradient: dense glowing root -> silky body -> feathered black fade.
       const grad=g.createLinearGradient(root[0],root[1],end[0],end[1]);
-      if(this.fieldLayers){
-        grad.addColorStop(0,color+(pulse>.05?'D8':'68'));
-        grad.addColorStop(.16,color+'38');grad.addColorStop(.46,color+'16');grad.addColorStop(1,color+'00');
-      }else{
       grad.addColorStop(0,white);
-      grad.addColorStop(.18,color);
-      grad.addColorStop(.66,color+'40');
+      grad.addColorStop(.16,color);
+      grad.addColorStop(.62,color+'38');
       grad.addColorStop(1,color+'00');
+      this.line([root,end],grad,ray.width,Math.min(1,alpha*1.08));
+      // Advancing wave front during active pass burst (moves outward from root toward tip rather than static blink).
+      if(pulse>.05&&(ray.layer==='crest'||ray.layer==='near'||ray.layer==='main')){
+        const dt=(e.lightTime-e.slotBursts[ray.slot])/1000;
+        const front=Math.min(1,Math.max(.08,dt/.88));
+        const loD=Math.max(0,reach*(front-.36)),hiD=reach*front;
+        if(hiD>loD+4){
+          const p0=[root[0]+loD*dx,root[1]+loD*dy],p1=[root[0]+hiD*dx,root[1]+hiD*dy];
+          const wgrad=g.createLinearGradient(p0[0],p0[1],p1[0],p1[1]);
+          wgrad.addColorStop(0,color+'00');wgrad.addColorStop(.65,white);wgrad.addColorStop(1,white);
+          g.globalAlpha=Math.min(.95,pulse*(ray.layer==='crest'?.95:.65));
+          g.strokeStyle=wgrad;g.lineWidth=ray.width*1.12;
+          g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();
+          g.globalAlpha=1;
+        }
       }
-      this.line([root,end],grad,ray.width,Math.min(1,alpha*1.12));
-      if(!this.fieldLayers&&(ray.layer==='crest'||ray.layer==='near'||pulse>.14)){
-        const tipStart=Math.max(0,reach*(.46+.30*ray.profile));
-        this.line([[root[0]+tipStart*dx,root[1]+tipStart*dy],end],white,ray.width*.85,Math.min(.92,alpha*(.38+.52*pulse)));
+    }
+    // 2. Continuous ambient traveling light segments along verified channels (frozen on pause, calm when blocked).
+    if(!e.gateBlocked){
+      const nowS=e.lightTime/1000;
+      for(let s=0;s<slots.length;s++){
+        if(slots[s].a<0||e.ledger[s]?.status!=='VERIFIED')continue;
+        const slotCenter=wrap(e.outer+this.hoverOffset+s*PITCH);
+        if(Math.abs(slotCenter)>=.70)continue;
+        const slotRays=this.rays.filter(r=>r.slot===s&&(r.layer==='near'||r.layer==='crest'||r.layer==='main'));
+        const runners=4+(s%3);
+        for(let rIdx=0;rIdx<runners;rIdx++){
+          const ray=slotRays[(rIdx*5+s)%slotRays.length];if(!ray)continue;
+          const st=this.rayState(ray);if(Math.abs(st.a)>=.68)continue;
+          const speed=.34+.42*unit(s*41+rIdx*13),phase=((nowS*speed+unit(s*17+rIdx*7))%1.18);
+          const spanLen=st.reach*(.16+.18*unit(s*23+rIdx*11));
+          const headD=phase*st.reach,tailD=Math.max(0,headD-spanLen);
+          if(headD<=2||tailD>=st.reach)continue;
+          const root=this.xy(R+1.5,st.a),outAngle=st.a+(ray.fan||0)*(st.reach/Math.max(1,this.W-this.gateX));
+          const dx=Math.cos(outAngle),dy=Math.sin(outAngle);
+          const p0=[root[0]+tailD*dx,root[1]+tailD*dy],p1=[root[0]+Math.min(st.reach,headD)*dx,root[1]+Math.min(st.reach,headD)*dy];
+          const pgrad=g.createLinearGradient(p0[0],p0[1],p1[0],p1[1]);
+          pgrad.addColorStop(0,this.c.accent+'00');pgrad.addColorStop(.72,st.color);pgrad.addColorStop(1,white);
+          const fadeOut=1-EvidenceLab.progress(phase-.85,.33);
+          g.globalAlpha=(.28+.24*unit(s+rIdx))*fadeOut;
+          g.strokeStyle=pgrad;g.lineWidth=ray.width*1.05;
+          g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke();
+          g.globalAlpha=1;
+        }
       }
     }
     this.engine.slotBursts.forEach((_,slot)=>{
       const strength=this.burst(slot),a=this.angle('outer',slot,EvidenceLab.PITCH);
       if(strength>0&&Math.abs(a)<.68){
-        this.arc(R+1.5,a-.32*EvidenceLab.PITCH,a+.32*EvidenceLab.PITCH,this.c.accent,4.2,strength*.18);
-        this.arc(R+1.5,a-.28*EvidenceLab.PITCH,a+.28*EvidenceLab.PITCH,white,1.2,strength*.72);
+        this.arc(R+1.5,a-.28*EvidenceLab.PITCH,a+.28*EvidenceLab.PITCH,this.c.accent,3.5,strength*.16);
+        this.arc(R+1.5,a-.24*EvidenceLab.PITCH,a+.24*EvidenceLab.PITCH,white,1.1,strength*.68);
       }
     });
     g.restore();
@@ -1376,8 +1336,8 @@ class Instrument{
       const tailSpan=.07+.08*u,trail=this.ribbon(curve,Math.max(0,t-tailSpan),t),tip=trail.at(-1);
       this.line(trail,this.c.flag,1.1+.7*u,.72+.22*u);this.dot(...tip,1.25+.4*u,this.c.flag);return;
     }
-    if(e.gateBlocked)return;
-    const a=EvidenceLab.wrap(p.departure+this.hoverOffset+p.spreadAngle);
+    // Continuity fixes: detached outbound signals continue along their fixed launch bearing regardless of subsequent gateBlocked or hoverOffset.
+    const a=EvidenceLab.wrap(p.departure+p.spreadAngle);
     if(Math.abs(a)>=.68)return;
     const [sx,sy]=this.xy(this.R+2,a),dx=Math.cos(a),dy=Math.sin(a);
     const d=EvidenceLab.flightDistance(p,(now-p.start)/1000),start=Math.max(0,d-p.tail);
@@ -1386,37 +1346,42 @@ class Instrument{
     const gradient=g.createLinearGradient(tx,ty,x,y),tint=p.i%3?'#A6CEE8':'#7DD3FC';
     const tip=this.day?'#15394B':'#FAFDFE';
     gradient.addColorStop(0,tint+'00');gradient.addColorStop(.45,tint+'78');gradient.addColorStop(.84,tip);gradient.addColorStop(1,tip);
-    const width=p.kind==='arrow'?1.3:p.kind==='comet'?1.0:.75;
+    const width=p.kind==='arrow'?1.35:p.kind==='comet'?1.05:.78;
     this.line([[tx,ty],[x,y]],gradient,width);
-    this.dot(x,y,width*.45,tip);
+    this.dot(x,y,width*.5,tip);
   }
   nodes(){
     const {g,c,engine:e}=this,j=e.job,active=new Set(j.check.ids);
+    const pulseWave=.5+.5*Math.sin(e.lightTime/280);
     for(const s of this.sources){
       const lit=active.has(s.id);
-      g.strokeStyle=lit?this.c.accent:this.silver;g.globalAlpha=lit?.9:.22;g.lineWidth=.85;
+      g.strokeStyle=lit?this.c.accent:this.silver;g.globalAlpha=lit?.92:.20;g.lineWidth=.85;
       if(lit){
-        g.beginPath();g.arc(s.x,s.y,3.2,0,EvidenceLab.TAU);g.stroke();
-        this.dot(s.x,s.y,1.3,this.silver);
+        g.beginPath();g.arc(s.x,s.y,3.0+1.8*pulseWave,0,EvidenceLab.TAU);g.stroke();
+        this.dot(s.x,s.y,1.5,this.silver);
         g.globalAlpha=1;g.font='600 9px '+this.type.mono;
         const tw=g.measureText(s.id).width+6;
-        g.fillStyle=c.reader;g.fillRect(s.x+5,s.y-6,tw,12);
-        g.fillStyle=c.ink;g.fillText(s.id,s.x+8,s.y+3);
+        g.fillStyle=c.reader;g.fillRect(s.x+6,s.y-6,tw,12);
+        g.fillStyle=c.ink;g.fillText(s.id,s.x+9,s.y+3);
       }else{
-        this.dot(s.x,s.y,1.1,this.silver);
+        this.dot(s.x,s.y,1.0,this.silver);
       }
       g.globalAlpha=1;
     }
-    // Minimalist optical stage ticks without vertical flowchart connecting spine or chunky circles.
     this.chips.forEach((n,i)=>{
       const lit=e.gateBlocked?i===4:i===Math.max(0,j.stage);
       const ink=lit?(e.gateBlocked?c.flag:c.accent):c.muted;
-      g.strokeStyle=ink;g.lineWidth=lit?1.3:.85;g.globalAlpha=lit?1:.55;
+      g.strokeStyle=ink;g.lineWidth=lit?1.3:.8;g.globalAlpha=lit?1:.52;
       g.beginPath();
       g.moveTo(n.x-3.5,n.y);g.lineTo(n.x+3.5,n.y);
       g.moveTo(n.x,n.y-3.5);g.lineTo(n.x,n.y+3.5);
-      g.stroke();g.globalAlpha=1;
-      if(lit)this.dot(n.x,n.y,1.8,ink);
+      g.stroke();
+      if(lit){
+        g.globalAlpha=.45+.35*pulseWave;
+        g.beginPath();g.arc(n.x,n.y,4.2+2.0*pulseWave,0,EvidenceLab.TAU);g.stroke();
+        g.globalAlpha=1;this.dot(n.x,n.y,1.8,ink);
+      }
+      g.globalAlpha=1;
       const label=n.id+' '+n.name;
       g.font='500 '+(this.compact?10:11)+'px '+this.type.sans;
       const labelW=g.measureText(label).width+10;
@@ -1448,10 +1413,7 @@ class Instrument{
     this.warm=this.previousWarm*(1-mix)+(e.gateBlocked?mix:0);
     this.pass=this.previousPass*(1-mix)+(e.route==='pass'?mix:0);
     style.setProperty('--ambient-warm',100*this.warm+'%');style.setProperty('--ambient-pass',100*this.pass+'%');
-    if(this.fieldLayers){
-      const web=this.fieldLayers.web;g.drawImage(web,0,0,web.width/this.scale,web.height/this.scale);
-    }
-    this.drawWeb();this.paintChannels();this.drawStreams();this.rings();this.engravings();this.drawBundles();
+    this.drawWeb();this.drawStreams();this.rings();this.engravings();this.drawBundles();
     g.save();g.globalCompositeOperation=this.blend;
     for(const p of e.photons)this.paintPhoton(p);
     g.restore();this.nodes();this.leader();
@@ -1691,8 +1653,6 @@ function refreshLens(){
   const lens=$('readout-lens');
   lens.dataset.state=state;
   $('viewport').dataset.route=engine.route||'seek';
-  // A closed shutter has no downstream light, including tails from the preceding receipt.
-  if(engine.gateBlocked)engine.photons=engine.photons.filter(p=>p.route==='return');
   lens.dataset.doc=job.doc;lens.dataset.key=job.key;
   $('lens-doc').textContent=names[job.m]+' · 第 '+(job.a+1)+'/4 项';
   $('lens-status').dataset.state=state;

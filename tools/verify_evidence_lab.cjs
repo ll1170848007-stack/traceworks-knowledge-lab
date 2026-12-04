@@ -255,13 +255,14 @@ function opticalSample(){
   const w=window.wheel,e=w.engine,heads=[],packets=[],paint=w.paintPhoton,dot=w.dot;
   const view=w.canvas.getBoundingClientRect(),lens=w.lensElement.getBoundingClientRect();
   const visible=(x,y)=>x+view.left<lens.left||x+view.left>lens.right||y+view.top<lens.top||y+view.top>lens.bottom;
-  let photon=null,show=null;
+  let photon=null,show=null,showDoc=null;
   w.paintPhoton=function(p){
     if(show&&show!==p.route)return;
+    if(showDoc&&p.route==='pass'&&p.doc===showDoc)return;
     photon=p;try{paint.call(this,p)}finally{photon=null}
   };
   w.dot=function(x,y,r,tone){
-    if(photon&&!show&&x>=0&&x<w.W&&y>=0&&y<w.H&&visible(x,y)){
+    if(photon&&!show&&!showDoc&&x>=0&&x<w.W&&y>=0&&y<w.H&&visible(x,y)){
       const id=photon.doc+'/'+photon.i;
       if(photon.route==='pass'&&x>w.gateX)heads.push({id,x,y,kind:photon.kind,m:photon.m,slot:photon.slot});
       if(photon.route==='return')packets.push({id,x,y,tone});
@@ -280,9 +281,10 @@ function opticalSample(){
     this.g.putImageData(background,0,0);
   };
   const read=()=>w.g.getImageData(0,0,w.canvas.width,w.canvas.height).data;
-  let downstream=0,returnPixels=0,returnLeak=0,amberPixels=0,visibleHeads=[];
+  let downstream=0,docDownstream=0,returnPixels=0,returnLeak=0,amberPixels=0,visibleHeads=[];
   try{
     w.draw();const lit=read();show='return';w.draw();const noPass=read();
+    show=null;showDoc=e.job.doc;w.draw();const noDocPass=read();showDoc=null;
     show='pass';w.draw();const noReturn=read();
     const changed=(i,other)=>Math.abs(lit[i]*lit[i+3]/255-other[i]*other[i+3]/255)>4||
       Math.abs(lit[i+1]*lit[i+3]/255-other[i+1]*other[i+3]/255)>4||
@@ -292,6 +294,7 @@ function opticalSample(){
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){
       const i=4*(y*width+x);
       if(x>(w.gateX+8)*w.scale&&changed(i,noPass))downstream++;
+      if(x>(w.gateX+8)*w.scale&&changed(i,noDocPass))docDownstream++;
       if(x>(w.gateX+8)*w.scale&&changed(i,noReturn))returnLeak++;
       if(x<=w.gateX*w.scale&&changed(i,noReturn)){
         returnPixels++;if(lit[i]>lit[i+1]*1.08&&lit[i+1]>lit[i+2]*1.14)amberPixels++;
@@ -305,8 +308,10 @@ function opticalSample(){
     });
   }finally{w.drawBundles=drawBundles;w.paintPhoton=paint;w.dot=dot;w.draw()}
   const halo=getComputedStyle(w.canvas.parentElement,'::before'),slot=e.job.slot;
-  return {headPositions:visibleHeads,packets,downstream,returnPixels,returnLeak,amberPixels,flag:w.c.flag,route:e.route,slot,
-    burst:e.slotBursts[slot],time:e.lightTime,doc:e.job.doc,key:e.job.key,passCount:e.photons.filter(p=>p.route==='pass').length,
+  return {headPositions:visibleHeads,packets,downstream,docDownstream,returnPixels,returnLeak,amberPixels,flag:w.c.flag,route:e.route,slot,
+    burst:e.slotBursts[slot],time:e.lightTime,doc:e.job.doc,key:e.job.key,
+    passCount:e.photons.filter(p=>p.route==='pass').length,
+    docPassCount:e.photons.filter(p=>p.route==='pass'&&p.doc===e.job.doc).length,
     glow:[halo.backgroundImage,halo.animationName,halo.getPropertyValue('--gate-warm').trim()]};
 }
 
@@ -443,12 +448,12 @@ function restingSheaves(){
 // The pixel head must project from its emitted bearing even as the drum moves.
 function inertialDeparture(){
   const w=Object.create(wheel),e=w.engine=new EvidenceLab.Machine();
-  e.setField(w.W-w.gateX);e.seed();w.hoverOffset=.009;
+  e.setField(w.W-w.gateX);e.seed();w.hoverOffset=.085;
   const p=e.photons.find(p=>p.doc===e.job.doc&&p.kind==='star');
   const bearing=p.departure,outer=e.outer;
   e.advance(e.cycle*.32);
   let head=null;w.line=()=>{};w.dot=(x,y)=>{head=[x,y]};w.paintPhoton(p);
-  const a=bearing+w.hoverOffset+p.spreadAngle,d=EvidenceLab.flightDistance(p,(e.lightTime-p.start)/1000);
+  const a=EvidenceLab.wrap(bearing+p.spreadAngle),d=EvidenceLab.flightDistance(p,(e.lightTime-p.start)/1000);
   const expected=w.xy(w.R+2+d,a);
   return e.job.key==='M01.02'&&Math.abs(e.outer-outer)>.01&&Number.isFinite(bearing)&&p.departure===bearing&&head&&Math.hypot(head[0]-expected[0],head[1]-expected[1])<.001;
 }
@@ -569,14 +574,25 @@ async function opticsChecks(page){
   let inward;
   try{inward=await page.evaluate(opticalSample)}finally{await page.evaluate(()=>{wheel.engine.lightTime-=35;wheel.draw()})}
   check(inward.packets.some(p=>stopped.packets.some(q=>p.id===q.id&&p.x<q.x-1)),'Amber packet heads travel inward along the return bundle');
-  check(stopped.key==='M01.04'&&stopped.passCount===0&&stopped.downstream===0&&stopped.returnLeak===0&&stopped.headPositions.length===0&&stopped.returnPixels>0&&stopped.amberPixels>0&&stopped.packets.length>0&&
-    stopped.packets.every(p=>p.tone===stopped.flag)&&stopped.glow[2]!=='0%','Closed shutter: zero downstream photon pixels, amber reflection travels on N5 return');
+  check(stopped.key==='M01.04'&&stopped.docPassCount===0&&stopped.docDownstream===0&&stopped.returnLeak===0&&stopped.returnPixels>0&&stopped.amberPixels>0&&stopped.packets.length>0&&
+    stopped.packets.every(p=>p.tone===stopped.flag)&&stopped.glow[2]!=='0%','Closed shutter: zero new downstream photon pixels for blocked check, amber reflection travels on N5 return');
+  const continuity=await page.evaluate(()=>{
+    const w=Object.create(wheel),e=w.engine=new EvidenceLab.Machine();
+    e.setField(w.W-w.gateX);e.focusModule(0,0);e.advance(e.cycle*.78);
+    const prior=e.photons.filter(p=>p.route==='pass');
+    e.focusModule(0,3);e.advance(e.cycle*.78);
+    const stillLive=prior.filter(p=>p.end>e.lightTime).length;
+    const survivedPrior=e.photons.filter(p=>p.route==='pass'&&p.doc!==e.job.doc&&p.end>e.lightTime).length;
+    const blockedEmitted=e.photons.filter(p=>p.route==='pass'&&p.doc===e.job.doc).length;
+    return {stillLive,survivedPrior,blockedEmitted};
+  });
+  check(continuity.stillLive>0&&continuity.survivedPrior===continuity.stillLive&&continuity.blockedEmitted===0,'Prior valid pass photons survive a subsequent FLAGGED write and blocked check emits 0 pass photons');
   await page.locator('#condition-0-clean').check();await view.scrollIntoViewIfNeeded();await page.locator('#pause').click();
   const passed=await atGate('pass');
   const emission=await page.evaluate(()=>{
     const w=wheel,e=w.engine,packet=e.photons.filter(p=>p.doc===e.job.doc);
     const expected=p=>{
-      const a=EvidenceLab.wrap(p.departure+w.hoverOffset+p.spreadAngle);
+      const a=EvidenceLab.wrap(p.departure+p.spreadAngle);
       const [sx,sy]=w.xy(w.R+2,a),d=EvidenceLab.flightDistance(p,(e.lightTime-p.start)/1000);
       return {id:p.doc+'/'+p.i,x:sx+d*Math.cos(a),y:sy+d*Math.sin(a)};
     };
