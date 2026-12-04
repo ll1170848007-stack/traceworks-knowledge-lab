@@ -827,11 +827,11 @@ class Instrument{
   }
   buildFieldLayers(){
     this.fieldLayers=null;
-    if(this.day||this.gold)return;
+    if(this.day||this.gold||this.W<=0||this.H<=0||this.coreX<=0)return;
     const {unit}=EvidenceLab;
     const layer=(w,h)=>{
       const c=document.createElement('canvas');
-      c.width=Math.ceil(w*this.scale);c.height=Math.ceil(h*this.scale);
+      c.width=Math.max(1,Math.ceil(w*this.scale));c.height=Math.max(1,Math.ceil(h*this.scale));
       const g=c.getContext('2d');g.scale(this.scale,this.scale);return [c,g];
     };
     // Broad sheets cross the entire crop. Their bends share a spine, with
@@ -861,6 +861,7 @@ class Instrument{
     [-.78,-.40,0,.37,.76].forEach((offset,i)=>{
       const a=arcLimit*offset,[x,y]=this.xy(this.R+1.6,a);
       const length=(this.W-x)*[.75,.92,.90,.73,.84][i],slope=Math.tan(a)*.60;
+      if(length<=4)return;
       const half=this.H*[.028,.018,.036,.021,.032][i];
       const minY=Math.floor(Math.min(y,y+length*slope)-half*4-8);
       const height=Math.ceil(Math.abs(length*slope)+half*8+16);
